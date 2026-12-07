@@ -300,7 +300,9 @@ underline and turns to the accent on hover; zero values are a muted dash and nev
 // period pinned to the bottom — «было 11 · ↑ +7» / "was 11 · ↑ +7", never colored (growth isn't always good).
 // compare={null} keeps the line's room empty ("all time"), so cards don't change height with the period.
 <MetricCard value={41} label="Deals in progress" definition="Open deals past the first contact" compare={{prev: 34, delta: 7}} />
-<MetricCard value={12} label="Due today" definition="Today and overdue up to 30 days" onClick={openToday} />  // whole card is a button
+<MetricCard value={12} label="Due today" definition="Today and overdue up to 30 days" onClick={openToday} />  // whole card is clickable
+// In a clickable card a link in the note stays its own control (the card's button lies under the content).
+<MetricCard value={5} label="On hold" definition="…" onClick={openHold} note={<button onClick={openRest}>3 more without a date</button>} />
 <MetricCard value={0} label="…" definition="…" loading compare={null} />   // grey block in place of the number
 <MetricCard value={7} label="On hold" definition="Paused with a return date" definitionAs="hint" />  // "?" after the label, definition on hover
 // A rate in percent compares in points; `format` writes the change's size (e.g. digit grouping for hours).
