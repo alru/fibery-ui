@@ -6,8 +6,13 @@ export type MetricCompare = {
     delta: number;
     /** Writes the change's size (never negative), e.g. hours with the app's digit grouping; default: the number as is. */
     format?: (size: number) => string;
-    /** After the change: "pp" for a rate in percent → «было 40% · ↑ +3 pp». */
+    /** After the change: "pp" for a rate in percent → «было 40% · ↑ 3 pp». */
     unit?: string;
+    /**
+     * Which way is good: `"up"` (default; replies, deals signed) or `"down"` (deals lost). The arrow and the change are
+     * green when the value moved the good way, red when the bad way; no change stays muted.
+     */
+    better?: "up" | "down";
 };
 export type MetricCardProps = {
     /** The number, e.g. 163 or "760 h". */
@@ -22,7 +27,7 @@ export type MetricCardProps = {
      */
     definitionAs?: "line" | "hint";
     /**
-     * The previous period: «было 11 · ↑ +7». `null` keeps the line's room empty (a period with nothing to compare,
+     * The previous period: «было 11 · ↑ 7». `null` keeps the line's room empty (a period with nothing to compare,
      * e.g. "all time"), so cards don't change height when the period changes; leave it out for metrics that never
      * compare ("right now").
      */
@@ -40,7 +45,7 @@ export type MetricCardProps = {
 };
 /**
  * A flat sheet (like `Card variant="flat"`): the number in 24px monospace digits, the label, its definition, and the
- * comparison line pinned to the bottom, so cards in a row line up. The change has no color: growth of lost deals is
- * bad and growth of replies is good, so a red/green by sign would lie on half the metrics.
+ * comparison line pinned to the bottom, so cards in a row line up. The change follows its arrow without a sign, both
+ * green or red by `better` — by whether the move is good, not by its sign: growth of lost deals is bad.
  */
 export declare function MetricCard({ value, label, definition, definitionAs, compare, note, onClick, loading, className, }: MetricCardProps): import("react").JSX.Element;
