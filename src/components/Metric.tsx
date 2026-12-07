@@ -1,5 +1,5 @@
 // Metric card of a stats page: a number with what it counts and how, and how it moved against the previous period.
-import type {ReactNode} from "react";
+import {useId, type ReactNode} from "react";
 import {ArrowDown, ArrowUp, CircleHelp} from "lucide-react";
 import {cx} from "../cx";
 import {formatDelta} from "../metrics";
@@ -36,9 +36,12 @@ export type MetricCardProps = {
    * compare ("right now").
    */
   compare?: MetricCompare | null;
-  /** One more muted line under the definition, e.g. "3 more without a return date". Plain text in a clickable card. */
+  /**
+   * One more muted line under the definition, e.g. "3 more without a return date". In a clickable card a link or
+   * button here stays its own control: a click on it doesn't open the card's target.
+   */
   note?: ReactNode;
-  /** Makes the whole card a button, e.g. to open the list behind the number. */
+  /** Makes the whole card clickable, e.g. to open the list behind the number. */
   onClick?: () => void;
   /** A grey block in place of the number while data loads; the rest of the card keeps its place. */
   loading?: boolean;
@@ -62,15 +65,29 @@ export function MetricCard({
   className,
 }: MetricCardProps) {
   const t = useKitTexts();
+  const id = useId();
   const Arrow = compare && compare.delta > 0 ? ArrowUp : compare && compare.delta < 0 ? ArrowDown : null;
-  const content = (
-    <>
-      <span className="fui-metric__value">{loading ? <Skeleton className="fui-metric__skeleton" /> : value}</span>
+  return (
+    <div className={cx("fui-metric", className)} data-interactive={onClick ? "" : undefined}>
+      {/* The click target lies under the content (see the CSS), so a link in the note stays its own control; its name
+          and description come from the card's text. */}
+      {onClick && (
+        <button
+          type="button"
+          className="fui-metric__hit"
+          aria-labelledby={`${id}-value ${id}-label`}
+          aria-describedby={[definitionAs === "line" && `${id}-definition`, compare && `${id}-compare`].filter(Boolean).join(" ") || undefined}
+          onClick={onClick}
+        />
+      )}
+      <span id={`${id}-value`} className="fui-metric__value">
+        {loading ? <Skeleton className="fui-metric__skeleton" /> : value}
+      </span>
       {definitionAs === "hint" ? (
-        <span className="fui-metric__label">
+        <span id={`${id}-label`} className="fui-metric__label">
           {label}
           <span className="fui-visually-hidden">{definition}</span>
-          {/* Not a control (a card that is a button can't hold one): the hidden text above is what screen readers get. */}
+          {/* Hover only: the hidden text above is what screen readers get. */}
           <Tooltip content={definition}>
             <span className="fui-metric__hint" aria-hidden>
               <CircleHelp />
@@ -79,13 +96,17 @@ export function MetricCard({
         </span>
       ) : (
         <>
-          <span className="fui-metric__label">{label}</span>
-          <span className="fui-metric__definition">{definition}</span>
+          <span id={`${id}-label`} className="fui-metric__label">
+            {label}
+          </span>
+          <span id={`${id}-definition`} className="fui-metric__definition">
+            {definition}
+          </span>
         </>
       )}
       {note != null && <span className="fui-metric__note">{note}</span>}
       {compare !== undefined && (
-        <span className="fui-metric__compare">
+        <span id={`${id}-compare`} className="fui-metric__compare">
           {compare && !loading && (
             <>
               {t.was} {compare.prev} · {Arrow && <Arrow aria-hidden />}
@@ -94,13 +115,6 @@ export function MetricCard({
           )}
         </span>
       )}
-    </>
-  );
-  return onClick ? (
-    <button type="button" className={cx("fui-metric", className)} data-interactive="" onClick={onClick}>
-      {content}
-    </button>
-  ) : (
-    <div className={cx("fui-metric", className)}>{content}</div>
+    </div>
   );
 }
