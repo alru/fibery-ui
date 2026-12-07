@@ -32,7 +32,7 @@ export type MultiSelectOption = {
     label: ReactNode;
 };
 export type MultiSelectProps = {
-    /** Muted caption before the selection in the trigger, e.g. "Status". */
+    /** Muted caption before the selection in the trigger, e.g. "Status"; the trigger adds the colon. */
     label: ReactNode;
     options: MultiSelectOption[];
     value: string[];
