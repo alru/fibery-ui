@@ -233,5 +233,8 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .fui-metric__compare > svg { width: 12px; height: 12px; }
+  .fui-metric__delta { display: inline-flex; align-items: center; gap: 2px; }
+  .fui-metric__delta > svg { width: 12px; height: 12px; }
+  .fui-metric__delta[data-trend="good"] { color: var(--highlight-green-fg); }
+  .fui-metric__delta[data-trend="bad"] { color: var(--highlight-red-fg); }
 }
