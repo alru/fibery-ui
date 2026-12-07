@@ -12,6 +12,10 @@ export type MetricCompare = {
   prev: ReactNode;
   /** Value minus `prev`; written with its sign and an arrow, never colored. */
   delta: number;
+  /** Writes the change's size (never negative), e.g. hours with the app's digit grouping; default: the number as is. */
+  format?: (size: number) => string;
+  /** After the change: "pp" for a rate in percent → «было 40% · ↑ +3 pp». */
+  unit?: string;
 };
 
 export type MetricCardProps = {
@@ -85,7 +89,7 @@ export function MetricCard({
           {compare && !loading && (
             <>
               {t.was} {compare.prev} · {Arrow && <Arrow aria-hidden />}
-              {formatDelta(compare.delta)}
+              {formatDelta(compare.delta, compare.format, compare.unit)}
             </>
           )}
         </span>
