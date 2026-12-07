@@ -17,6 +17,6 @@ test("no change, or no number, reads as 0", () => {
 
 test("the size goes through the format, the unit follows after a non-breaking space", () => {
   assert.equal(formatDelta(-1200, (n) => n.toLocaleString("en")), "−1,200");
-  assert.equal(formatDelta(3, undefined, "pp"), "+3 pp");
-  assert.equal(formatDelta(0, undefined, "pp"), "0 pp");
+  assert.equal(formatDelta(3, undefined, "pp"), "+3\u00a0pp");
+  assert.equal(formatDelta(0, undefined, "pp"), "0\u00a0pp");
 });
