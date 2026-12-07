@@ -1,7 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // Kanban board: columns of cards by status, cards dragged between columns with native HTML5 drag and drop (no
 // dependencies). The app owns the data: a drop only reports onMove, the app moves the card (and puts it back if the
-// write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board).
+// write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board), and with
+// `foldable` any column can be folded by the user.
 import { useId, useState } from "react";
 import { FoldHorizontal } from "lucide-react";
 import { cx } from "../cx";
@@ -13,10 +14,11 @@ import { useKitTexts } from "./KitLang";
  * right, `note` under it. Drag a card onto another column to move it; the column under it gets a focus-colored ring.
  * Keyboard and touch users need the same move elsewhere, e.g. in the card's menu.
  */
-export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50, onMore, moreLabel, "aria-label": label, className, }) {
+export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50, onMore, moreLabel, foldable, "aria-label": label, className, }) {
     const t = useKitTexts();
     const baseId = useId();
-    const [opened, setOpened] = useState(new Set());
+    // Columns the user turned away from their starting state (open, or folded for `collapsed` ones).
+    const [turned, setTurned] = useState(new Set());
     const [showAll, setShowAll] = useState(new Set());
     const [drag, setDrag] = useState(null);
     const [over, setOver] = useState(null);
@@ -28,17 +30,18 @@ export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50
             next.delete(id);
         return next;
     };
+    const isOpen = (column) => column.open ?? (column.collapsed === true) === turned.has(column.id);
     const open = (column, on) => {
         column.onOpenChange?.(on);
         if (column.open === undefined)
-            setOpened((s) => toggle(s, column.id, on));
+            setTurned((s) => toggle(s, column.id, on === (column.collapsed === true)));
     };
     const endDrag = () => {
         setDrag(null);
         setOver(null);
     };
     return (_jsx("div", { className: cx("fui-board", className), role: "group", "aria-label": label, children: columns.map((column, index) => {
-            const folded = column.collapsed === true && !(column.open ?? opened.has(column.id));
+            const folded = !isOpen(column);
             const count = column.count ?? column.cards.length;
             // By position: a column id may hold spaces, and aria-labelledby splits on them.
             const titleId = `${baseId}-column-${index}`;
@@ -69,12 +72,12 @@ export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50
                 },
             };
             if (folded) {
-                return (_jsx("section", { className: "fui-board__column", "data-collapsed": "", "data-drop-target": over === column.id ? "" : undefined, "aria-labelledby": titleId, ...dropProps, children: _jsxs("button", { type: "button", className: "fui-board__strip", "aria-expanded": false, title: t.expandColumn, onClick: () => open(column, true), children: [_jsx("span", { className: "fui-board__count", children: count }), _jsx("span", { id: titleId, className: "fui-board__strip-title", children: column.title })] }) }, column.id));
+                return (_jsx("section", { className: "fui-board__column", "data-collapsed": "", "data-drop-target": over === column.id ? "" : undefined, "aria-labelledby": titleId, ...dropProps, children: _jsxs("button", { type: "button", className: "fui-board__strip", "aria-expanded": false, title: t.expandColumn, onClick: () => open(column, true), children: [_jsx("span", { className: "fui-board__count", children: count }), _jsx("span", { id: titleId, className: "fui-board__strip-title", children: column.foldedTitle ?? column.title })] }) }, column.id));
             }
             const all = showAll.has(column.id);
             const shown = all ? column.cards : column.cards.slice(0, limit);
             const hidden = column.cards.length - shown.length;
-            return (_jsxs("section", { className: "fui-board__column", "data-drop-target": over === column.id ? "" : undefined, "aria-labelledby": titleId, ...dropProps, children: [_jsxs("header", { className: "fui-board__header", children: [_jsxs("div", { className: "fui-board__heading", children: [_jsxs("h3", { id: titleId, className: "fui-board__title", children: [column.title, _jsx("span", { className: "fui-board__count", children: count })] }), column.aside != null && _jsx("span", { className: "fui-board__aside", children: column.aside }), column.collapsed && (_jsx(IconButton, { icon: _jsx(FoldHorizontal, {}), "aria-label": t.collapseColumn, size: "sm", className: "fui-board__fold", onClick: () => open(column, false) }))] }), column.note != null && _jsx("div", { className: "fui-board__note", children: column.note })] }), _jsxs("ul", { className: "fui-board__cards", children: [shown.map((card) => {
+            return (_jsxs("section", { className: "fui-board__column", "data-drop-target": over === column.id ? "" : undefined, "aria-labelledby": titleId, ...dropProps, children: [_jsxs("header", { className: "fui-board__header", children: [_jsxs("div", { className: "fui-board__heading", children: [_jsxs("h3", { id: titleId, className: "fui-board__title", children: [column.title, _jsx("span", { className: "fui-board__count", children: count })] }), column.aside != null && _jsx("span", { className: "fui-board__aside", children: column.aside }), (column.collapsed || foldable) && (_jsx(IconButton, { icon: _jsx(FoldHorizontal, {}), "aria-label": t.collapseColumn, size: "sm", className: "fui-board__fold", onClick: () => open(column, false) }))] }), column.note != null && _jsx("div", { className: "fui-board__note", children: column.note })] }), _jsxs("ul", { className: "fui-board__cards", children: [shown.map((card) => {
                                 const id = cardId(card);
                                 const draggable = onMove != null && (canDrag?.(id) ?? true);
                                 return (_jsx("li", { className: "fui-board__card", draggable: draggable, "data-dragging": drag?.cardId === id ? "" : undefined, onDragStart: draggable

@@ -14,7 +14,12 @@ export type BoardColumn<T> = {
     /** Starts folded into a 56px strip with the count and the title; a click or a card dragged over opens it. */
     collapsed?: boolean;
     /**
-     * For a `collapsed` column: whether it is open now, when the app keeps that state (e.g. a link opens it); the board
+     * The title in the folded strip, written upright, when `title` can't stand there (e.g. a pill): the plain name.
+     * `title` by default.
+     */
+    foldedTitle?: ReactNode;
+    /**
+     * For a foldable column: whether it is open now, when the app keeps that state (e.g. a link opens it); the board
      * then only reports clicks through `onOpenChange`. Left out, the board keeps it itself.
      */
     open?: boolean;
@@ -38,6 +43,11 @@ export type BoardProps<T> = {
     onMore?: (columnId: string) => void;
     /** Text of that button, e.g. `(n) => \`${n} more in the list\``; «Ещё N» / "N more" by default. */
     moreLabel?: (hidden: number) => ReactNode;
+    /**
+     * Every column gets the fold button in its header and starts open (a `collapsed` one still starts folded). Without
+     * it only `collapsed` columns fold.
+     */
+    foldable?: boolean;
     "aria-label"?: string;
     className?: string;
 };
@@ -47,4 +57,4 @@ export type BoardProps<T> = {
  * right, `note` under it. Drag a card onto another column to move it; the column under it gets a focus-colored ring.
  * Keyboard and touch users need the same move elsewhere, e.g. in the card's menu.
  */
-export declare function Board<T>({ columns, cardId, renderCard, onMove, canDrag, limit, onMore, moreLabel, "aria-label": label, className, }: BoardProps<T>): import("react").JSX.Element;
+export declare function Board<T>({ columns, cardId, renderCard, onMove, canDrag, limit, onMore, moreLabel, foldable, "aria-label": label, className, }: BoardProps<T>): import("react").JSX.Element;

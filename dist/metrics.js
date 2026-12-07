@@ -11,5 +11,5 @@
 export function formatDelta(delta, format, unit) {
     const size = Math.abs(delta);
     const number = !Number.isFinite(delta) || delta === 0 ? "0" : `${delta > 0 ? "+" : "−"}${format ? format(size) : size}`;
-    return unit ? `${number} ${unit}` : number;
+    return unit ? `${number}\u00a0${unit}` : number;
 }
