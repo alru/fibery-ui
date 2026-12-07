@@ -19,4 +19,7 @@ test("the size goes through the format, the unit follows after a non-breaking sp
   assert.equal(formatDelta(-1200, (n) => n.toLocaleString("en")), "−1,200");
   assert.equal(formatDelta(3, undefined, "pp"), "+3\u00a0pp");
   assert.equal(formatDelta(0, undefined, "pp"), "0\u00a0pp");
+  // Without the sign, where an arrow says the direction.
+  assert.equal(formatDelta(-6, undefined, undefined, false), "6");
+  assert.equal(formatDelta(3, undefined, "pp", false), "3\u00a0pp");
 });

@@ -306,7 +306,10 @@ underline and turns to the accent on hover; zero values are a muted dash and nev
 <MetricCard value={0} label="…" definition="…" loading compare={null} />   // grey block in place of the number
 <MetricCard value={7} label="On hold" definition="Paused with a return date" definitionAs="hint" />  // "?" after the label, definition on hover
 // A rate in percent compares in points; `format` writes the change's size (e.g. digit grouping for hours).
-<MetricCard value="43%" label="Win rate" definition="…" compare={{prev: "40%", delta: 3, unit: "pp"}} />  // "was 40% · ↑ +3 pp"
+<MetricCard value="43%" label="Win rate" definition="…" compare={{prev: "40%", delta: 3, unit: "pp"}} />  // "was 40% · ↑ 3 pp"
+// The change follows its arrow without a sign, arrow and number green for the good move, red for the bad one:
+// `better: "down"` where fewer is better (deals lost).
+<MetricCard value={4} label="Lost" definition="…" compare={{prev: 6, delta: -2, better: "down"}} />  // "was 6 · ↓ 2" in green
 <MetricCard value="1,200" label="Signed hours" definition="…" compare={{prev: "900", delta: 300, format: (n) => n.toLocaleString("en")}} />
 formatDelta(-6);                                        // "−6" (true minus); "+7"; 0 → "0"
 formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaking space before the unit)

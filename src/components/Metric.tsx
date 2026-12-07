@@ -14,8 +14,13 @@ export type MetricCompare = {
   delta: number;
   /** Writes the change's size (never negative), e.g. hours with the app's digit grouping; default: the number as is. */
   format?: (size: number) => string;
-  /** After the change: "pp" for a rate in percent → «было 40% · ↑ +3 pp». */
+  /** After the change: "pp" for a rate in percent → «было 40% · ↑ 3 pp». */
   unit?: string;
+  /**
+   * Which way is good: `"up"` (default; replies, deals signed) or `"down"` (deals lost). The arrow and the change are
+   * green when the value moved the good way, red when the bad way; no change stays muted.
+   */
+  better?: "up" | "down";
 };
 
 export type MetricCardProps = {
@@ -31,7 +36,7 @@ export type MetricCardProps = {
    */
   definitionAs?: "line" | "hint";
   /**
-   * The previous period: «было 11 · ↑ +7». `null` keeps the line's room empty (a period with nothing to compare,
+   * The previous period: «было 11 · ↑ 7». `null` keeps the line's room empty (a period with nothing to compare,
    * e.g. "all time"), so cards don't change height when the period changes; leave it out for metrics that never
    * compare ("right now").
    */
@@ -50,8 +55,8 @@ export type MetricCardProps = {
 
 /**
  * A flat sheet (like `Card variant="flat"`): the number in 24px monospace digits, the label, its definition, and the
- * comparison line pinned to the bottom, so cards in a row line up. The change has no color: growth of lost deals is
- * bad and growth of replies is good, so a red/green by sign would lie on half the metrics.
+ * comparison line pinned to the bottom, so cards in a row line up. The change follows its arrow without a sign, both
+ * green or red by `better` — by whether the move is good, not by its sign: growth of lost deals is bad.
  */
 export function MetricCard({
   value,
@@ -67,6 +72,7 @@ export function MetricCard({
   const t = useKitTexts();
   const id = useId();
   const Arrow = compare && compare.delta > 0 ? ArrowUp : compare && compare.delta < 0 ? ArrowDown : null;
+  const good = compare && compare.delta !== 0 && Number.isFinite(compare.delta) ? (compare.delta > 0) === ((compare.better ?? "up") === "up") : null;
   return (
     <div className={cx("fui-metric", className)} data-interactive={onClick ? "" : undefined}>
       {/* The click target lies under the content (see the CSS), so a link in the note stays its own control; its name
@@ -109,8 +115,13 @@ export function MetricCard({
         <span id={`${id}-compare`} className="fui-metric__compare">
           {compare && !loading && (
             <>
-              {t.was} {compare.prev} · {Arrow && <Arrow aria-hidden />}
-              {formatDelta(compare.delta, compare.format, compare.unit)}
+              {t.was} {compare.prev} ·
+              <span className="fui-metric__delta" data-trend={good === null ? undefined : good ? "good" : "bad"}>
+                {Arrow && <Arrow aria-hidden />}
+                {/* Screen readers don't get the arrow: the sign stays in the text they read. */}
+                <span aria-hidden>{formatDelta(compare.delta, compare.format, compare.unit, false)}</span>
+                <span className="fui-visually-hidden">{formatDelta(compare.delta, compare.format, compare.unit)}</span>
+              </span>
             </>
           )}
         </span>
