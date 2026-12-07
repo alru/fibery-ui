@@ -338,7 +338,9 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // Kanban board: columns 248px (--fui-board-column), as tall as the tallest; scrolls sideways inside itself.
 // Native HTML5 drag and drop, no dependencies: a drop only calls onMove — the app moves the card (and puts it back
 // if Fibery refuses). canDrag keeps a card in place; `collapsed` starts a column as a 56px strip (click or a card
-// dragged over opens it, a button folds it back); after `limit` (50) cards «Ещё N», or onMore for a list view.
+// dragged over opens it, a button folds it back); `foldable` on the board gives every column that button (they start
+// open), `foldedTitle` is the plain name the strip writes upright when the title is a pill; after `limit` (50) cards
+// «Ещё N», or onMore for a list view.
 // Give keyboard users the same move in the card's menu.
 <Board
   aria-label="Deals"
