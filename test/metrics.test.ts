@@ -14,3 +14,9 @@ test("no change, or no number, reads as 0", () => {
   assert.equal(formatDelta(-0), "0");
   assert.equal(formatDelta(Number.NaN), "0");
 });
+
+test("the size goes through the format, the unit follows after a non-breaking space", () => {
+  assert.equal(formatDelta(-1200, (n) => n.toLocaleString("en")), "−1,200");
+  assert.equal(formatDelta(3, undefined, "pp"), "+3 pp");
+  assert.equal(formatDelta(0, undefined, "pp"), "0 pp");
+});
