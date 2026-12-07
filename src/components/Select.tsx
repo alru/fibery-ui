@@ -102,7 +102,7 @@ export type MultiSelectOption = {
 };
 
 export type MultiSelectProps = {
-  /** Muted caption before the selection in the trigger, e.g. "Status". */
+  /** Muted caption before the selection in the trigger, e.g. "Status"; the trigger adds the colon. */
   label: ReactNode;
   options: MultiSelectOption[];
   value: string[];
@@ -145,7 +145,7 @@ export function MultiSelect({
         className={cx("fui-input fui-select-trigger fui-multiselect", className)}
       >
         <span className="fui-select-trigger__value">
-          <span className="fui-multiselect__label">{label}</span>
+          <span className="fui-multiselect__label">{label}:</span>
           {selected.length === 0 ? (
             (placeholder ?? t.all)
           ) : (
