@@ -1478,9 +1478,22 @@
     font: inherit;
     text-align: left;
   }
-  button.fui-metric { width: 100%; cursor: pointer; transition: background-color 0.12s; }
+  /* A clickable card: a button stretched under the content takes the clicks that pass through the text, so a link in
+     the note stays a control of its own (a button can't hold one). */
+  .fui-metric[data-interactive] { position: relative; transition: background-color 0.12s; }
   .fui-metric[data-interactive]:hover { background-image: linear-gradient(var(--fui-hover), var(--fui-hover)); }
-  .fui-metric[data-interactive]:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--border), var(--fui-focus-ring); }
+  .fui-metric[data-interactive] > :not(.fui-metric__hit) { position: relative; pointer-events: none; }
+  .fui-metric[data-interactive] :is(.fui-metric__hint, .fui-metric__note a, .fui-metric__note button) { pointer-events: auto; }
+  .fui-metric__hit {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+  }
+  .fui-metric__hit:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--border), var(--fui-focus-ring); }
   .fui-metric__value {
     display: flex;
     align-items: center;

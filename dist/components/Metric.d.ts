@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode } from "react";
 export type MetricCompare = {
     /** The previous period's value, as shown: «было 11» / "was 11". */
     prev: ReactNode;
@@ -27,9 +27,12 @@ export type MetricCardProps = {
      * compare ("right now").
      */
     compare?: MetricCompare | null;
-    /** One more muted line under the definition, e.g. "3 more without a return date". Plain text in a clickable card. */
+    /**
+     * One more muted line under the definition, e.g. "3 more without a return date". In a clickable card a link or
+     * button here stays its own control: a click on it doesn't open the card's target.
+     */
     note?: ReactNode;
-    /** Makes the whole card a button, e.g. to open the list behind the number. */
+    /** Makes the whole card clickable, e.g. to open the list behind the number. */
     onClick?: () => void;
     /** A grey block in place of the number while data loads; the rest of the card keeps its place. */
     loading?: boolean;
