@@ -1,6 +1,7 @@
 // Kanban board: columns of cards by status, cards dragged between columns with native HTML5 drag and drop (no
 // dependencies). The app owns the data: a drop only reports onMove, the app moves the card (and puts it back if the
-// write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board).
+// write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board), and with
+// `foldable` any column can be folded by the user.
 import {useId, useState, type DragEvent, type ReactNode} from "react";
 import {FoldHorizontal} from "lucide-react";
 import {cx} from "../cx";
@@ -22,7 +23,12 @@ export type BoardColumn<T> = {
   /** Starts folded into a 56px strip with the count and the title; a click or a card dragged over opens it. */
   collapsed?: boolean;
   /**
-   * For a `collapsed` column: whether it is open now, when the app keeps that state (e.g. a link opens it); the board
+   * The title in the folded strip, written upright, when `title` can't stand there (e.g. a pill): the plain name.
+   * `title` by default.
+   */
+  foldedTitle?: ReactNode;
+  /**
+   * For a foldable column: whether it is open now, when the app keeps that state (e.g. a link opens it); the board
    * then only reports clicks through `onOpenChange`. Left out, the board keeps it itself.
    */
   open?: boolean;
@@ -47,6 +53,11 @@ export type BoardProps<T> = {
   onMore?: (columnId: string) => void;
   /** Text of that button, e.g. `(n) => \`${n} more in the list\``; «Ещё N» / "N more" by default. */
   moreLabel?: (hidden: number) => ReactNode;
+  /**
+   * Every column gets the fold button in its header and starts open (a `collapsed` one still starts folded). Without
+   * it only `collapsed` columns fold.
+   */
+  foldable?: boolean;
   "aria-label"?: string;
   className?: string;
 };
@@ -68,12 +79,14 @@ export function Board<T>({
   limit = 50,
   onMore,
   moreLabel,
+  foldable,
   "aria-label": label,
   className,
 }: BoardProps<T>) {
   const t = useKitTexts();
   const baseId = useId();
-  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+  // Columns the user turned away from their starting state (open, or folded for `collapsed` ones).
+  const [turned, setTurned] = useState<ReadonlySet<string>>(new Set());
   const [showAll, setShowAll] = useState<ReadonlySet<string>>(new Set());
   const [drag, setDrag] = useState<Drag | null>(null);
   const [over, setOver] = useState<string | null>(null);
@@ -84,9 +97,10 @@ export function Board<T>({
     else next.delete(id);
     return next;
   };
+  const isOpen = (column: BoardColumn<T>) => column.open ?? (column.collapsed === true) === turned.has(column.id);
   const open = (column: BoardColumn<T>, on: boolean) => {
     column.onOpenChange?.(on);
-    if (column.open === undefined) setOpened((s) => toggle(s, column.id, on));
+    if (column.open === undefined) setTurned((s) => toggle(s, column.id, on === (column.collapsed === true)));
   };
   const endDrag = () => {
     setDrag(null);
@@ -96,7 +110,7 @@ export function Board<T>({
   return (
     <div className={cx("fui-board", className)} role="group" aria-label={label}>
       {columns.map((column, index) => {
-        const folded = column.collapsed === true && !(column.open ?? opened.has(column.id));
+        const folded = !isOpen(column);
         const count = column.count ?? column.cards.length;
         // By position: a column id may hold spaces, and aria-labelledby splits on them.
         const titleId = `${baseId}-column-${index}`;
@@ -141,7 +155,7 @@ export function Board<T>({
               >
                 <span className="fui-board__count">{count}</span>
                 <span id={titleId} className="fui-board__strip-title">
-                  {column.title}
+                  {column.foldedTitle ?? column.title}
                 </span>
               </button>
             </section>
@@ -166,7 +180,7 @@ export function Board<T>({
                   <span className="fui-board__count">{count}</span>
                 </h3>
                 {column.aside != null && <span className="fui-board__aside">{column.aside}</span>}
-                {column.collapsed && (
+                {(column.collapsed || foldable) && (
                   <IconButton
                     icon={<FoldHorizontal />}
                     aria-label={t.collapseColumn}
