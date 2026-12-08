@@ -1288,15 +1288,17 @@
      The thumb (4px) stands midway, 4px clear on both sides: 4px padding − the card's 1px outer border + 1px of the
      gutter to the card; 1px of the gutter + 4px margin − the column's 1px inset ring to the column's edge (2px each
      felt cramped, 6px wasted the card's width). 4px on top keep the first card off the header. A card's focus ring is
-     drawn inside it (below), so the padding doesn't have to hold it. */
+     drawn inside it (below), so the padding doesn't have to hold it. The bottom space is a margin, not padding, so a
+     scrolling column cuts its cards 7px above its bottom edge, as far as the cards stand from its left edge (8px less
+     the card's 1px outer border, which the 1px padding keeps). */
   .fui-board__cards {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
     min-height: 0;
-    margin: 0 4px 0 0;
-    padding: 4px 4px 8px 8px;
+    margin: 0 4px 7px 0;
+    padding: 4px 4px 1px 8px;
     overflow-y: auto;
     scrollbar-gutter: stable;
     list-style: none;
