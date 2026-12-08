@@ -49,21 +49,25 @@ export type PillTogglesProps<T extends string> = {
  * of `options`.
  */
 export declare function PillToggles<T extends string>({ options, value, onValueChange, className, ...props }: PillTogglesProps<T>): import("react").JSX.Element;
-export type PillToggleProps = {
+export type CheckToggleProps = {
     /** The filter is on. */
-    pressed: boolean;
-    onPressedChange: (pressed: boolean) => void;
-    /** Text of the chip, e.g. an icon, "Decision makers" and a count. */
+    checked: boolean;
+    onCheckedChange: (checked: boolean) => void;
+    /** Text after the checkbox, e.g. "No step" and a count. */
     children: ReactNode;
+    /** `sm` (28px) for filter rows, next to `sm` selects and search. */
+    size?: "sm" | "md";
     title?: string;
     disabled?: boolean;
     className?: string;
 };
 /**
- * A single on/off filter on the same 28px chip as PillToggles, e.g. "only decision makers": when on, the chip gets the
- * accent ring. Keep a changing count inside at a fixed width, so the chip never resizes.
+ * A single on/off filter, e.g. "only deals without a next step" (owner, 2026-12-08: a bare toggle button read as a
+ * label): the white box of the inputs and selects beside it, with the kit's checkbox at the start, so it is plainly
+ * something to click and plainly on or off. One button (`aria-pressed`), not a checkbox inside a button. Keep a
+ * changing count at a fixed width (`tabular-nums`, a `min-width`), so the box never resizes.
  */
-export declare function PillToggle({ pressed, onPressedChange, children, title, disabled, className }: PillToggleProps): import("react").JSX.Element;
+export declare function CheckToggle({ checked, onCheckedChange, children, size, title, disabled, className }: CheckToggleProps): import("react").JSX.Element;
 export type QuickDateProps = {
     /** Quick choices with their dates, computed by the app (e.g. "Tomorrow" = tomorrow 10:00); none by default. */
     terms?: QuickTerm[];

@@ -1,5 +1,5 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { cx } from "../cx";
 import { formatQuickDate, fromDateInputs, matchQuickTerm, toDateInput, toTimeInput } from "../dates";
 import { Button } from "./Button";
@@ -48,11 +48,13 @@ export function PillToggles({ options, value, onValueChange, className, ...props
     return (_jsx("div", { role: "group", "aria-label": props["aria-label"], className: cx("fui-pill-toggles", className), children: options.map((option) => (_jsx("button", { type: "button", "aria-pressed": value.includes(option.value), title: option.title, className: "fui-pill-toggle", onClick: () => toggle(option.value), children: option.label }, option.value))) }));
 }
 /**
- * A single on/off filter on the same 28px chip as PillToggles, e.g. "only decision makers": when on, the chip gets the
- * accent ring. Keep a changing count inside at a fixed width, so the chip never resizes.
+ * A single on/off filter, e.g. "only deals without a next step" (owner, 2026-12-08: a bare toggle button read as a
+ * label): the white box of the inputs and selects beside it, with the kit's checkbox at the start, so it is plainly
+ * something to click and plainly on or off. One button (`aria-pressed`), not a checkbox inside a button. Keep a
+ * changing count at a fixed width (`tabular-nums`, a `min-width`), so the box never resizes.
  */
-export function PillToggle({ pressed, onPressedChange, children, title, disabled, className }) {
-    return (_jsx("button", { type: "button", "aria-pressed": pressed, title: title, disabled: disabled, "data-single": "", className: cx("fui-pill-toggle", className), onClick: () => onPressedChange(!pressed), children: children }));
+export function CheckToggle({ checked, onCheckedChange, children, size = "md", title, disabled, className }) {
+    return (_jsxs("button", { type: "button", "aria-pressed": checked, "data-size": size, title: title, disabled: disabled, className: cx("fui-input fui-check-toggle", className), onClick: () => onCheckedChange(!checked), children: [_jsx("span", { className: "fui-checkbox", "data-state": checked ? "checked" : "unchecked", "aria-hidden": true, children: checked && (_jsx("span", { className: "fui-checkbox__indicator", children: _jsx(Check, {}) })) }), children] }));
 }
 // Value of the "now" / "today" chip; term ids are the app's own and never start with "fui:".
 const NOW = "fui:now";
