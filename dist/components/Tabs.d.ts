@@ -64,8 +64,8 @@ export type SegmentedControlProps<T extends string> = {
      */
     scale?: boolean | "from";
     /**
-     * Muted caption inside an input-styled frame, like MultiSelect's: lines the control up with filter pickers. The
-     * field adds the colon ("Level: …").
+     * Muted caption at the start of the same grey track ("Level: …"; the field adds the colon), e.g. for a filter whose
+     * options don't name it.
      */
     label?: ReactNode;
     /**
@@ -88,7 +88,7 @@ export type SegmentedTogglesProps<T extends string> = {
     onValueChange: (value: T[]) => void;
     /** Describes the group for screen readers, e.g. "Levels". */
     "aria-label"?: string;
-    /** Muted caption inside an input-styled frame, as on SegmentedControl (with the colon). */
+    /** Muted caption at the start of the track, as on SegmentedControl (with the colon). */
     label?: ReactNode;
     className?: string;
 };
