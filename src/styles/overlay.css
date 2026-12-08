@@ -252,26 +252,22 @@
   }
   .fui-tabs-list[data-scale] .fui-tabs-trigger[data-filled]:focus-visible { box-shadow: var(--fui-focus-ring); }
 
-  /* SegmentedControl `label`: the frame of a small input (28px, 1px ring) with a muted caption, as MultiSelect's
-     trigger; the segments sit inside on a transparent track, 22px high. */
+  /* SegmentedControl `label`: the same grey 28px track as the plain control, with the muted caption at its start
+     (owner, 2026-12-08: a switch looks like a switch with or without a caption; white is for fields and pills). */
   .fui-segmented-field {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     height: 28px;
-    padding: 0 3px 0 8px;
+    padding: 2px 2px 2px 8px;
     border-radius: 6px;
-    background: var(--background);
-    box-shadow: inset 0 0 0 1px var(--input);
-    font-size: 13px;
-    line-height: 20px;
-    transition: box-shadow 0.12s;
+    background: var(--fui-subtle);
+    font-size: 12px;
+    line-height: 16px;
   }
-  .fui-segmented-field:hover { box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
   .fui-segmented-field__label { color: var(--muted-foreground); white-space: nowrap; }
   .fui-segmented-field > .fui-tabs-list[data-variant="segmented"] { padding: 0; background: transparent; }
-  .fui-segmented-field .fui-tabs-trigger[data-variant="segmented"] { height: 22px; border-radius: 4px; }
   .fui-segmented-field .fui-tabs-list[data-scale] .fui-tabs-trigger { min-width: 24px; }
 
   .fui-tabs-trigger[data-variant="line"] {
