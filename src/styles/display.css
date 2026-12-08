@@ -1118,29 +1118,29 @@
   .fui-board__fold { margin: -2px -6px -2px auto; }
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
-  /* 4px on top and right so the scroll box doesn't clip a card's focus ring (2px offset + 2px). Every column keeps an
-     8px gutter on the right, scrolling or not, so cards are equally wide everywhere; the scrollbar lives in it. The
-     5px margin puts the thumb midway: 4px padding + 2px border = 6px from the cards, 2px border + 5px margin − the 1px
-     inset ring = 6px from the column's edge. */
+  /* Every column keeps a 6px scrollbar gutter on the right, scrolling or not, so cards are equally wide everywhere.
+     The thumb (4px) stands midway, 2px clear on both sides: 2px padding − the card's 1px outer border + 1px of the
+     gutter to the card; 1px of the gutter + 2px margin − the column's 1px inset ring to the column's edge. 4px on top
+     keep the first card off the header. A card's focus ring is drawn inside it (below), so nothing needs more room. */
   .fui-board__cards {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
     min-height: 0;
-    margin: 0 5px 0 0;
-    padding: 4px 4px 8px 8px;
+    margin: 0 2px 0 0;
+    padding: 4px 2px 8px 8px;
     overflow-y: auto;
     scrollbar-gutter: stable;
     list-style: none;
   }
-  /* A quiet scrollbar instead of the system one: a 4px rounded thumb midway between the cards and the column's edge,
-     no track fill, no arrows. Chrome/Safari draw it from the ::-webkit-scrollbar parts, which they ignore once scrollbar-width or
-     scrollbar-color is set, so those two are for Firefox only. */
-  .fui-board__cards::-webkit-scrollbar { width: 8px; }
+  /* A quiet scrollbar instead of the system one: a 4px rounded thumb, no track fill, no arrows. Chrome/Safari draw it
+     from the ::-webkit-scrollbar parts, which they ignore once scrollbar-width or scrollbar-color is set, so those two
+     are for Firefox only. */
+  .fui-board__cards::-webkit-scrollbar { width: 6px; }
   .fui-board__cards::-webkit-scrollbar-track { margin-block: 4px; background: transparent; }
   .fui-board__cards::-webkit-scrollbar-thumb {
-    border: 2px solid transparent;
+    border: 1px solid transparent;
     border-radius: 999px;
     background: color-mix(in oklab, var(--foreground) 18%, transparent) padding-box;
   }
@@ -1150,6 +1150,12 @@
     .fui-board__cards { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent; }
   }
   .fui-board__card { min-width: 0; }
+  /* The focus ring inside the card, like the selected card's outline: outside it would need room the column's scroll
+     box doesn't have (and would be clipped at the column's edge). */
+  .fui-board .fui-board__card > .fui-card:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--border), inset 0 0 0 2px color-mix(in oklab, var(--ring) 55%, transparent);
+  }
   .fui-board__card[draggable="true"] { cursor: grab; }
   .fui-board__card[data-dragging] { opacity: 0.5; }
   .fui-board__empty {
