@@ -1122,17 +1122,19 @@
      The thumb (4px) stands midway, 4px clear on both sides: 4px padding − the card's 1px outer border + 1px of the
      gutter to the card; 1px of the gutter + 4px margin − the column's 1px inset ring to the column's edge (2px each
      felt cramped, 6px wasted the card's width). 4px on top keep the first card off the header. A card's focus ring is
-     drawn inside it (below), so the padding doesn't have to hold it. The bottom space is a margin, not padding, so a
-     scrolling column cuts its cards 7px above its bottom edge, as far as the cards stand from its left edge (8px less
-     the card's 1px outer border, which the 1px padding keeps). */
+     drawn inside it (below), so the padding doesn't have to hold it.
+     The list is the clip window of a scrolling column: a rounded box inset in the column, 7px from its left and bottom
+     edges (the cards' 8px less their 1px outer border, which the 1px padding keeps). Its 9px radius is the cards' own
+     outer contour (8px + the 1px border), so a card sliding out of view is cut along the shape of its corners. */
   .fui-board__cards {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
     min-height: 0;
-    margin: 0 4px 7px 0;
-    padding: 4px 4px 1px 8px;
+    margin: 0 4px 7px 7px;
+    padding: 4px 4px 1px 1px;
+    border-radius: 9px;
     overflow-y: auto;
     scrollbar-gutter: stable;
     list-style: none;
@@ -1141,7 +1143,8 @@
      from the ::-webkit-scrollbar parts, which they ignore once scrollbar-width or scrollbar-color is set, so those two
      are for Firefox only. */
   .fui-board__cards::-webkit-scrollbar { width: 6px; }
-  .fui-board__cards::-webkit-scrollbar-track { margin-block: 4px; background: transparent; }
+  /* 6px off the ends: the thumb stays clear of the window's rounded corners. */
+  .fui-board__cards::-webkit-scrollbar-track { margin-block: 6px; background: transparent; }
   .fui-board__cards::-webkit-scrollbar-thumb {
     border: 1px solid transparent;
     border-radius: 999px;
