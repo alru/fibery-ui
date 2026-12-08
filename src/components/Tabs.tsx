@@ -100,7 +100,10 @@ export type SegmentedControlProps<T extends string> = {
    * D, C, B, A fills all four; "A" fills one).
    */
   scale?: boolean | "from";
-  /** Muted caption inside an input-styled frame, like MultiSelect's: lines the control up with filter pickers. */
+  /**
+   * Muted caption inside an input-styled frame, like MultiSelect's: lines the control up with filter pickers. The
+   * field adds the colon ("Level: …").
+   */
   label?: ReactNode;
   /**
    * Takes the full width of its container, the room left over shared equally by the options — for a form field,
@@ -161,7 +164,7 @@ export function SegmentedControl<T extends string>({options, value, onValueChang
   );
   return label ? (
     <div className={cx("fui-segmented-field", className)}>
-      <span className="fui-segmented-field__label">{label}</span>
+      <span className="fui-segmented-field__label">{label}:</span>
       {group}
     </div>
   ) : (
@@ -177,7 +180,7 @@ export type SegmentedTogglesProps<T extends string> = {
   onValueChange: (value: T[]) => void;
   /** Describes the group for screen readers, e.g. "Levels". */
   "aria-label"?: string;
-  /** Muted caption inside an input-styled frame, as on SegmentedControl. */
+  /** Muted caption inside an input-styled frame, as on SegmentedControl (with the colon). */
   label?: ReactNode;
   className?: string;
 };
@@ -218,7 +221,7 @@ export function SegmentedToggles<T extends string>({options, value, onValueChang
   );
   return label ? (
     <div className={cx("fui-segmented-field", className)}>
-      <span className="fui-segmented-field__label">{label}</span>
+      <span className="fui-segmented-field__label">{label}:</span>
       {group}
     </div>
   ) : (
