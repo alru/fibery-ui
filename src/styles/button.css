@@ -36,12 +36,16 @@
   .fui-button[data-variant="secondary"] { background: var(--fui-subtle); color: var(--foreground); }
   .fui-button[data-variant="secondary"]:hover { background: var(--fui-pressed); }
 
+  /* The inputs' ring, so a button next to fields and filters has their frame (owner, 2026-12-08). */
   .fui-button[data-variant="outline"] {
     background: var(--background);
     color: var(--foreground);
-    box-shadow: inset 0 0 0 1px var(--border);
+    box-shadow: inset 0 0 0 1px var(--input);
   }
-  .fui-button[data-variant="outline"]:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); }
+  .fui-button[data-variant="outline"]:hover {
+    background: color-mix(in oklab, var(--background), var(--foreground) 5%);
+    box-shadow: inset 0 0 0 1px var(--fui-line-strong);
+  }
 
   /* Fibery's default toolbar look: no fill, muted text. */
   .fui-button[data-variant="ghost"] { background: transparent; color: var(--muted-foreground); }
