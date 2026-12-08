@@ -1,5 +1,6 @@
 // Choice chips: ChipGroup — separate small chips that wrap, one value at a time, the rest in a «ещё ▾» menu —,
-// PillToggles — the app's pills as toggles, several values at a time — and
+// PillToggles — the app's pills switching their values in or out of the results —, PillToggle — one on/off filter on
+// the same chip — and
 // QuickDate: the kit's DateInput and TimeInput with quick terms ("Now", "Tomorrow", "+1 week") under them as chips,
 // and the picked date spelled out under the chips.
 import {type KeyboardEvent, type ReactNode} from "react";
@@ -128,7 +129,7 @@ export type PillToggleOption<T extends string> = {
 
 export type PillTogglesProps<T extends string> = {
   options: PillToggleOption<T>[];
-  /** The values switched on; `[]` — none, i.e. the filter is off. */
+  /** The values included in the results; all of them when nothing is filtered out. */
   value: T[];
   onValueChange: (value: T[]) => void;
   "aria-label"?: string;
@@ -136,10 +137,9 @@ export type PillTogglesProps<T extends string> = {
 };
 
 /**
- * Filter by several values as a row of the app's own pills (e.g. status badges, a hint "?" inside them works), each on
- * a 28px chip that toggles it. A picked chip gets the accent ring; while some are on, the others' pills fade to grey,
- * so the picked ones stand out without changing anything's size; with none on, all look normal and nothing is
- * filtered. `onValueChange` keeps the order of `options`.
+ * Filter that includes or excludes values (owner, 2026-12-08): a row of the app's own pills (e.g. status badges, a
+ * hint "?" inside them works), each on a 28px chip that switches its value in or out of the results. An included pill
+ * looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order of `options`.
  */
 export function PillToggles<T extends string>({options, value, onValueChange, className, ...props}: PillTogglesProps<T>) {
   const toggle = (option: T) => {
@@ -147,7 +147,7 @@ export function PillToggles<T extends string>({options, value, onValueChange, cl
     onValueChange(options.map((o) => o.value).filter((v) => on.includes(v)));
   };
   return (
-    <div role="group" aria-label={props["aria-label"]} data-some={value.length ? "" : undefined} className={cx("fui-pill-toggles", className)}>
+    <div role="group" aria-label={props["aria-label"]} className={cx("fui-pill-toggles", className)}>
       {options.map((option) => (
         <button
           key={option.value}
@@ -161,6 +161,37 @@ export function PillToggles<T extends string>({options, value, onValueChange, cl
         </button>
       ))}
     </div>
+  );
+}
+
+export type PillToggleProps = {
+  /** The filter is on. */
+  pressed: boolean;
+  onPressedChange: (pressed: boolean) => void;
+  /** Text of the chip, e.g. an icon, "Decision makers" and a count. */
+  children: ReactNode;
+  title?: string;
+  disabled?: boolean;
+  className?: string;
+};
+
+/**
+ * A single on/off filter on the same 28px chip as PillToggles, e.g. "only decision makers": when on, the chip gets the
+ * accent ring. Keep a changing count inside at a fixed width, so the chip never resizes.
+ */
+export function PillToggle({pressed, onPressedChange, children, title, disabled, className}: PillToggleProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      title={title}
+      disabled={disabled}
+      data-single=""
+      className={cx("fui-pill-toggle", className)}
+      onClick={() => onPressedChange(!pressed)}
+    >
+      {children}
+    </button>
   );
 }
 
