@@ -36,19 +36,33 @@ export type PillToggleOption<T extends string> = {
 };
 export type PillTogglesProps<T extends string> = {
     options: PillToggleOption<T>[];
-    /** The values switched on; `[]` — none, i.e. the filter is off. */
+    /** The values included in the results; all of them when nothing is filtered out. */
     value: T[];
     onValueChange: (value: T[]) => void;
     "aria-label"?: string;
     className?: string;
 };
 /**
- * Filter by several values as a row of the app's own pills (e.g. status badges, a hint "?" inside them works), each on
- * a 28px chip that toggles it. A picked chip gets the accent ring; while some are on, the others' pills fade to grey,
- * so the picked ones stand out without changing anything's size; with none on, all look normal and nothing is
- * filtered. `onValueChange` keeps the order of `options`.
+ * Filter that includes or excludes values (owner, 2026-12-08): a row of the app's own pills (e.g. status badges, a
+ * hint "?" inside them works), each on a 28px chip that switches its value in or out of the results. An included pill
+ * looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order of `options`.
  */
 export declare function PillToggles<T extends string>({ options, value, onValueChange, className, ...props }: PillTogglesProps<T>): import("react").JSX.Element;
+export type PillToggleProps = {
+    /** The filter is on. */
+    pressed: boolean;
+    onPressedChange: (pressed: boolean) => void;
+    /** Text of the chip, e.g. an icon, "Decision makers" and a count. */
+    children: ReactNode;
+    title?: string;
+    disabled?: boolean;
+    className?: string;
+};
+/**
+ * A single on/off filter on the same 28px chip as PillToggles, e.g. "only decision makers": when on, the chip gets the
+ * accent ring. Keep a changing count inside at a fixed width, so the chip never resizes.
+ */
+export declare function PillToggle({ pressed, onPressedChange, children, title, disabled, className }: PillToggleProps): import("react").JSX.Element;
 export type QuickDateProps = {
     /** Quick choices with their dates, computed by the app (e.g. "Tomorrow" = tomorrow 10:00); none by default. */
     terms?: QuickTerm[];

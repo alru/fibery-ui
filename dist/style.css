@@ -1815,9 +1815,9 @@
   .fui-chip:disabled { opacity: 0.5; cursor: default; }
   .fui-chip > svg { width: 12px; height: 12px; }
 
-  /* ─── PillToggles: each pill sits on an opaque 28px chip (a tinted pill straight on a grey page reads washed out),
-     so the row matches the height of the other filters. A picked chip gets the accent ring; while some are picked,
-     the others' pills fade to grey, the chip itself stays. Nothing changes size. ─── */
+  /* ─── PillToggles / PillToggle: each pill sits on an opaque 28px chip (a tinted pill straight on a grey page reads
+     washed out), so the row matches the height of the other filters. In a group an excluded value's pill fades to
+     grey, the chip itself stays; a single toggle that is on gets the accent ring. Nothing changes size. ─── */
   .fui-pill-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   .fui-pill-toggle {
     display: inline-flex;
@@ -1835,13 +1835,16 @@
   .fui-pill-toggle > * { transition: opacity 0.12s, filter 0.12s; }
   .fui-pill-toggle:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); }
   .fui-pill-toggle:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--border), var(--fui-focus-ring); }
-  .fui-pill-toggle[aria-pressed="true"] {
+  .fui-pill-toggles .fui-pill-toggle[aria-pressed="false"] > * { opacity: 0.45; filter: grayscale(1); }
+  .fui-pill-toggles .fui-pill-toggle[aria-pressed="false"]:hover > * { opacity: 0.8; }
+  .fui-pill-toggle[data-single] { gap: 4px; padding: 0 10px; color: var(--foreground); font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; }
+  .fui-pill-toggle[data-single] > svg { width: 14px; height: 14px; }
+  .fui-pill-toggle[data-single][aria-pressed="true"] {
     background: color-mix(in oklab, var(--background), var(--primary) 8%);
     box-shadow: inset 0 0 0 1.5px var(--primary);
   }
-  .fui-pill-toggle[aria-pressed="true"]:focus-visible { box-shadow: inset 0 0 0 1.5px var(--primary), var(--fui-focus-ring); }
-  .fui-pill-toggles[data-some] .fui-pill-toggle[aria-pressed="false"] > * { opacity: 0.5; filter: grayscale(1); }
-  .fui-pill-toggles[data-some] .fui-pill-toggle[aria-pressed="false"]:hover > * { opacity: 0.85; filter: none; }
+  .fui-pill-toggle[data-single][aria-pressed="true"]:focus-visible { box-shadow: inset 0 0 0 1.5px var(--primary), var(--fui-focus-ring); }
+  .fui-pill-toggle:disabled { opacity: 0.5; cursor: default; }
 
   /* ─── QuickDate: the inputs on top, the chips under them, then the picked date in quiet text ─── */
   .fui-quick-date { display: flex; flex-direction: column; gap: 6px; min-width: 0; }

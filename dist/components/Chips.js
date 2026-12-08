@@ -35,17 +35,23 @@ export function ChipGroup({ options, value, onValueChange, visible, deselectable
             }), hidden.length > 0 && (_jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { asChild: true, children: _jsxs("button", { type: "button", className: "fui-chip", "data-picked": hiddenPick ? "" : undefined, disabled: disabled, children: [hiddenPick ? (_jsxs(_Fragment, { children: [hiddenPick.glyph, hiddenPick.label] })) : (t.more), _jsx(ChevronDown, {})] }) }), _jsx(DropdownMenuContent, { children: hidden.map((option) => (_jsx(DropdownMenuItem, { icon: option.glyph, title: option.title, onSelect: () => pick(option.value), children: option.label }, option.value))) })] }))] }));
 }
 /**
- * Filter by several values as a row of the app's own pills (e.g. status badges, a hint "?" inside them works), each on
- * a 28px chip that toggles it. A picked chip gets the accent ring; while some are on, the others' pills fade to grey,
- * so the picked ones stand out without changing anything's size; with none on, all look normal and nothing is
- * filtered. `onValueChange` keeps the order of `options`.
+ * Filter that includes or excludes values (owner, 2026-12-08): a row of the app's own pills (e.g. status badges, a
+ * hint "?" inside them works), each on a 28px chip that switches its value in or out of the results. An included pill
+ * looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order of `options`.
  */
 export function PillToggles({ options, value, onValueChange, className, ...props }) {
     const toggle = (option) => {
         const on = value.includes(option) ? value.filter((v) => v !== option) : [...value, option];
         onValueChange(options.map((o) => o.value).filter((v) => on.includes(v)));
     };
-    return (_jsx("div", { role: "group", "aria-label": props["aria-label"], "data-some": value.length ? "" : undefined, className: cx("fui-pill-toggles", className), children: options.map((option) => (_jsx("button", { type: "button", "aria-pressed": value.includes(option.value), title: option.title, className: "fui-pill-toggle", onClick: () => toggle(option.value), children: option.label }, option.value))) }));
+    return (_jsx("div", { role: "group", "aria-label": props["aria-label"], className: cx("fui-pill-toggles", className), children: options.map((option) => (_jsx("button", { type: "button", "aria-pressed": value.includes(option.value), title: option.title, className: "fui-pill-toggle", onClick: () => toggle(option.value), children: option.label }, option.value))) }));
+}
+/**
+ * A single on/off filter on the same 28px chip as PillToggles, e.g. "only decision makers": when on, the chip gets the
+ * accent ring. Keep a changing count inside at a fixed width, so the chip never resizes.
+ */
+export function PillToggle({ pressed, onPressedChange, children, title, disabled, className }) {
+    return (_jsx("button", { type: "button", "aria-pressed": pressed, title: title, disabled: disabled, "data-single": "", className: cx("fui-pill-toggle", className), onClick: () => onPressedChange(!pressed), children: children }));
 }
 // Value of the "now" / "today" chip; term ids are the app's own and never start with "fui:".
 const NOW = "fui:now";
