@@ -33,7 +33,7 @@ export function SegmentedControl({ options, value, onValueChange, scale, label, 
             const active = option.value === value;
             return (_jsxs("button", { type: "button", role: "radio", "aria-checked": active, tabIndex: active ? 0 : -1, "data-value": option.value, "data-variant": "segmented", "data-state": active ? "active" : "inactive", "data-filled": (scale === "from" ? index >= selectedIndex : scale && index <= selectedIndex) ? "" : undefined, className: "fui-tabs-trigger", onClick: () => onValueChange(option.value), children: [option.glyph, option.label] }, option.value));
         }) }));
-    return label ? (_jsxs("div", { className: cx("fui-segmented-field", className), children: [_jsx("span", { className: "fui-segmented-field__label", children: label }), group] })) : (group);
+    return label ? (_jsxs("div", { className: cx("fui-segmented-field", className), children: [_jsxs("span", { className: "fui-segmented-field__label", children: [label, ":"] }), group] })) : (group);
 }
 /**
  * SegmentedControl's look with independent toggles: each option turns on and off by itself and is filled while on,
@@ -45,5 +45,5 @@ export function SegmentedToggles({ options, value, onValueChange, label, classNa
             const on = value.includes(option.value);
             return (_jsxs("button", { type: "button", "aria-pressed": on, "data-variant": "segmented", "data-filled": on ? "" : undefined, className: "fui-tabs-trigger", onClick: () => toggle(option.value), children: [option.glyph, option.label] }, option.value));
         }) }));
-    return label ? (_jsxs("div", { className: cx("fui-segmented-field", className), children: [_jsx("span", { className: "fui-segmented-field__label", children: label }), group] })) : (group);
+    return label ? (_jsxs("div", { className: cx("fui-segmented-field", className), children: [_jsxs("span", { className: "fui-segmented-field__label", children: [label, ":"] }), group] })) : (group);
 }
