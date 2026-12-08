@@ -1119,8 +1119,8 @@
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
   /* The list is the clip window of a scrolling column: a rounded box inset in the column, 7px from its left and bottom
-     edges (the cards' 8px less their 1px outer border, which the 1px padding keeps). Its 9px radius is the cards' own
-     outer contour (8px + the 1px border), so a card sliding out of view is cut along the shape of its corners. 4px on
+     edges (the cards' 8px less their 1px outer border, which the 1px padding keeps). Its 6px radius is a step below
+     the column's 8px, as a nested box should be (owner, 2026-12-08: the cards' own 9px contour looked too round). 4px on
      top keep the first card off the header. A card's focus ring is drawn inside it (below), so the padding doesn't
      have to hold it. The native scrollbar is hidden: it would sit inside the window. The board draws its own thumb in
      the 13px on the right, 4px clear of the cards and 4px clear of the column's 1px ring, in every column alike, so
@@ -1134,7 +1134,7 @@
     min-height: 0;
     margin: 0 13px 7px 7px;
     padding: 4px 1px 1px;
-    border-radius: 9px;
+    border-radius: 6px;
     overflow-y: auto;
     scrollbar-width: none;
     list-style: none;
