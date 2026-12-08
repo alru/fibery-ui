@@ -342,7 +342,9 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 <div className="min-h-screen bg-muted"><Page>…</Page></div>
 <Page width="wide">…</Page>                              // full width, still padded
 
-// Kanban board: columns 248px (--fui-board-column), as tall as the tallest; scrolls sideways inside itself.
+// Kanban board: columns 248px (--fui-board-column), as tall as the tallest but ending at the window's bottom edge —
+// a longer column scrolls its cards under its header; scrolls sideways inside itself, and then its empty space pans
+// it with a mouse drag (grab cursor). Put it last on the page.
 // Native HTML5 drag and drop, no dependencies: a drop only calls onMove — the app moves the card (and puts it back
 // if Fibery refuses). canDrag keeps a card in place; `collapsed` starts a column as a 56px strip (click or a card
 // dragged over opens it, a button folds it back); `foldable` on the board gives every column that button (they start
