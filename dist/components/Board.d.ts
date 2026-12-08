@@ -1,4 +1,9 @@
 import { type ReactNode } from "react";
+/**
+ * Saves a column of the board with this `persistKey` as open (or folded), for a link from another screen that should
+ * land on it unfolded, e.g. "Open on the board" for a queue that starts folded. Call it before navigating there.
+ */
+export declare function setBoardColumnOpen(persistKey: string, columnId: string, open: boolean): void;
 export type BoardColumn<T> = {
     id: string;
     /** Column name, e.g. the status. */
@@ -48,6 +53,12 @@ export type BoardProps<T> = {
      * it only `collapsed` columns fold.
      */
     foldable?: boolean;
+    /**
+     * Remembers which columns the user folded or unfolded between visits (localStorage, per user and browser, like
+     * `usePersistentState`); a stable name unique within the app, e.g. `"deals"`. Without it folds last until the board
+     * unmounts. Columns with an app-kept `open` are not saved.
+     */
+    persistKey?: string;
     "aria-label"?: string;
     className?: string;
 };
@@ -57,4 +68,4 @@ export type BoardProps<T> = {
  * right, `note` under it. Drag a card onto another column to move it; the column under it gets a focus-colored ring.
  * Keyboard and touch users need the same move elsewhere, e.g. in the card's menu.
  */
-export declare function Board<T>({ columns, cardId, renderCard, onMove, canDrag, limit, onMore, moreLabel, foldable, "aria-label": label, className, }: BoardProps<T>): import("react").JSX.Element;
+export declare function Board<T>({ columns, cardId, renderCard, onMove, canDrag, limit, onMore, moreLabel, foldable, persistKey, "aria-label": label, className, }: BoardProps<T>): import("react").JSX.Element;

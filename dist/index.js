@@ -17,7 +17,7 @@ export { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuConte
 export { Tabs, TabsList, TabsTrigger, TabsContent, SegmentedControl, SegmentedToggles, } from "./components/Tabs";
 export { Highlight, normalizeSearchText, searchTokens } from "./components/Highlight";
 export { Table, TableGroupRow, SortHeader } from "./components/Table";
-export { Board } from "./components/Board";
+export { Board, setBoardColumnOpen } from "./components/Board";
 export { MetricCard } from "./components/Metric";
 export { formatDelta } from "./metrics";
 export { HeatValue } from "./components/HeatValue";

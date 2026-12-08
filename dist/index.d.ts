@@ -16,7 +16,7 @@ export { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuConte
 export { Tabs, TabsList, TabsTrigger, TabsContent, SegmentedControl, SegmentedToggles, type TabsListProps, type TabsTriggerProps, type TabsContentProps, type SegmentedControlProps, type SegmentedTogglesProps, type SegmentedOption, } from "./components/Tabs";
 export { Highlight, normalizeSearchText, searchTokens, type HighlightProps } from "./components/Highlight";
 export { Table, TableGroupRow, SortHeader, type TableProps, type TableGroupRowProps, type SortHeaderProps } from "./components/Table";
-export { Board, type BoardColumn, type BoardProps } from "./components/Board";
+export { Board, setBoardColumnOpen, type BoardColumn, type BoardProps } from "./components/Board";
 export { MetricCard, type MetricCardProps, type MetricCompare } from "./components/Metric";
 export { formatDelta } from "./metrics";
 export { HeatValue, type HeatValueProps } from "./components/HeatValue";

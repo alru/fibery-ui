@@ -2,23 +2,43 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // Kanban board: columns of cards by status, cards dragged between columns with native HTML5 drag and drop (no
 // dependencies). The app owns the data: a drop only reports onMove, the app moves the card (and puts it back if the
 // write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board), and with
-// `foldable` any column can be folded by the user.
+// `foldable` any column can be folded by the user. With `persistKey` the folds are remembered between visits.
 import { useId, useState } from "react";
 import { FoldHorizontal } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { useKitTexts } from "./KitLang";
+import { persistentStorageKey, usePersistentState } from "./PersistentState";
+const isFolds = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && Object.values(v).every((x) => typeof x === "boolean");
+const foldsKey = (persistKey) => `board.${persistKey}`;
+/**
+ * Saves a column of the board with this `persistKey` as open (or folded), for a link from another screen that should
+ * land on it unfolded, e.g. "Open on the board" for a queue that starts folded. Call it before navigating there.
+ */
+export function setBoardColumnOpen(persistKey, columnId, open) {
+    try {
+        const key = persistentStorageKey(window.location.pathname, foldsKey(persistKey));
+        const raw = window.localStorage.getItem(key);
+        const saved = raw == null ? {} : JSON.parse(raw);
+        window.localStorage.setItem(key, JSON.stringify({ ...(isFolds(saved) ? saved : {}), [columnId]: open }));
+    }
+    catch {
+        // Storage blocked or a broken value: the board opens in its starting state.
+    }
+}
 /**
  * Columns side by side (248px each, `--fui-board-column` to change), as tall as the tallest one; the board scrolls
  * sideways inside itself when they don't fit, the page doesn't. Column header: title, count (tabular), `aside` on the
  * right, `note` under it. Drag a card onto another column to move it; the column under it gets a focus-colored ring.
  * Keyboard and touch users need the same move elsewhere, e.g. in the card's menu.
  */
-export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50, onMore, moreLabel, foldable, "aria-label": label, className, }) {
+export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50, onMore, moreLabel, foldable, persistKey, "aria-label": label, className, }) {
     const t = useKitTexts();
     const baseId = useId();
-    // Columns the user turned away from their starting state (open, or folded for `collapsed` ones).
-    const [turned, setTurned] = useState(new Set());
+    // Both hooks always run (hooks can't be conditional); persistKey picks the one in use.
+    const [memoryFolds, setMemoryFolds] = useState({});
+    const [savedFolds, setSavedFolds] = usePersistentState(foldsKey(persistKey ?? ""), {}, isFolds);
+    const [folds, setFolds] = persistKey ? [savedFolds, setSavedFolds] : [memoryFolds, setMemoryFolds];
     const [showAll, setShowAll] = useState(new Set());
     const [drag, setDrag] = useState(null);
     const [over, setOver] = useState(null);
@@ -30,11 +50,11 @@ export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50
             next.delete(id);
         return next;
     };
-    const isOpen = (column) => column.open ?? (column.collapsed === true) === turned.has(column.id);
+    const isOpen = (column) => column.open ?? folds[column.id] ?? column.collapsed !== true;
     const open = (column, on) => {
         column.onOpenChange?.(on);
         if (column.open === undefined)
-            setTurned((s) => toggle(s, column.id, on === (column.collapsed === true)));
+            setFolds((f) => ({ ...f, [column.id]: on }));
     };
     const endDrag = () => {
         setDrag(null);
