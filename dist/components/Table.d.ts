@@ -36,8 +36,8 @@ export type SortHeaderProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, "onCl
 };
 /**
  * Sortable header cell: renders the `<th>` itself (so it carries `aria-sort`) with a button across the whole cell.
- * The arrow (↑ / ↓, 12px) follows the text only on the active column; the others keep its place, so headers never
- * shift when the sort changes.
+ * The arrow (↑ / ↓, 12px) follows the text on the active column; the others keep its place, so headers never shift
+ * when the sort changes, and show a muted ↕ there on hover or focus.
  */
 export declare function SortHeader({ active, dir, onSort, className, children, ...props }: SortHeaderProps): import("react").JSX.Element;
 export type TableGroupRowProps = {
