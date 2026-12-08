@@ -1,12 +1,34 @@
 // Kanban board: columns of cards by status, cards dragged between columns with native HTML5 drag and drop (no
 // dependencies). The app owns the data: a drop only reports onMove, the app moves the card (and puts it back if the
 // write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board), and with
-// `foldable` any column can be folded by the user.
+// `foldable` any column can be folded by the user. With `persistKey` the folds are remembered between visits.
 import {useId, useState, type DragEvent, type ReactNode} from "react";
 import {FoldHorizontal} from "lucide-react";
 import {cx} from "../cx";
 import {Button, IconButton} from "./Button";
 import {useKitTexts} from "./KitLang";
+import {persistentStorageKey, usePersistentState} from "./PersistentState";
+
+// Open state of the columns the user folded or unfolded, by column id; columns not listed keep their starting state.
+type Folds = Readonly<Record<string, boolean>>;
+const isFolds = (v: unknown): v is Folds =>
+  typeof v === "object" && v !== null && !Array.isArray(v) && Object.values(v).every((x) => typeof x === "boolean");
+const foldsKey = (persistKey: string) => `board.${persistKey}`;
+
+/**
+ * Saves a column of the board with this `persistKey` as open (or folded), for a link from another screen that should
+ * land on it unfolded, e.g. "Open on the board" for a queue that starts folded. Call it before navigating there.
+ */
+export function setBoardColumnOpen(persistKey: string, columnId: string, open: boolean): void {
+  try {
+    const key = persistentStorageKey(window.location.pathname, foldsKey(persistKey));
+    const raw = window.localStorage.getItem(key);
+    const saved: unknown = raw == null ? {} : JSON.parse(raw);
+    window.localStorage.setItem(key, JSON.stringify({...(isFolds(saved) ? saved : {}), [columnId]: open}));
+  } catch {
+    // Storage blocked or a broken value: the board opens in its starting state.
+  }
+}
 
 export type BoardColumn<T> = {
   id: string;
@@ -58,6 +80,12 @@ export type BoardProps<T> = {
    * it only `collapsed` columns fold.
    */
   foldable?: boolean;
+  /**
+   * Remembers which columns the user folded or unfolded between visits (localStorage, per user and browser, like
+   * `usePersistentState`); a stable name unique within the app, e.g. `"deals"`. Without it folds last until the board
+   * unmounts. Columns with an app-kept `open` are not saved.
+   */
+  persistKey?: string;
   "aria-label"?: string;
   className?: string;
 };
@@ -80,13 +108,16 @@ export function Board<T>({
   onMore,
   moreLabel,
   foldable,
+  persistKey,
   "aria-label": label,
   className,
 }: BoardProps<T>) {
   const t = useKitTexts();
   const baseId = useId();
-  // Columns the user turned away from their starting state (open, or folded for `collapsed` ones).
-  const [turned, setTurned] = useState<ReadonlySet<string>>(new Set());
+  // Both hooks always run (hooks can't be conditional); persistKey picks the one in use.
+  const [memoryFolds, setMemoryFolds] = useState<Folds>({});
+  const [savedFolds, setSavedFolds] = usePersistentState<Folds>(foldsKey(persistKey ?? ""), {}, isFolds);
+  const [folds, setFolds] = persistKey ? [savedFolds, setSavedFolds] : [memoryFolds, setMemoryFolds];
   const [showAll, setShowAll] = useState<ReadonlySet<string>>(new Set());
   const [drag, setDrag] = useState<Drag | null>(null);
   const [over, setOver] = useState<string | null>(null);
@@ -97,10 +128,10 @@ export function Board<T>({
     else next.delete(id);
     return next;
   };
-  const isOpen = (column: BoardColumn<T>) => column.open ?? (column.collapsed === true) === turned.has(column.id);
+  const isOpen = (column: BoardColumn<T>) => column.open ?? folds[column.id] ?? column.collapsed !== true;
   const open = (column: BoardColumn<T>, on: boolean) => {
     column.onOpenChange?.(on);
-    if (column.open === undefined) setTurned((s) => toggle(s, column.id, on === (column.collapsed === true)));
+    if (column.open === undefined) setFolds((f) => ({...f, [column.id]: on}));
   };
   const endDrag = () => {
     setDrag(null);
