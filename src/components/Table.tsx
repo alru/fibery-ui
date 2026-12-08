@@ -6,7 +6,7 @@
 // `data-selected` tints the row whose details are open (master–detail with a SidePanel). In a `responsive` table,
 // `data-narrow-hide` cells drop out below 720px of the table's width and `data-narrow-only` elements show only then.
 import type {CSSProperties, ReactNode, TableHTMLAttributes, ThHTMLAttributes} from "react";
-import {ArrowDown, ArrowUp} from "lucide-react";
+import {ArrowDown, ArrowUp, ArrowUpDown} from "lucide-react";
 import {cx} from "../cx";
 
 export type TableProps = TableHTMLAttributes<HTMLTableElement> & {
@@ -76,11 +76,11 @@ export type SortHeaderProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, "onCl
 
 /**
  * Sortable header cell: renders the `<th>` itself (so it carries `aria-sort`) with a button across the whole cell.
- * The arrow (↑ / ↓, 12px) follows the text only on the active column; the others keep its place, so headers never
- * shift when the sort changes.
+ * The arrow (↑ / ↓, 12px) follows the text on the active column; the others keep its place, so headers never shift
+ * when the sort changes, and show a muted ↕ there on hover or focus.
  */
 export function SortHeader({active, dir, onSort, className, children, ...props}: SortHeaderProps) {
-  const Arrow = dir === "asc" ? ArrowUp : ArrowDown;
+  const Arrow = !active ? ArrowUpDown : dir === "asc" ? ArrowUp : ArrowDown;
   return (
     <th
       aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : undefined}
