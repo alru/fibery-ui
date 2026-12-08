@@ -90,6 +90,7 @@ const lang = useKitLang();                             // inside the provider, e
 <Button variant="ghost" size="sm" icon={<Plus />}>Add</Button>   // sm 24px | md 28px | lg 32px
 <Button loading>Saving</Button>
 <Button asChild variant="outline"><a href="…">Open</a></Button>
+<Button variant="outline" aria-pressed={on} onClick={toggle}>Select</Button>  // a mode toggle: pressed fill while on
 <IconButton icon={<MoreHorizontal />} aria-label="More" />
 ```
 
