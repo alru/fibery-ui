@@ -1,10 +1,10 @@
-// Choice chips: ChipGroup — separate small chips that wrap, one value at a time, the rest in a «ещё ▾» menu —,
-// PillToggles — the app's pills switching their values in or out of the results —, PillToggle — one on/off filter on
-// the same chip — and
+// Choice chips and filter toggles: ChipGroup — separate small chips that wrap, one value at a time, the rest in a
+// «ещё ▾» menu —, PillToggles — the app's pills switching their values in or out of the results —, CheckToggle — one
+// on/off filter, a checkbox in an input's box — and
 // QuickDate: the kit's DateInput and TimeInput with quick terms ("Now", "Tomorrow", "+1 week") under them as chips,
 // and the picked date spelled out under the chips.
 import {type KeyboardEvent, type ReactNode} from "react";
-import {ChevronDown} from "lucide-react";
+import {Check, ChevronDown} from "lucide-react";
 import {cx} from "../cx";
 import {formatQuickDate, fromDateInputs, matchQuickTerm, toDateInput, toTimeInput, type QuickTerm} from "../dates";
 import {Button} from "./Button";
@@ -165,32 +165,43 @@ export function PillToggles<T extends string>({options, value, onValueChange, cl
   );
 }
 
-export type PillToggleProps = {
+export type CheckToggleProps = {
   /** The filter is on. */
-  pressed: boolean;
-  onPressedChange: (pressed: boolean) => void;
-  /** Text of the chip, e.g. an icon, "Decision makers" and a count. */
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  /** Text after the checkbox, e.g. "No step" and a count. */
   children: ReactNode;
+  /** `sm` (28px) for filter rows, next to `sm` selects and search. */
+  size?: "sm" | "md";
   title?: string;
   disabled?: boolean;
   className?: string;
 };
 
 /**
- * A single on/off filter on the same 28px chip as PillToggles, e.g. "only decision makers": when on, the chip gets the
- * accent ring. Keep a changing count inside at a fixed width, so the chip never resizes.
+ * A single on/off filter, e.g. "only deals without a next step" (owner, 2026-12-08: a bare toggle button read as a
+ * label): the white box of the inputs and selects beside it, with the kit's checkbox at the start, so it is plainly
+ * something to click and plainly on or off. One button (`aria-pressed`), not a checkbox inside a button. Keep a
+ * changing count at a fixed width (`tabular-nums`, a `min-width`), so the box never resizes.
  */
-export function PillToggle({pressed, onPressedChange, children, title, disabled, className}: PillToggleProps) {
+export function CheckToggle({checked, onCheckedChange, children, size = "md", title, disabled, className}: CheckToggleProps) {
   return (
     <button
       type="button"
-      aria-pressed={pressed}
+      aria-pressed={checked}
+      data-size={size}
       title={title}
       disabled={disabled}
-      data-single=""
-      className={cx("fui-pill-toggle", className)}
-      onClick={() => onPressedChange(!pressed)}
+      className={cx("fui-input fui-check-toggle", className)}
+      onClick={() => onCheckedChange(!checked)}
     >
+      <span className="fui-checkbox" data-state={checked ? "checked" : "unchecked"} aria-hidden>
+        {checked && (
+          <span className="fui-checkbox__indicator">
+            <Check />
+          </span>
+        )}
+      </span>
       {children}
     </button>
   );

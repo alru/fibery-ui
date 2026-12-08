@@ -267,10 +267,8 @@
 
   /* ─── PillToggles: one white 28px frame for the whole filter (owner, 2026-12-08: the values of one filter belong
      together, as a switch's segments do), with the ring and corners of the inputs beside it. Each pill inside toggles
-     its value; an excluded value's pill fades to grey. PillToggle: a single on/off filter on such a frame, the accent
-     ring while on. Nothing changes size. ─── */
-  .fui-pill-toggles,
-  .fui-pill-toggle[data-single] {
+     its value; an excluded value's pill fades to grey. Nothing changes size. ─── */
+  .fui-pill-toggles {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -297,16 +295,22 @@
   .fui-pill-toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
   .fui-pill-toggles > .fui-pill-toggle[aria-pressed="false"] > * { opacity: 0.45; filter: grayscale(1); }
   .fui-pill-toggles > .fui-pill-toggle[aria-pressed="false"]:hover > * { opacity: 0.8; }
-  .fui-pill-toggle[data-single] { gap: 4px; padding: 0 10px; color: var(--foreground); font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; }
-  .fui-pill-toggle[data-single]:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
-  .fui-pill-toggle[data-single]:focus-visible { box-shadow: inset 0 0 0 1px var(--input), var(--fui-focus-ring); }
-  .fui-pill-toggle[data-single] > svg { width: 14px; height: 14px; }
-  .fui-pill-toggle[data-single][aria-pressed="true"] {
-    background: color-mix(in oklab, var(--background), var(--primary) 8%);
-    box-shadow: inset 0 0 0 1.5px var(--primary);
-  }
-  .fui-pill-toggle[data-single][aria-pressed="true"]:focus-visible { box-shadow: inset 0 0 0 1.5px var(--primary), var(--fui-focus-ring); }
   .fui-pill-toggle:disabled { opacity: 0.5; cursor: default; }
+
+  /* ─── CheckToggle: one on/off filter as an input's box (ring, hover, focus, sizes) with the kit's checkbox at the
+     start; the box hugs its text instead of filling the row. The checkbox is a picture here, the box is the button. ─── */
+  .fui-check-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .fui-check-toggle[data-size="sm"] { gap: 6px; padding-right: 10px; }
+  .fui-check-toggle > .fui-checkbox { width: 14px; height: 14px; pointer-events: none; }
+  .fui-check-toggle > .fui-checkbox .fui-checkbox__indicator > svg { width: 10px; height: 10px; }
 
   /* ─── QuickDate: the inputs on top, the chips under them, then the picked date in quiet text ─── */
   .fui-quick-date { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
