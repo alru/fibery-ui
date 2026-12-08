@@ -1119,21 +1119,23 @@
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
   /* 4px on top and right so the scroll box doesn't clip a card's focus ring (2px offset + 2px). Every column keeps an
-     8px gutter on the right, scrolling or not, so cards are equally wide everywhere; the scrollbar lives in it. */
+     8px gutter on the right, scrolling or not, so cards are equally wide everywhere; the scrollbar lives in it. The
+     5px margin puts the thumb midway: 4px padding + 2px border = 6px from the cards, 2px border + 5px margin − the 1px
+     inset ring = 6px from the column's edge. */
   .fui-board__cards {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
     min-height: 0;
-    margin: 0;
+    margin: 0 5px 0 0;
     padding: 4px 4px 8px 8px;
     overflow-y: auto;
     scrollbar-gutter: stable;
     list-style: none;
   }
-  /* A quiet scrollbar instead of the system one: a 4px rounded thumb, 2px off the column's edge, no track fill, no
-     arrows. Chrome/Safari draw it from the ::-webkit-scrollbar parts, which they ignore once scrollbar-width or
+  /* A quiet scrollbar instead of the system one: a 4px rounded thumb midway between the cards and the column's edge,
+     no track fill, no arrows. Chrome/Safari draw it from the ::-webkit-scrollbar parts, which they ignore once scrollbar-width or
      scrollbar-color is set, so those two are for Firefox only. */
   .fui-board__cards::-webkit-scrollbar { width: 8px; }
   .fui-board__cards::-webkit-scrollbar-track { margin-block: 4px; background: transparent; }
