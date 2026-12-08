@@ -406,18 +406,24 @@ export function InlineSelect({
           <span className="fui-inline-edit__value">{shown}</span>
           {saving ? <Spinner size="sm" /> : <ChevronDown className="fui-inline-select__chevron" aria-hidden />}
         </SelectPrimitive.Trigger>
-        <SelectContent align="start">
+        <SelectContent
+          align="start"
+          // The clear row stays in view under a long list.
+          footer={
+            clearable &&
+            value != null && (
+              <>
+                <SelectSeparator />
+                <SelectItem value={CLEAR}>{t.clearValue}</SelectItem>
+              </>
+            )
+          }
+        >
           {options.map((o) => (
             <SelectItem key={o.value} value={o.value} description={o.description}>
               {o.label}
             </SelectItem>
           ))}
-          {clearable && value != null && (
-            <>
-              <SelectSeparator />
-              <SelectItem value={CLEAR}>{t.clearValue}</SelectItem>
-            </>
-          )}
         </SelectContent>
       </SelectPrimitive.Root>
       {error && <span className="fui-field__error">{error}</span>}

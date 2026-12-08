@@ -10,6 +10,7 @@ import {Input, SearchInput, type InputProps} from "./Form";
 import {Highlight, normalizeSearchText, searchTokens} from "./Highlight";
 import {useKitTexts} from "./KitLang";
 import {Popover, PopoverAnchor, PopoverContent, PopoverTrigger} from "./Overlay";
+import {useScrollThumb} from "./ScrollThumb";
 
 export type ComboboxOption = {
   value: string;
@@ -67,38 +68,56 @@ type OptionListProps = {
   separator?: string;
   nav: ReturnType<typeof useOptionNavigation>;
   onPick: (option: ComboboxOption) => void;
+  /** Options from this index on are pinned under the scrolling list, always in view (the Combobox's create row). */
+  pinnedFrom?: number;
 };
 
-function OptionList({options, tokens, emptyText, separator, nav, onPick}: OptionListProps) {
+// The thumb runs this far inside the list's top and bottom edges.
+const LIST_THUMB_INSET = 2;
+
+function OptionList({options, tokens, emptyText, separator, nav, onPick, pinnedFrom = options.length}: OptionListProps) {
+  const scroll = useScrollThumb<HTMLDivElement>(LIST_THUMB_INSET);
   let lastGroup: string | undefined;
+  const row = (option: ComboboxOption, index: number) => {
+    const caption = option.group !== lastGroup ? option.group : undefined;
+    lastGroup = option.group;
+    return (
+      <div key={option.value} role="presentation">
+        {caption && <div className="fui-menu-label">{caption}</div>}
+        <div
+          id={nav.optionId(index)}
+          role="option"
+          aria-selected={index === nav.active}
+          data-highlighted={index === nav.active ? "" : undefined}
+          className="fui-menu-item"
+          onMouseMove={() => index !== nav.active && nav.setActive(index)}
+          // Keep focus in the search field so typing and arrow keys keep working.
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => onPick(option)}
+        >
+          {option.leading != null && <span className="fui-menu-item__leading">{option.leading}</span>}
+          <span className="fui-menu-item__text">
+            <Highlight text={option.text} query={tokens} separator={separator} />
+          </span>
+        </div>
+      </div>
+    );
+  };
+  const pinned = options.slice(pinnedFrom);
+  // The thumb is placed against the popup (positioned in CSS), so it sits in the popup's edge, not over the rows.
   return (
     <div id={nav.listId} role="listbox" className="fui-combobox__list">
-      {options.length === 0 && emptyText && <div className="fui-combobox__empty">{emptyText}</div>}
-      {options.map((option, index) => {
-        const caption = option.group !== lastGroup ? option.group : undefined;
-        lastGroup = option.group;
-        return (
-          <div key={option.value} role="presentation">
-            {caption && <div className="fui-menu-label">{caption}</div>}
-            <div
-              id={nav.optionId(index)}
-              role="option"
-              aria-selected={index === nav.active}
-              data-highlighted={index === nav.active ? "" : undefined}
-              className="fui-menu-item"
-              onMouseMove={() => index !== nav.active && nav.setActive(index)}
-              // Keep focus in the search field so typing and arrow keys keep working.
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => onPick(option)}
-            >
-              {option.leading != null && <span className="fui-menu-item__leading">{option.leading}</span>}
-              <span className="fui-menu-item__text">
-                <Highlight text={option.text} query={tokens} separator={separator} />
-              </span>
-            </div>
-          </div>
-        );
-      })}
+      <div ref={scroll.ref} role="presentation" className="fui-combobox__scroll fui-scroll" onScroll={scroll.onScroll}>
+        {options.length === 0 && emptyText && <div className="fui-combobox__empty">{emptyText}</div>}
+        {options.slice(0, pinnedFrom).map((option, index) => row(option, index))}
+      </div>
+      {scroll.thumb}
+      {pinned.length > 0 && (
+        <div role="presentation" className="fui-popup__footer">
+          {pinnedFrom > 0 && <div role="presentation" className="fui-menu-separator" />}
+          {pinned.map((option, index) => row(option, pinnedFrom + index))}
+        </div>
+      )}
     </div>
   );
 }
@@ -130,7 +149,10 @@ export type ComboboxProps = {
   className?: string;
 };
 
-/** Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. */
+/**
+ * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. The search
+ * field stays on top and the create row under the list while the options scroll.
+ */
 export function Combobox({
   options,
   onSelect,
@@ -184,7 +206,16 @@ export function Combobox({
           onKeyDown={nav.handleKey}
         />
         <div className="fui-combobox__list-wrap">
-          <OptionList options={filtered} tokens={tokens} emptyText={emptyText ?? t.nothingFound} separator={separator} nav={nav} onPick={pick} />
+          <OptionList
+            options={filtered}
+            tokens={tokens}
+            emptyText={emptyText ?? t.nothingFound}
+            separator={separator}
+            nav={nav}
+            onPick={pick}
+            // The create row is an action, not a match: it stays in view under a long list of partial matches.
+            pinnedFrom={filtered[filtered.length - 1]?.value === CREATE_VALUE ? filtered.length - 1 : undefined}
+          />
         </div>
       </PopoverContent>
     </Popover>

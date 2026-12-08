@@ -17,7 +17,31 @@
   .fui-popup[data-state="open"] { animation: fui-pop-in 0.12s ease-out; }
   .fui-popup[data-state="closed"] { animation: fui-fade-out 0.1s ease-in; }
 
-  .fui-menu { max-height: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; }
+  /* ─── Scrolling lists in popups: the kit's thin thumb (useScrollThumb) and pinned footers ───
+     Each list scrolls in a box of its own with the native bar hidden; the popup is the positioned frame the thumb is
+     placed in, over the popup's right edge: it never takes width from the rows, so a popup that starts or stops
+     scrolling (a filter typed into a picker) keeps its size. A footer (a reset, clear or create row) sits under the
+     list and stays in view. */
+  .fui-menu,
+  .fui-select-content,
+  .fui-combobox,
+  .fui-autocomplete { position: relative; }
+  .fui-popup .fui-scroll-thumb { right: 0; }
+  .fui-popup__footer { flex-shrink: 0; }
+  /* The separator's top gap belongs to the footer, so a footer pinned over the list hides the rows scrolled under it. */
+  .fui-popup__footer:has(> .fui-menu-separator:first-child) { padding-top: 4px; }
+  .fui-popup__footer > .fui-menu-separator:first-child { margin-top: 0; }
+  /* Select's footer has to stay inside Radix's viewport (the scroll box), so it sticks to the box's bottom instead. */
+  .fui-popup__footer[data-fui-pinned] { position: sticky; bottom: 0; background: var(--popover); }
+
+  .fui-menu {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--radix-dropdown-menu-content-available-height);
+    overflow: hidden;
+  }
+  /* As wide as the whole menu (the menu's side padding moves inside), so separators still run edge to edge. */
+  .fui-menu__scroll { min-height: 0; margin: 0 -4px; padding: 0 4px; overflow-x: hidden; overflow-y: auto; }
 
   .fui-select-content {
     min-width: var(--radix-select-trigger-width);
@@ -30,7 +54,8 @@
 
   .fui-combobox { width: 320px; padding: 6px; }
   .fui-combobox__list-wrap { margin-top: 6px; }
-  .fui-combobox__list { max-height: 280px; overflow-y: auto; }
+  .fui-combobox__list { display: flex; flex-direction: column; max-height: 280px; }
+  .fui-combobox__scroll { min-height: 0; overflow-y: auto; }
 
   .fui-autocomplete-anchor { display: block; }
   .fui-autocomplete { width: var(--radix-popover-trigger-width); min-width: 240px; padding: 4px; }
