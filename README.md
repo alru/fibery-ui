@@ -590,8 +590,8 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 // `scale="from"`: the selection and everything after it are filled — a threshold filter ("D and up" fills all four).
 <SegmentedControl scale="from" aria-label="Minimum level" value={min} onValueChange={setMin} options={…} />
 
-// `label`: muted caption inside an input-styled frame, like MultiSelect's "Status: All" — use it in a filter row
-// next to MultiSelects so all filters share one look and height (28px).
+// `label`: muted caption "Level:" at the start of the same grey 28px track — a switch keeps its look with or without
+// a caption (white is for fields, selects and pills).
 <SegmentedControl label="Level" scale="from" aria-label="Minimum level" value={min} onValueChange={setMin} options={…} />
 
 // `glyph`: a mark before an option's label — a Dot in the option's Fibery hue, an emoji, an arrow.
