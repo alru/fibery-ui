@@ -46,14 +46,14 @@ export {RelationLink, type RelationLinkProps} from "./components/RelationLink";
 export {Timeline, type TimelineItem, type TimelineProps} from "./components/Timeline";
 export {CountNav, type CountNavItem, type CountNavProps} from "./components/CountNav";
 export {
+  CheckToggle,
   ChipGroup,
-  PillToggle,
   PillToggles,
   QuickDate,
+  type CheckToggleProps,
   type ChipOption,
   type ChipGroupProps,
   type PillToggleOption,
-  type PillToggleProps,
   type PillTogglesProps,
   type QuickDateProps,
 } from "./components/Chips";

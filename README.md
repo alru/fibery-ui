@@ -486,8 +486,10 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 <PillToggles aria-label="Status" value={included} onValueChange={setIncluded}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
 
-// One on/off filter on the same chip; the accent ring while on. Keep a count at a fixed width.
-<PillToggle pressed={onlyMine} onPressedChange={setOnlyMine}><User /> Mine · <span className="w-[3ch]">{n}</span></PillToggle>
+// One on/off filter: an input's white box with the kit's checkbox at the start. Keep a count at a fixed width.
+<CheckToggle size="sm" checked={onlyMine} onCheckedChange={setOnlyMine}>
+  Mine <span className="min-w-[3ch] tabular-nums">{n}</span>
+</CheckToggle>
 ```
 
 **Overlays**
