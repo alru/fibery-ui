@@ -136,9 +136,10 @@ export type PillTogglesProps<T extends string> = {
 };
 
 /**
- * Filter by several values as a row of the app's own pills (e.g. status badges), each a toggle button. While some are
- * on, the rest fade, so the picked ones stand out without changing anything's size; with none on, all look normal and
- * nothing is filtered. `onValueChange` keeps the order of `options`.
+ * Filter by several values as a row of the app's own pills (e.g. status badges, a hint "?" inside them works), each on
+ * a 28px chip that toggles it. A picked chip gets the accent ring; while some are on, the others' pills fade to grey,
+ * so the picked ones stand out without changing anything's size; with none on, all look normal and nothing is
+ * filtered. `onValueChange` keeps the order of `options`.
  */
 export function PillToggles<T extends string>({options, value, onValueChange, className, ...props}: PillTogglesProps<T>) {
   const toggle = (option: T) => {
