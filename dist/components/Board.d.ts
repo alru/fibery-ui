@@ -63,9 +63,12 @@ export type BoardProps<T> = {
     className?: string;
 };
 /**
- * Columns side by side (248px each, `--fui-board-column` to change), as tall as the tallest one; the board scrolls
- * sideways inside itself when they don't fit, the page doesn't. Column header: title, count (tabular), `aside` on the
- * right, `note` under it. Drag a card onto another column to move it; the column under it gets a focus-colored ring.
- * Keyboard and touch users need the same move elsewhere, e.g. in the card's menu.
+ * Columns side by side (248px each, `--fui-board-column` to change), as tall as the tallest one but never past the
+ * window's bottom edge (at least 240px): a longer column scrolls its cards under its header. The board scrolls sideways
+ * inside itself when the columns don't fit, the page doesn't; then the board's empty space (not a card or a button)
+ * shows a grab cursor and pans it when dragged with the mouse. Meant as the last thing on the page. Column header:
+ * title, count (tabular), `aside` on the right, `note` under it. Drag a card onto another column to move it; the
+ * column under it gets a focus-colored ring. Keyboard and touch users need the same move elsewhere, e.g. in the card's
+ * menu.
  */
 export declare function Board<T>({ columns, cardId, renderCard, onMove, canDrag, limit, onMore, moreLabel, foldable, persistKey, "aria-label": label, className, }: BoardProps<T>): import("react").JSX.Element;

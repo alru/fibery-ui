@@ -3,7 +3,10 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // dependencies). The app owns the data: a drop only reports onMove, the app moves the card (and puts it back if the
 // write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board), and with
 // `foldable` any column can be folded by the user. With `persistKey` the folds are remembered between visits.
-import { useId, useState } from "react";
+// Columns end at the bottom of the window and scroll their cards inside (as on Trello, Jira, GitHub Projects), so the
+// board's sideways scrollbar and the column headers stay in view; a board wider than its box is also panned by
+// dragging its empty space with the mouse.
+import { useId, useLayoutEffect, useRef, useState, } from "react";
 import { FoldHorizontal } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
@@ -26,11 +29,32 @@ export function setBoardColumnOpen(persistKey, columnId, open) {
         // Storage blocked or a broken value: the board opens in its starting state.
     }
 }
+// Room left under the board: the bottom padding of the kit's Page (20px; 16px on narrow pages just leaves 4px more).
+const BOTTOM_GAP = 20;
+// Below this a column would show hardly a card; the page scrolls instead.
+const MIN_COLUMN_HEIGHT = 240;
+// A press on these does its own thing (open, drag a card, a button), never pans the board.
+const PAN_SKIP = ".fui-board__card, button, a, input, textarea, select, label, [role='button'], [contenteditable='true']";
+// Caps the columns at the window's bottom edge and marks a board wider than its box as pannable. Written straight to
+// the DOM: it runs on every resize, and React doesn't own these attributes, so re-renders keep them.
+function fitBoard(board) {
+    const tallest = Math.max(0, ...Array.from(board.children, (c) => c.offsetHeight));
+    // Padding and the sideways scrollbar: what the board adds around its columns.
+    const chrome = board.offsetHeight - tallest;
+    const top = board.getBoundingClientRect().top + window.scrollY;
+    const height = `${Math.max(MIN_COLUMN_HEIGHT, Math.floor(window.innerHeight - top - BOTTOM_GAP - chrome))}px`;
+    if (board.style.getPropertyValue("--fui-board-height") !== height)
+        board.style.setProperty("--fui-board-height", height);
+    board.toggleAttribute("data-pannable", board.scrollWidth > board.clientWidth + 1);
+}
 /**
- * Columns side by side (248px each, `--fui-board-column` to change), as tall as the tallest one; the board scrolls
- * sideways inside itself when they don't fit, the page doesn't. Column header: title, count (tabular), `aside` on the
- * right, `note` under it. Drag a card onto another column to move it; the column under it gets a focus-colored ring.
- * Keyboard and touch users need the same move elsewhere, e.g. in the card's menu.
+ * Columns side by side (248px each, `--fui-board-column` to change), as tall as the tallest one but never past the
+ * window's bottom edge (at least 240px): a longer column scrolls its cards under its header. The board scrolls sideways
+ * inside itself when the columns don't fit, the page doesn't; then the board's empty space (not a card or a button)
+ * shows a grab cursor and pans it when dragged with the mouse. Meant as the last thing on the page. Column header:
+ * title, count (tabular), `aside` on the right, `note` under it. Drag a card onto another column to move it; the
+ * column under it gets a focus-colored ring. Keyboard and touch users need the same move elsewhere, e.g. in the card's
+ * menu.
  */
 export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50, onMore, moreLabel, foldable, persistKey, "aria-label": label, className, }) {
     const t = useKitTexts();
@@ -60,7 +84,51 @@ export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50
         setDrag(null);
         setOver(null);
     };
-    return (_jsx("div", { className: cx("fui-board", className), role: "group", "aria-label": label, children: columns.map((column, index) => {
+    const boardRef = useRef(null);
+    // Window and layout changes (a callout above, the side panel opening); the effect below covers changes of the
+    // board's own content (cards, folds), which may not resize it.
+    useLayoutEffect(() => {
+        const board = boardRef.current;
+        if (!board)
+            return;
+        const fit = () => fitBoard(board);
+        const observer = new ResizeObserver(fit);
+        observer.observe(board);
+        observer.observe(document.body);
+        window.addEventListener("resize", fit);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("resize", fit);
+        };
+    }, []);
+    useLayoutEffect(() => {
+        if (boardRef.current)
+            fitBoard(boardRef.current);
+    });
+    const startPan = (e) => {
+        const board = e.currentTarget;
+        const target = e.target;
+        if (e.button !== 0 || !board.hasAttribute("data-pannable") || target.closest(PAN_SKIP))
+            return;
+        // A press on a scrollbar (the board's or a column's) lands on its element, beyond the element's client box.
+        if (e.nativeEvent.offsetX >= target.clientWidth || e.nativeEvent.offsetY >= target.clientHeight)
+            return;
+        e.preventDefault(); // no text selection while panning
+        const startX = e.clientX;
+        const startLeft = board.scrollLeft;
+        board.setAttribute("data-panning", "");
+        const move = (m) => {
+            board.scrollLeft = startLeft - (m.clientX - startX);
+        };
+        const end = () => {
+            board.removeAttribute("data-panning");
+            window.removeEventListener("mousemove", move);
+            window.removeEventListener("mouseup", end);
+        };
+        window.addEventListener("mousemove", move);
+        window.addEventListener("mouseup", end);
+    };
+    return (_jsx("div", { ref: boardRef, className: cx("fui-board", className), role: "group", "aria-label": label, onMouseDown: startPan, children: columns.map((column, index) => {
             const folded = !isOpen(column);
             const count = column.count ?? column.cards.length;
             // By position: a column id may hold spaces, and aria-labelledby splits on them.

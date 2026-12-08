@@ -1211,14 +1211,22 @@
   .fui-sort-header__arrow[data-active], .fui-sort-header:hover .fui-sort-header__arrow, .fui-sort-header__button:focus-visible .fui-sort-header__arrow { visibility: visible; }
   .fui-sort-header__arrow:not([data-active]) { color: var(--muted-foreground); }
 
-  /* ─── Board: columns as tall as the tallest, sideways scroll inside the board. Column rings are inset, so the
-     scroll box never clips them. ─── */
+  /* ─── Board: columns as tall as the tallest up to the window's bottom (--fui-board-height, set by the board), cards
+     scroll inside a column, sideways scroll inside the board. Column rings are inset, so the scroll box never clips
+     them. ─── */
   .fui-board { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+  /* Pannable (wider than its box): the empty space grabs. Zero-specificity defaults, so cards, buttons and links keep
+     their own cursors instead of inheriting the grab. */
+  .fui-board[data-pannable] { cursor: grab; }
+  :where(.fui-board[data-pannable]) :where(.fui-board__card) { cursor: default; }
+  :where(.fui-board[data-pannable]) :where(button, a, [role="button"]) { cursor: pointer; }
+  .fui-board[data-panning], .fui-board[data-panning] * { cursor: grabbing; user-select: none; }
   .fui-board__column {
     display: flex;
     flex: 0 0 var(--fui-board-column, 248px);
     flex-direction: column;
     min-width: 0;
+    max-height: var(--fui-board-height, none);
     border-radius: 8px;
     background: var(--muted);
     box-shadow: inset 0 0 0 1px var(--border);
@@ -1229,7 +1237,7 @@
     background: color-mix(in oklab, var(--muted), var(--primary) 6%);
     box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ring) 55%, transparent);
   }
-  .fui-board__header { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 8px; }
+  .fui-board__header { display: flex; flex-shrink: 0; flex-direction: column; gap: 2px; padding: 10px 12px 4px; }
   .fui-board__heading { display: flex; align-items: center; gap: 8px; min-height: 24px; }
   .fui-board__title {
     display: flex;
@@ -1262,7 +1270,19 @@
   .fui-board__fold { margin: -2px -6px -2px auto; }
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
-  .fui-board__cards { display: flex; flex: 1; flex-direction: column; gap: 8px; margin: 0; padding: 0 8px 8px; list-style: none; }
+  /* 4px on top (taken from the header) so the scroll box doesn't clip a card's focus ring (2px offset + 2px). */
+  .fui-board__cards {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    margin: 0;
+    padding: 4px 8px 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    list-style: none;
+  }
   .fui-board__card { min-width: 0; }
   .fui-board__card[draggable="true"] { cursor: grab; }
   .fui-board__card[data-dragging] { opacity: 0.5; }
@@ -1277,7 +1297,7 @@
     font-size: 12px;
     line-height: 16px;
   }
-  .fui-board__more { padding: 0 8px 8px; }
+  .fui-board__more { flex-shrink: 0; padding: 0 8px 8px; }
   .fui-board__strip {
     display: flex;
     flex: 1;
