@@ -1119,17 +1119,18 @@
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
   /* Every column keeps a 6px scrollbar gutter on the right, scrolling or not, so cards are equally wide everywhere.
-     The thumb (4px) stands midway, 2px clear on both sides: 2px padding − the card's 1px outer border + 1px of the
-     gutter to the card; 1px of the gutter + 2px margin − the column's 1px inset ring to the column's edge. 4px on top
-     keep the first card off the header. A card's focus ring is drawn inside it (below), so nothing needs more room. */
+     The thumb (4px) stands midway, 4px clear on both sides: 4px padding − the card's 1px outer border + 1px of the
+     gutter to the card; 1px of the gutter + 4px margin − the column's 1px inset ring to the column's edge (2px each
+     felt cramped, 6px wasted the card's width). 4px on top keep the first card off the header. A card's focus ring is
+     drawn inside it (below), so the padding doesn't have to hold it. */
   .fui-board__cards {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
     min-height: 0;
-    margin: 0 2px 0 0;
-    padding: 4px 2px 8px 8px;
+    margin: 0 4px 0 0;
+    padding: 4px 4px 8px 8px;
     overflow-y: auto;
     scrollbar-gutter: stable;
     list-style: none;
