@@ -477,9 +477,13 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 <MultiSelect size="sm" label="Status" value={statuses} onValueChange={setStatuses}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
 
-// The same filter laid out as the pills themselves, each a toggle: while some are on, the rest fade; [] = no filter.
-<PillToggles aria-label="Status" value={statuses} onValueChange={setStatuses}
+// Values switched in or out of the results as the pills themselves: `value` = the included ones (all by default);
+// an excluded pill fades to grey.
+<PillToggles aria-label="Status" value={included} onValueChange={setIncluded}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
+
+// One on/off filter on the same chip; the accent ring while on. Keep a count at a fixed width.
+<PillToggle pressed={onlyMine} onPressedChange={setOnlyMine}><User /> Mine · <span className="w-[3ch]">{n}</span></PillToggle>
 ```
 
 **Overlays**

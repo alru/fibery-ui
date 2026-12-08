@@ -47,11 +47,13 @@ export {Timeline, type TimelineItem, type TimelineProps} from "./components/Time
 export {CountNav, type CountNavItem, type CountNavProps} from "./components/CountNav";
 export {
   ChipGroup,
+  PillToggle,
   PillToggles,
   QuickDate,
   type ChipOption,
   type ChipGroupProps,
   type PillToggleOption,
+  type PillToggleProps,
   type PillTogglesProps,
   type QuickDateProps,
 } from "./components/Chips";
