@@ -542,6 +542,8 @@
   .fui-table th,
   .fui-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
   .fui-table tbody tr:last-child > * { border-bottom: 0; }
+  /* A lone checkbox (select mode) as a block: inline, it sits on the text's baseline, 2px above the header's labels. */
+  .fui-table :is(th, td) > .fui-checkbox:only-child { display: flex; }
   .fui-table thead th { color: var(--muted-foreground); font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; }
   .fui-table [data-align="right"] { text-align: right; font-variant-numeric: tabular-nums; }
   .fui-table [data-align="center"] { text-align: center; font-variant-numeric: tabular-nums; }
