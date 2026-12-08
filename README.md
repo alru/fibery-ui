@@ -346,15 +346,17 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // Native HTML5 drag and drop, no dependencies: a drop only calls onMove — the app moves the card (and puts it back
 // if Fibery refuses). canDrag keeps a card in place; `collapsed` starts a column as a 56px strip (click or a card
 // dragged over opens it, a button folds it back); `foldable` on the board gives every column that button (they start
-// open), `foldedTitle` is the plain name the strip writes upright when the title is a pill; after `limit` (50) cards
-// «Ещё N», or onMore for a list view.
+// open), `foldedTitle` is the plain name the strip writes upright when the title is a pill; `persistKey` remembers
+// the folds between visits (localStorage), and setBoardColumnOpen(persistKey, columnId, true) before navigating lands
+// another screen's link on an unfolded column; after `limit` (50) cards «Ещё N», or onMore for a list view.
 // Give keyboard users the same move in the card's menu.
 <Board
   aria-label="Deals"
+  foldable
+  persistKey="deals"
   columns={stages.map((s) => ({id: s.id, title: s.name, cards: s.deals, aside: s.hours && `Σ ${s.hours} h`,
     note: s.noStep > 0 && <Button variant="ghost" size="sm" onClick={() => onlyNoStep(s.id)}>no step {s.noStep}</Button>,
-    collapsed: s.id === "draft",
-    open: s.id === "draft" ? draftOpen : undefined, onOpenChange: setDraftOpen}))}   // optional: the app keeps the fold state
+    collapsed: s.id === "draft"}))}   // `open` + `onOpenChange` on a column: the app keeps its fold state instead
   cardId={(deal) => deal.id}
   renderCard={(deal) => <Card variant="flat" interactive onClick={() => open(deal)}>…</Card>}
   canDrag={(id) => canEdit(id)}
