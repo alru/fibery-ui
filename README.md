@@ -267,6 +267,10 @@ emojiRenders("✉️");          // false where the browser draws an empty box: 
 // Clicks and keys don't reach a clickable row around it. Needs FiberyUIProvider (toasts).
 <span className="flex items-center gap-1"><span className="truncate">{email}</span><CopyButton value={email} message="Email скопирован" /></span>
 
+// The value behind a pill with its name: a click copies it (toast), `href` opens a link instead; the value on hover.
+<ValueChip icon={<Phone />} label="Phone" value={phone} />
+<ValueChip label="LinkedIn" value={profileUrl} href={profileUrl} />
+
 // Heatmap cell: background strength by value within the table's [min, max]; 0 renders as a muted dash.
 <HeatValue value={count} min={tableMin} max={tableMax} />            // hue="blue" by default
 ```
