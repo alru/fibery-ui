@@ -46,6 +46,12 @@ function useInlineSave() {
     return { saving, error, setError, run, isBusy: () => busy.current };
 }
 const stop = (e) => e.stopPropagation();
+// An opened editor puts the caret after the text (the browser would put it before), a long text scrolled to its end.
+const caretToEnd = (e) => {
+    const field = e.currentTarget;
+    field.setSelectionRange(field.value.length, field.value.length);
+    field.scrollTop = field.scrollHeight;
+};
 // Pencil after a value, shown on hover; opens the editor.
 function EditButton({ label, onEdit }) {
     return (_jsx(IconButton, { icon: _jsx(Pencil, {}), size: "sm", "aria-label": label, className: "fui-inline-edit__button", onClick: (e) => {
@@ -78,7 +84,7 @@ export function InlineEdit({ value, children, onSave, label, hint, clearable, pl
     // A placeholder only when the app passed nothing of its own to show.
     const shown = children ?? (value ? value : _jsx("span", { className: "fui-inline-edit__placeholder", children: placeholder ?? "—" }));
     if (draft != null) {
-        return (_jsxs("span", { "data-editing": "", className: cx("fui-inline-edit", className), onClick: stop, onKeyDown: stop, children: [_jsxs("span", { className: "fui-inline-edit__row", children: [_jsx(Input, { size: "sm", autoFocus: true, "aria-label": label, value: draft, disabled: saving, invalid: error != null, onChange: (e) => setDraft(e.target.value), onBlur: commit, onKeyDown: (e) => {
+        return (_jsxs("span", { "data-editing": "", className: cx("fui-inline-edit", className), onClick: stop, onKeyDown: stop, children: [_jsxs("span", { className: "fui-inline-edit__row", children: [_jsx(Input, { size: "sm", autoFocus: true, "aria-label": label, value: draft, disabled: saving, invalid: error != null, onFocus: caretToEnd, onChange: (e) => setDraft(e.target.value), onBlur: commit, onKeyDown: (e) => {
                                 if (e.key === "Enter") {
                                     e.preventDefault();
                                     commit();
@@ -111,7 +117,7 @@ export function InlineTextarea({ value, children, onSave, label, placeholder, di
     };
     const shown = children ?? (value ? value : _jsx("span", { className: "fui-inline-edit__placeholder", children: placeholder ?? "—" }));
     if (draft != null) {
-        return (_jsxs("span", { "data-editing": "", "data-multiline": "", className: cx("fui-inline-edit", className), onClick: stop, onKeyDown: stop, children: [_jsxs("span", { className: "fui-inline-edit__row", children: [_jsx(Textarea, { autoFocus: true, rows: rows, "aria-label": label, value: draft, disabled: saving, invalid: error != null, onChange: (e) => setDraft(e.target.value), onBlur: commit, onKeyDown: (e) => {
+        return (_jsxs("span", { "data-editing": "", "data-multiline": "", className: cx("fui-inline-edit", className), onClick: stop, onKeyDown: stop, children: [_jsxs("span", { className: "fui-inline-edit__row", children: [_jsx(Textarea, { autoFocus: true, rows: rows, "aria-label": label, value: draft, disabled: saving, invalid: error != null, onFocus: caretToEnd, onChange: (e) => setDraft(e.target.value), onBlur: commit, onKeyDown: (e) => {
                                 if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
                                     e.preventDefault();
                                     commit();

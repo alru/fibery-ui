@@ -1,4 +1,4 @@
-import type { ReactNode, TableHTMLAttributes, ThHTMLAttributes } from "react";
+import { type ReactNode, type TableHTMLAttributes, type ThHTMLAttributes } from "react";
 export type TableProps = TableHTMLAttributes<HTMLTableElement> & {
     /** Accent ring and tinted header, like SidePanel's: makes an explicit edit mode obvious. */
     editing?: boolean;
@@ -24,7 +24,11 @@ export type TableProps = TableHTMLAttributes<HTMLTableElement> & {
      */
     responsive?: boolean;
 };
-/** Table on a card-like surface; scrolls horizontally when wider than its container (unless the header sticks). */
+/**
+ * Table on a card-like surface; scrolls horizontally when wider than its container (unless the header sticks).
+ * A click that only ends a text selection never reaches a clickable row: a press in a field released outside it (the
+ * browser then clicks the row), or a drag that selected text in the cells.
+ */
 export declare function Table({ editing, flat, header, stickyHeader, valign, density, responsive, className, ...props }: TableProps): import("react").JSX.Element;
 export type SortHeaderProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, "onClick"> & {
     /** The rows are sorted by this column: the arrow shows and `aria-sort` is set. */
