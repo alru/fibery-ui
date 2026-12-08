@@ -1270,7 +1270,8 @@
   .fui-board__fold { margin: -2px -6px -2px auto; }
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
-  /* 4px on top (taken from the header) so the scroll box doesn't clip a card's focus ring (2px offset + 2px). */
+  /* 4px on top and right so the scroll box doesn't clip a card's focus ring (2px offset + 2px). Every column keeps an
+     8px gutter on the right, scrolling or not, so cards are equally wide everywhere; the scrollbar lives in it. */
   .fui-board__cards {
     display: flex;
     flex: 1;
@@ -1278,10 +1279,25 @@
     gap: 8px;
     min-height: 0;
     margin: 0;
-    padding: 4px 8px 8px;
+    padding: 4px 4px 8px 8px;
     overflow-y: auto;
-    scrollbar-width: thin;
+    scrollbar-gutter: stable;
     list-style: none;
+  }
+  /* A quiet scrollbar instead of the system one: a 4px rounded thumb, 2px off the column's edge, no track fill, no
+     arrows. Chrome/Safari draw it from the ::-webkit-scrollbar parts, which they ignore once scrollbar-width or
+     scrollbar-color is set, so those two are for Firefox only. */
+  .fui-board__cards::-webkit-scrollbar { width: 8px; }
+  .fui-board__cards::-webkit-scrollbar-track { margin-block: 4px; background: transparent; }
+  .fui-board__cards::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 18%, transparent) padding-box;
+  }
+  .fui-board__cards::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--foreground) 32%, transparent); }
+  .fui-board__cards::-webkit-scrollbar-button { display: none; }
+  @supports not selector(::-webkit-scrollbar) {
+    .fui-board__cards { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent; }
   }
   .fui-board__card { min-width: 0; }
   .fui-board__card[draggable="true"] { cursor: grab; }
