@@ -1215,6 +1215,20 @@
      scroll inside a column, sideways scroll inside the board. Column rings are inset, so the scroll box never clips
      them. ─── */
   .fui-board { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+  /* The sideways scrollbar matches the columns' one: a 4px thumb in a 12px bar, so it sits 8px under the columns
+     (4px padding + 4px border), no track fill, no arrows. */
+  .fui-board::-webkit-scrollbar { height: 12px; }
+  .fui-board::-webkit-scrollbar-track { background: transparent; }
+  .fui-board::-webkit-scrollbar-thumb {
+    border: 4px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 18%, transparent) padding-box;
+  }
+  .fui-board::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--foreground) 32%, transparent); }
+  .fui-board::-webkit-scrollbar-button { display: none; }
+  @supports not selector(::-webkit-scrollbar) {
+    .fui-board { padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent; }
+  }
   /* Pannable (wider than its box): the empty space grabs. Zero-specificity defaults, so cards, buttons and links keep
      their own cursors instead of inheriting the grab. */
   .fui-board[data-pannable] { cursor: grab; }
