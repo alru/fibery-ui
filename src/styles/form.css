@@ -1,5 +1,6 @@
 @layer components {
-  /* ─── Input / Textarea / Select trigger: Fibery draws borders as 1px rings ─── */
+  /* ─── Input / Textarea / Select trigger: Fibery draws borders as 1px rings. Inside the box (owner, 2026-12-08), so the
+     set height is the seen height: a 28px input lines up with 28px segments, chips and buttons in a filter row. ─── */
   .fui-input {
     display: block;
     width: 100%;
@@ -9,7 +10,7 @@
     border-radius: 6px;
     background: var(--background);
     color: var(--foreground);
-    box-shadow: 0 0 0 1px var(--input);
+    box-shadow: inset 0 0 0 1px var(--input);
     font: inherit;
     font-size: 14px;
     font-weight: var(--fui-regular);
@@ -18,14 +19,14 @@
     transition: box-shadow 0.12s;
   }
   .fui-input::placeholder { color: var(--muted-foreground); opacity: 1; }
-  .fui-input:hover { box-shadow: 0 0 0 1px var(--fui-line-strong); }
+  .fui-input:hover { box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
   .fui-input:focus-visible,
   .fui-input[data-state="open"] {
-    box-shadow: 0 0 0 1px var(--ring), 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
+    box-shadow: inset 0 0 0 1px var(--ring), 0 0 0 2px color-mix(in oklab, var(--ring) 25%, transparent);
   }
-  .fui-input[aria-invalid="true"] { box-shadow: 0 0 0 1px var(--destructive); }
+  .fui-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--destructive); }
   .fui-input[aria-invalid="true"]:focus-visible {
-    box-shadow: 0 0 0 1px var(--destructive), 0 0 0 3px color-mix(in oklab, var(--destructive) 25%, transparent);
+    box-shadow: inset 0 0 0 1px var(--destructive), 0 0 0 2px color-mix(in oklab, var(--destructive) 25%, transparent);
   }
   .fui-input:disabled { opacity: 0.5; cursor: not-allowed; }
   .fui-input[data-size="sm"] { height: 28px; padding: 0 8px; font-size: 13px; }
@@ -324,17 +325,17 @@
     height: 32px;
     border-radius: 6px;
     background: var(--background);
-    box-shadow: 0 0 0 1px var(--input);
+    box-shadow: inset 0 0 0 1px var(--input);
     transition: box-shadow 0.12s;
   }
-  .fui-date-field:hover { box-shadow: 0 0 0 1px var(--fui-line-strong); }
+  .fui-date-field:hover { box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
   .fui-date-field:focus-within,
   .fui-date-field[data-state="open"] {
-    box-shadow: 0 0 0 1px var(--ring), 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
+    box-shadow: inset 0 0 0 1px var(--ring), 0 0 0 2px color-mix(in oklab, var(--ring) 25%, transparent);
   }
-  .fui-date-field[data-invalid] { box-shadow: 0 0 0 1px var(--destructive); }
+  .fui-date-field[data-invalid] { box-shadow: inset 0 0 0 1px var(--destructive); }
   .fui-date-field[data-invalid]:focus-within {
-    box-shadow: 0 0 0 1px var(--destructive), 0 0 0 3px color-mix(in oklab, var(--destructive) 25%, transparent);
+    box-shadow: inset 0 0 0 1px var(--destructive), 0 0 0 2px color-mix(in oklab, var(--destructive) 25%, transparent);
   }
   .fui-date-field[data-disabled] { opacity: 0.5; cursor: not-allowed; }
   .fui-date-field[data-size="sm"] { height: 28px; }

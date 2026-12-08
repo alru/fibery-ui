@@ -263,12 +263,12 @@
     padding: 0 3px 0 8px;
     border-radius: 6px;
     background: var(--background);
-    box-shadow: 0 0 0 1px var(--input);
+    box-shadow: inset 0 0 0 1px var(--input);
     font-size: 13px;
     line-height: 20px;
     transition: box-shadow 0.12s;
   }
-  .fui-segmented-field:hover { box-shadow: 0 0 0 1px var(--fui-line-strong); }
+  .fui-segmented-field:hover { box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
   .fui-segmented-field__label { color: var(--muted-foreground); white-space: nowrap; }
   .fui-segmented-field > .fui-tabs-list[data-variant="segmented"] { padding: 0; background: transparent; }
   .fui-segmented-field .fui-tabs-trigger[data-variant="segmented"] { height: 22px; border-radius: 4px; }
