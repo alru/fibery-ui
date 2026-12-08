@@ -1138,23 +1138,10 @@
     padding: 4px 1px 1px;
     border-radius: 6px;
     overflow-y: auto;
-    scrollbar-width: none;
     list-style: none;
   }
-  .fui-board__cards::-webkit-scrollbar { display: none; }
-  /* 8px wide to be easy to grab; the visible 4px bar is its content box. Placed (top, height) by the board. */
-  .fui-board__thumb {
-    position: absolute;
-    right: 3px;
-    width: 8px;
-    padding: 0 2px;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--foreground) 18%, transparent) content-box;
-    cursor: default;
-    touch-action: none;
-  }
-  .fui-board__thumb[hidden] { display: none; }
-  .fui-board__thumb:hover, .fui-board__thumb[data-dragging] { background-color: color-mix(in oklab, var(--foreground) 32%, transparent); }
+  /* The kit's scroll thumb (.fui-scroll-thumb in base.css), in the column's right gutter. */
+  .fui-board__thumb { right: 3px; }
   .fui-board__card { min-width: 0; }
   /* The focus ring inside the card, like the selected card's outline: outside it would need room the column's scroll
      box doesn't have (and would be clipped at the column's edge). */

@@ -36,6 +36,10 @@ import type {KitLang} from "../i18n";
 import {Button, IconButton} from "./Button";
 import {useKitLang, useKitTexts} from "./KitLang";
 import {Popover, PopoverAnchor, PopoverContent} from "./Overlay";
+import {useScrollThumb} from "./ScrollThumb";
+
+// The time list's scroll thumb runs this far inside the list's top and bottom edges.
+const TIME_THUMB_INSET = 2;
 
 type FieldCommonProps = {
   /** Called when the field is left with the value it got: a pick, Enter, Today / Clear or leaving the typed text. */
@@ -657,8 +661,10 @@ export function TimeInput({
   };
   const close = () => setOpen(false);
 
+  const scroll = useScrollThumb<HTMLDivElement>(TIME_THUMB_INSET);
   // Centre the active row when the list mounts; later moves only scroll as far as needed.
   const listRef = (el: HTMLDivElement | null) => {
+    scroll.ref(el);
     const row = el?.querySelector<HTMLElement>("[data-highlighted]");
     if (el && row && !el.dataset.scrolled) {
       el.scrollTop = row.offsetTop - el.clientHeight / 2 + row.offsetHeight / 2;
@@ -773,7 +779,14 @@ export function TimeInput({
         }}
         onBlur={leave}
       >
-        <div ref={listRef} id={listId} role="listbox" aria-label={aria["aria-label"] ?? t.time} className="fui-time-list__scroll">
+        <div
+          ref={listRef}
+          id={listId}
+          role="listbox"
+          aria-label={aria["aria-label"] ?? t.time}
+          className="fui-time-list__scroll fui-scroll"
+          onScroll={scroll.onScroll}
+        >
           {slots.map((slot, i) => {
             const selected = slot === value;
             return (
@@ -797,6 +810,7 @@ export function TimeInput({
             );
           })}
         </div>
+        {scroll.thumb}
       </PopoverContent>
     </Popover>
   );

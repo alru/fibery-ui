@@ -15,6 +15,7 @@ import {X} from "lucide-react";
 import {cx} from "../cx";
 import {Button, IconButton} from "./Button";
 import {useKitTexts} from "./KitLang";
+import {useScrollThumb} from "./ScrollThumb";
 
 // ─── Dropdown menu ───────────────────────────────────────────────────────────
 
@@ -22,21 +23,45 @@ export const DropdownMenu = DropdownPrimitive.Root;
 export const DropdownMenuTrigger = DropdownPrimitive.Trigger;
 export const DropdownMenuGroup = DropdownPrimitive.Group;
 
-/** Menu popup, aligned to the trigger's start edge by default. */
-export const DropdownMenuContent = forwardRef<
-  ElementRef<typeof DropdownPrimitive.Content>,
-  ComponentPropsWithoutRef<typeof DropdownPrimitive.Content>
->(({className, sideOffset = 4, align = "start", ...props}, ref) => (
-  <DropdownPrimitive.Portal>
-    <DropdownPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      align={align}
-      className={cx("fui-popup fui-menu", className)}
-      {...props}
-    />
-  </DropdownPrimitive.Portal>
-));
+export type DropdownMenuContentProps = ComponentPropsWithoutRef<typeof DropdownPrimitive.Content> & {
+  /**
+   * Rows pinned under the scrolling list, always in view, e.g. a separator and a «Сбросить» / "Reset" item. Still part
+   * of the menu: arrow keys reach them after the last row.
+   */
+  footer?: ReactNode;
+};
+
+// The thumb runs this far inside the list's top and bottom edges.
+const MENU_THUMB_INSET = 2;
+
+/**
+ * Menu popup, aligned to the trigger's start edge by default. A list taller than the window scrolls inside it with the
+ * kit's thin scrollbar; `footer` stays under the list.
+ */
+export const DropdownMenuContent = forwardRef<ElementRef<typeof DropdownPrimitive.Content>, DropdownMenuContentProps>(
+  ({className, sideOffset = 4, align = "start", footer, children, ...props}, ref) => {
+    const scroll = useScrollThumb<HTMLDivElement>(MENU_THUMB_INSET);
+    return (
+      <DropdownPrimitive.Portal>
+        <DropdownPrimitive.Content
+          ref={ref}
+          sideOffset={sideOffset}
+          align={align}
+          className={cx("fui-popup fui-menu", className)}
+          {...props}
+        >
+          {/* The rows scroll in a box of their own: the menu itself is the frame the thumb and the footer sit in.
+              Radix finds the rows anywhere inside the menu, and focusing one scrolls this box. */}
+          <div ref={scroll.ref} className="fui-menu__scroll fui-scroll" onScroll={scroll.onScroll}>
+            {children}
+          </div>
+          {scroll.thumb}
+          {footer != null && footer !== false && <div className="fui-popup__footer">{footer}</div>}
+        </DropdownPrimitive.Content>
+      </DropdownPrimitive.Portal>
+    );
+  },
+);
 DropdownMenuContent.displayName = "DropdownMenuContent";
 
 export type DropdownMenuItemProps = ComponentPropsWithoutRef<typeof DropdownPrimitive.Item> & {

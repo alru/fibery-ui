@@ -473,12 +473,14 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 
 <Select value={v} onValueChange={setV}>
   <SelectTrigger><SelectValue placeholder="Level" /></SelectTrigger>
-  <SelectContent>
+  {/* Up to 320px tall, then scrolls with the kit's thin scrollbar (the Board's); `footer` rows stay in view under it. */}
+  <SelectContent footer={<><SelectSeparator /><SelectItem value="none">No level</SelectItem></>}>
     <SelectItem value="a"><EnumBadge name="A" color="#4FAF54" /></SelectItem>
   </SelectContent>
 </Select>
 
-// Filter by several values: trigger "Status: Active +1", menu stays open while toggling; [] = no filter.
+// Filter by several values: trigger "Status: Active +1", menu stays open while toggling; [] = no filter. The
+// «Сбросить» / "Reset" row (shown while something is picked) stays pinned under a long list.
 <MultiSelect size="sm" label="Status" value={statuses} onValueChange={setStatuses}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
 
@@ -506,6 +508,9 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
     <DropdownMenuItem icon={<Trash2 />} destructive>Delete</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>
+// Every kit dropdown list (menus, selects, pickers, the time list) scrolls with the Board's thin scrollbar: no native
+// bar, so a list keeps its width whether it scrolls or not. `footer`: rows pinned under a long list, still in the menu.
+<DropdownMenuContent footer={<><DropdownMenuSeparator /><DropdownMenuItem>Show all</DropdownMenuItem></>}>…</DropdownMenuContent>
 
 <Popover>
   <PopoverTrigger asChild><Button variant="outline">Filters</Button></PopoverTrigger>
@@ -527,6 +532,7 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 <Combobox options={users.map((u) => ({value: u.id, text: u.name, leading: <Avatar name={u.name} size="sm" />}))} onSelect={setOwner}>…</Combobox>
 
 // As a form field: PickerButton shows the value; onCreate adds a "Создать «…»" row for text that matches nothing.
+// The search field stays on top and the create row under the list while the options scroll.
 <Field label="Group">
   <Combobox options={groups} onSelect={setGroup} onCreate={createGroup}>
     <PickerButton placeholder="Choose…">{groupName}</PickerButton>

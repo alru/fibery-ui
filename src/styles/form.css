@@ -488,7 +488,8 @@
   }
 
   /* ─── Time list: rows as tall as a small input; the picked time with the accent check ─── */
-  .fui-popover.fui-time-list { width: var(--radix-popover-trigger-width); min-width: 112px; padding: 4px; }
+  /* Positioned: the frame of the list's scroll thumb (see "Scrolling lists in popups" in overlay.css). */
+  .fui-popover.fui-time-list { position: relative; width: var(--radix-popover-trigger-width); min-width: 112px; padding: 4px; }
   .fui-time-list__scroll { max-height: 200px; overflow-y: auto; overscroll-behavior: contain; }
   .fui-time-list__option {
     display: flex;

@@ -6,6 +6,8 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import {Check, ChevronDown} from "lucide-react";
 import {cx} from "../cx";
 import {useKitTexts} from "./KitLang";
+import {DropdownMenuContent} from "./Overlay";
+import {PINNED_ATTR, useScrollThumb} from "./ScrollThumb";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
@@ -35,21 +37,49 @@ export const SelectTrigger = forwardRef<ElementRef<typeof SelectPrimitive.Trigge
 );
 SelectTrigger.displayName = "SelectTrigger";
 
-/** Popup list, at least as wide as the trigger. */
-export const SelectContent = forwardRef<ElementRef<typeof SelectPrimitive.Content>, ComponentPropsWithoutRef<typeof SelectPrimitive.Content>>(
-  ({className, children, position = "popper", sideOffset = 4, ...props}, ref) => (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        ref={ref}
-        position={position}
-        sideOffset={sideOffset}
-        className={cx("fui-popup fui-select-content", className)}
-        {...props}
-      >
-        <SelectPrimitive.Viewport className="fui-select-viewport">{children}</SelectPrimitive.Viewport>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
-  ),
+export type SelectContentProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
+  /**
+   * Rows pinned under the scrolling options, always in view, e.g. a `SelectSeparator` and a «Очистить» / "Clear"
+   * `SelectItem`. Still options of the select: arrow keys and type-ahead reach them in order.
+   */
+  footer?: ReactNode;
+};
+
+// The thumb runs this far inside the list's top and bottom edges.
+const SELECT_THUMB_INSET = 2;
+
+/**
+ * Popup list, at least as wide as the trigger, at most 320px tall; a longer one scrolls with the kit's thin scrollbar
+ * and keeps `footer` in view under it.
+ */
+export const SelectContent = forwardRef<ElementRef<typeof SelectPrimitive.Content>, SelectContentProps>(
+  ({className, children, footer, position = "popper", sideOffset = 4, ...props}, ref) => {
+    const scroll = useScrollThumb<HTMLDivElement>(SELECT_THUMB_INSET);
+    return (
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content
+          ref={ref}
+          position={position}
+          sideOffset={sideOffset}
+          className={cx("fui-popup fui-select-content", className)}
+          {...props}
+        >
+          {/* Radix scrolls the viewport itself (keys, type-ahead, the picked option on opening) and hides its native
+              bar; the thumb only follows it. */}
+          <SelectPrimitive.Viewport ref={scroll.ref} className="fui-select-viewport" onScroll={scroll.onScroll}>
+            {children}
+            {/* Inside the viewport, sticking to its bottom: Radix counts only the items in the viewport, in DOM order. */}
+            {footer != null && footer !== false && (
+              <div className="fui-popup__footer" {...{[PINNED_ATTR]: ""}}>
+                {footer}
+              </div>
+            )}
+          </SelectPrimitive.Viewport>
+          {scroll.thumb}
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    );
+  },
 );
 SelectContent.displayName = "SelectContent";
 
@@ -157,33 +187,35 @@ export function MultiSelect({
         </span>
         <ChevronDown />
       </DropdownPrimitive.Trigger>
-      <DropdownPrimitive.Portal>
-        <DropdownPrimitive.Content sideOffset={4} align="start" className="fui-popup fui-menu">
-          {options.map((o) => (
-            <DropdownPrimitive.CheckboxItem
-              key={o.value}
-              className="fui-menu-item"
-              checked={value.includes(o.value)}
-              onCheckedChange={(checked) => toggle(o.value, checked === true)}
-              // Keep the menu open: a filter is usually several clicks.
-              onSelect={(e) => e.preventDefault()}
-            >
-              <span className="fui-menu-item__text">{o.label}</span>
-              <DropdownPrimitive.ItemIndicator className="fui-menu-item__check">
-                <Check />
-              </DropdownPrimitive.ItemIndicator>
-            </DropdownPrimitive.CheckboxItem>
-          ))}
-          {selected.length > 0 && (
+      <DropdownMenuContent
+        // The reset row stays in view under a long list.
+        footer={
+          selected.length > 0 && (
             <>
               <DropdownPrimitive.Separator className="fui-menu-separator" />
               <DropdownPrimitive.Item className="fui-menu-item" onSelect={() => onValueChange([])}>
                 <span className="fui-menu-item__text">{clearLabel ?? t.reset}</span>
               </DropdownPrimitive.Item>
             </>
-          )}
-        </DropdownPrimitive.Content>
-      </DropdownPrimitive.Portal>
+          )
+        }
+      >
+        {options.map((o) => (
+          <DropdownPrimitive.CheckboxItem
+            key={o.value}
+            className="fui-menu-item"
+            checked={value.includes(o.value)}
+            onCheckedChange={(checked) => toggle(o.value, checked === true)}
+            // Keep the menu open: a filter is usually several clicks.
+            onSelect={(e) => e.preventDefault()}
+          >
+            <span className="fui-menu-item__text">{o.label}</span>
+            <DropdownPrimitive.ItemIndicator className="fui-menu-item__check">
+              <Check />
+            </DropdownPrimitive.ItemIndicator>
+          </DropdownPrimitive.CheckboxItem>
+        ))}
+      </DropdownMenuContent>
     </DropdownPrimitive.Root>
   );
 }
