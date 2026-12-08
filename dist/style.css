@@ -130,12 +130,16 @@
   .fui-button[data-variant="secondary"] { background: var(--fui-subtle); color: var(--foreground); }
   .fui-button[data-variant="secondary"]:hover { background: var(--fui-pressed); }
 
+  /* The inputs' ring, so a button next to fields and filters has their frame (owner, 2026-12-08). */
   .fui-button[data-variant="outline"] {
     background: var(--background);
     color: var(--foreground);
-    box-shadow: inset 0 0 0 1px var(--border);
+    box-shadow: inset 0 0 0 1px var(--input);
   }
-  .fui-button[data-variant="outline"]:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); }
+  .fui-button[data-variant="outline"]:hover {
+    background: color-mix(in oklab, var(--background), var(--foreground) 5%);
+    box-shadow: inset 0 0 0 1px var(--fui-line-strong);
+  }
 
   /* Fibery's default toolbar look: no fill, muted text. */
   .fui-button[data-variant="ghost"] { background: transparent; color: var(--muted-foreground); }
@@ -1828,14 +1832,15 @@
     border: 0;
     border-radius: 999px;
     background: var(--background);
-    box-shadow: inset 0 0 0 1px var(--border);
+    /* The ring of the inputs and selects beside it (owner, 2026-12-08: one ring color across the filter row). */
+    box-shadow: inset 0 0 0 1px var(--input);
     font: inherit;
     cursor: pointer;
     transition: background-color 0.12s, box-shadow 0.12s;
   }
   .fui-pill-toggle > * { transition: opacity 0.12s, filter 0.12s; }
-  .fui-pill-toggle:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); }
-  .fui-pill-toggle:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--border), var(--fui-focus-ring); }
+  .fui-pill-toggle:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
+  .fui-pill-toggle:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--input), var(--fui-focus-ring); }
   .fui-pill-toggles .fui-pill-toggle[aria-pressed="false"] > * { opacity: 0.45; filter: grayscale(1); }
   .fui-pill-toggles .fui-pill-toggle[aria-pressed="false"]:hover > * { opacity: 0.8; }
   .fui-pill-toggle[data-single] { gap: 4px; padding: 0 10px; color: var(--foreground); font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; }
