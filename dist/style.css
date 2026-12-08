@@ -40,6 +40,24 @@
   :where([class^="fui-"], [class*=" fui-"])[data-hue="yellow"] { --fui-hue-bg: var(--highlight-yellow-bg); --fui-hue-on: var(--highlight-yellow-fg-on-bg); --fui-hue-fg: var(--highlight-yellow-fg); }
   :where([class^="fui-"], [class*=" fui-"])[data-hue="orange"] { --fui-hue-bg: var(--highlight-orange-bg); --fui-hue-on: var(--highlight-orange-fg-on-bg); --fui-hue-fg: var(--highlight-orange-fg); }
 
+  /* Custom scrollbar (useScrollThumb): Board columns and dropdown lists. The scroll box hides its native bar; the thumb
+     is drawn beside it, so a list that starts or stops scrolling keeps its width. The thumb is 8px wide to be easy to
+     grab, the visible 4px bar is its content box, with no track and no arrows (tuned with the owner on the Board). The
+     hook places it vertically; each component sets its `right`. */
+  .fui-scroll { scrollbar-width: none; }
+  .fui-scroll::-webkit-scrollbar { display: none; }
+  .fui-scroll-thumb {
+    position: absolute;
+    width: 8px;
+    padding: 0 2px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 18%, transparent) content-box;
+    cursor: default;
+    touch-action: none;
+  }
+  .fui-scroll-thumb[hidden] { display: none; }
+  .fui-scroll-thumb:hover, .fui-scroll-thumb[data-dragging] { background-color: color-mix(in oklab, var(--foreground) 32%, transparent); }
+
   /* A section CountNav scrolled to flashes once, so the eye finds where it landed. */
   [data-flash] { animation: fui-flash 0.9s ease-out; }
 
@@ -1309,23 +1327,10 @@
     padding: 4px 1px 1px;
     border-radius: 6px;
     overflow-y: auto;
-    scrollbar-width: none;
     list-style: none;
   }
-  .fui-board__cards::-webkit-scrollbar { display: none; }
-  /* 8px wide to be easy to grab; the visible 4px bar is its content box. Placed (top, height) by the board. */
-  .fui-board__thumb {
-    position: absolute;
-    right: 3px;
-    width: 8px;
-    padding: 0 2px;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--foreground) 18%, transparent) content-box;
-    cursor: default;
-    touch-action: none;
-  }
-  .fui-board__thumb[hidden] { display: none; }
-  .fui-board__thumb:hover, .fui-board__thumb[data-dragging] { background-color: color-mix(in oklab, var(--foreground) 32%, transparent); }
+  /* The kit's scroll thumb (.fui-scroll-thumb in base.css), in the column's right gutter. */
+  .fui-board__thumb { right: 3px; }
   .fui-board__card { min-width: 0; }
   /* The focus ring inside the card, like the selected card's outline: outside it would need room the column's scroll
      box doesn't have (and would be clipped at the column's edge). */
@@ -2112,7 +2117,8 @@
   }
 
   /* ─── Time list: rows as tall as a small input; the picked time with the accent check ─── */
-  .fui-popover.fui-time-list { width: var(--radix-popover-trigger-width); min-width: 112px; padding: 4px; }
+  /* Positioned: the frame of the list's scroll thumb (see "Scrolling lists in popups" in overlay.css). */
+  .fui-popover.fui-time-list { position: relative; width: var(--radix-popover-trigger-width); min-width: 112px; padding: 4px; }
   .fui-time-list__scroll { max-height: 200px; overflow-y: auto; overscroll-behavior: contain; }
   .fui-time-list__option {
     display: flex;
@@ -2150,7 +2156,31 @@
   .fui-popup[data-state="open"] { animation: fui-pop-in 0.12s ease-out; }
   .fui-popup[data-state="closed"] { animation: fui-fade-out 0.1s ease-in; }
 
-  .fui-menu { max-height: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; }
+  /* ─── Scrolling lists in popups: the kit's thin thumb (useScrollThumb) and pinned footers ───
+     Each list scrolls in a box of its own with the native bar hidden; the popup is the positioned frame the thumb is
+     placed in, over the popup's right edge: it never takes width from the rows, so a popup that starts or stops
+     scrolling (a filter typed into a picker) keeps its size. A footer (a reset, clear or create row) sits under the
+     list and stays in view. */
+  .fui-menu,
+  .fui-select-content,
+  .fui-combobox,
+  .fui-autocomplete { position: relative; }
+  .fui-popup .fui-scroll-thumb { right: 0; }
+  .fui-popup__footer { flex-shrink: 0; }
+  /* The separator's top gap belongs to the footer, so a footer pinned over the list hides the rows scrolled under it. */
+  .fui-popup__footer:has(> .fui-menu-separator:first-child) { padding-top: 4px; }
+  .fui-popup__footer > .fui-menu-separator:first-child { margin-top: 0; }
+  /* Select's footer has to stay inside Radix's viewport (the scroll box), so it sticks to the box's bottom instead. */
+  .fui-popup__footer[data-fui-pinned] { position: sticky; bottom: 0; background: var(--popover); }
+
+  .fui-menu {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--radix-dropdown-menu-content-available-height);
+    overflow: hidden;
+  }
+  /* As wide as the whole menu (the menu's side padding moves inside), so separators still run edge to edge. */
+  .fui-menu__scroll { min-height: 0; margin: 0 -4px; padding: 0 4px; overflow-x: hidden; overflow-y: auto; }
 
   .fui-select-content {
     min-width: var(--radix-select-trigger-width);
@@ -2163,7 +2193,8 @@
 
   .fui-combobox { width: 320px; padding: 6px; }
   .fui-combobox__list-wrap { margin-top: 6px; }
-  .fui-combobox__list { max-height: 280px; overflow-y: auto; }
+  .fui-combobox__list { display: flex; flex-direction: column; max-height: 280px; }
+  .fui-combobox__scroll { min-height: 0; overflow-y: auto; }
 
   .fui-autocomplete-anchor { display: block; }
   .fui-autocomplete { width: var(--radix-popover-trigger-width); min-width: 240px; padding: 4px; }

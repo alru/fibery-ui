@@ -5,8 +5,24 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 export declare const DropdownMenu: import("react").FC<DropdownPrimitive.DropdownMenuProps>;
 export declare const DropdownMenuTrigger: import("react").ForwardRefExoticComponent<DropdownPrimitive.DropdownMenuTriggerProps & import("react").RefAttributes<HTMLButtonElement>>;
 export declare const DropdownMenuGroup: import("react").ForwardRefExoticComponent<DropdownPrimitive.DropdownMenuGroupProps & import("react").RefAttributes<HTMLDivElement>>;
-/** Menu popup, aligned to the trigger's start edge by default. */
-export declare const DropdownMenuContent: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuContentProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
+export type DropdownMenuContentProps = ComponentPropsWithoutRef<typeof DropdownPrimitive.Content> & {
+    /**
+     * Rows pinned under the scrolling list, always in view, e.g. a separator and a «Сбросить» / "Reset" item. Still part
+     * of the menu: arrow keys reach them after the last row.
+     */
+    footer?: ReactNode;
+};
+/**
+ * Menu popup, aligned to the trigger's start edge by default. A list taller than the window scrolls inside it with the
+ * kit's thin scrollbar; `footer` stays under the list.
+ */
+export declare const DropdownMenuContent: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuContentProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & {
+    /**
+     * Rows pinned under the scrolling list, always in view, e.g. a separator and a «Сбросить» / "Reset" item. Still part
+     * of the menu: arrow keys reach them after the last row.
+     */
+    footer?: ReactNode;
+} & import("react").RefAttributes<HTMLDivElement>>;
 export type DropdownMenuItemProps = ComponentPropsWithoutRef<typeof DropdownPrimitive.Item> & {
     icon?: ReactNode;
     /** Keyboard hint at the right edge, e.g. `"⌘D"`. Display only. */

@@ -11,6 +11,7 @@ import { Input, SearchInput } from "./Form";
 import { Highlight, normalizeSearchText, searchTokens } from "./Highlight";
 import { useKitTexts } from "./KitLang";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "./Overlay";
+import { useScrollThumb } from "./ScrollThumb";
 const filterOptions = (options, tokens) => options.filter((o) => {
     const haystack = normalizeSearchText(`${o.text} ${o.keywords ?? ""}`);
     return tokens.every((t) => haystack.includes(t));
@@ -46,19 +47,28 @@ function useOptionNavigation(filtered, pick) {
     };
     return { active, setActive, listId, optionId, handleKey, inputProps };
 }
-function OptionList({ options, tokens, emptyText, separator, nav, onPick }) {
+// The thumb runs this far inside the list's top and bottom edges.
+const LIST_THUMB_INSET = 2;
+function OptionList({ options, tokens, emptyText, separator, nav, onPick, pinnedFrom = options.length }) {
+    const scroll = useScrollThumb(LIST_THUMB_INSET);
     let lastGroup;
-    return (_jsxs("div", { id: nav.listId, role: "listbox", className: "fui-combobox__list", children: [options.length === 0 && emptyText && _jsx("div", { className: "fui-combobox__empty", children: emptyText }), options.map((option, index) => {
-                const caption = option.group !== lastGroup ? option.group : undefined;
-                lastGroup = option.group;
-                return (_jsxs("div", { role: "presentation", children: [caption && _jsx("div", { className: "fui-menu-label", children: caption }), _jsxs("div", { id: nav.optionId(index), role: "option", "aria-selected": index === nav.active, "data-highlighted": index === nav.active ? "" : undefined, className: "fui-menu-item", onMouseMove: () => index !== nav.active && nav.setActive(index), 
-                            // Keep focus in the search field so typing and arrow keys keep working.
-                            onMouseDown: (e) => e.preventDefault(), onClick: () => onPick(option), children: [option.leading != null && _jsx("span", { className: "fui-menu-item__leading", children: option.leading }), _jsx("span", { className: "fui-menu-item__text", children: _jsx(Highlight, { text: option.text, query: tokens, separator: separator }) })] })] }, option.value));
-            })] }));
+    const row = (option, index) => {
+        const caption = option.group !== lastGroup ? option.group : undefined;
+        lastGroup = option.group;
+        return (_jsxs("div", { role: "presentation", children: [caption && _jsx("div", { className: "fui-menu-label", children: caption }), _jsxs("div", { id: nav.optionId(index), role: "option", "aria-selected": index === nav.active, "data-highlighted": index === nav.active ? "" : undefined, className: "fui-menu-item", onMouseMove: () => index !== nav.active && nav.setActive(index), 
+                    // Keep focus in the search field so typing and arrow keys keep working.
+                    onMouseDown: (e) => e.preventDefault(), onClick: () => onPick(option), children: [option.leading != null && _jsx("span", { className: "fui-menu-item__leading", children: option.leading }), _jsx("span", { className: "fui-menu-item__text", children: _jsx(Highlight, { text: option.text, query: tokens, separator: separator }) })] })] }, option.value));
+    };
+    const pinned = options.slice(pinnedFrom);
+    // The thumb is placed against the popup (positioned in CSS), so it sits in the popup's edge, not over the rows.
+    return (_jsxs("div", { id: nav.listId, role: "listbox", className: "fui-combobox__list", children: [_jsxs("div", { ref: scroll.ref, role: "presentation", className: "fui-combobox__scroll fui-scroll", onScroll: scroll.onScroll, children: [options.length === 0 && emptyText && _jsx("div", { className: "fui-combobox__empty", children: emptyText }), options.slice(0, pinnedFrom).map((option, index) => row(option, index))] }), scroll.thumb, pinned.length > 0 && (_jsxs("div", { role: "presentation", className: "fui-popup__footer", children: [pinnedFrom > 0 && _jsx("div", { role: "presentation", className: "fui-menu-separator" }), pinned.map((option, index) => row(option, pinnedFrom + index))] }))] }));
 }
 // Value of the synthetic "create" row; cannot clash with real option values, which are ids.
 const CREATE_VALUE = "\u0000create";
-/** Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. */
+/**
+ * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. The search
+ * field stays on top and the create row under the list while the options scroll.
+ */
 export function Combobox({ options, onSelect, onCreate, createText, children, placeholder, emptyText, align = "start", separator, className, }) {
     const t = useKitTexts();
     const [open, setOpen] = useState(false);
@@ -88,7 +98,9 @@ export function Combobox({ options, onSelect, onCreate, createText, children, pl
     return (_jsxs(Popover, { open: open, onOpenChange: (next) => (next ? setOpen(true) : close()), children: [_jsx(PopoverTrigger, { asChild: true, children: children }), _jsxs(PopoverContent, { align: align, className: cx("fui-combobox", className), children: [_jsx(SearchInput, { size: "sm", ...nav.inputProps, "aria-expanded": true, placeholder: placeholder ?? t.search, value: query, onChange: (e) => {
                             setQuery(e.target.value);
                             nav.setActive(0);
-                        }, onKeyDown: nav.handleKey }), _jsx("div", { className: "fui-combobox__list-wrap", children: _jsx(OptionList, { options: filtered, tokens: tokens, emptyText: emptyText ?? t.nothingFound, separator: separator, nav: nav, onPick: pick }) })] })] }));
+                        }, onKeyDown: nav.handleKey }), _jsx("div", { className: "fui-combobox__list-wrap", children: _jsx(OptionList, { options: filtered, tokens: tokens, emptyText: emptyText ?? t.nothingFound, separator: separator, nav: nav, onPick: pick, 
+                            // The create row is an action, not a match: it stays in view under a long list of partial matches.
+                            pinnedFrom: filtered[filtered.length - 1]?.value === CREATE_VALUE ? filtered.length - 1 : undefined }) })] })] }));
 }
 /** Input-styled button that shows a picked value, e.g. a Combobox trigger inside a form Field. */
 export const PickerButton = forwardRef(({ children, placeholder, size = "md", invalid, className, ...props }, ref) => {

@@ -34,7 +34,10 @@ export type ComboboxProps = {
     /** Classes for the popup, e.g. to change its 320px width. */
     className?: string;
 };
-/** Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. */
+/**
+ * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. The search
+ * field stays on top and the create row under the list while the options scroll.
+ */
 export declare function Combobox({ options, onSelect, onCreate, createText, children, placeholder, emptyText, align, separator, className, }: ComboboxProps): import("react").JSX.Element;
 export type PickerButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
     /** Current value; `placeholder` is shown while it is empty. */

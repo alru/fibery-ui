@@ -12,8 +12,24 @@ export declare const SelectTrigger: import("react").ForwardRefExoticComponent<Om
     size?: "sm" | "md";
     invalid?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
-/** Popup list, at least as wide as the trigger. */
-export declare const SelectContent: import("react").ForwardRefExoticComponent<Omit<SelectPrimitive.SelectContentProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
+export type SelectContentProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
+    /**
+     * Rows pinned under the scrolling options, always in view, e.g. a `SelectSeparator` and a «Очистить» / "Clear"
+     * `SelectItem`. Still options of the select: arrow keys and type-ahead reach them in order.
+     */
+    footer?: ReactNode;
+};
+/**
+ * Popup list, at least as wide as the trigger, at most 320px tall; a longer one scrolls with the kit's thin scrollbar
+ * and keeps `footer` in view under it.
+ */
+export declare const SelectContent: import("react").ForwardRefExoticComponent<Omit<SelectPrimitive.SelectContentProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & {
+    /**
+     * Rows pinned under the scrolling options, always in view, e.g. a `SelectSeparator` and a «Очистить» / "Clear"
+     * `SelectItem`. Still options of the select: arrow keys and type-ahead reach them in order.
+     */
+    footer?: ReactNode;
+} & import("react").RefAttributes<HTMLDivElement>>;
 export type SelectItemProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Item> & {
     /** Muted second line under the option, e.g. what it means. Only in the list: the trigger shows the option alone. */
     description?: ReactNode;

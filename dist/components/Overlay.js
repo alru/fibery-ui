@@ -10,12 +10,21 @@ import { X } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { useKitTexts } from "./KitLang";
+import { useScrollThumb } from "./ScrollThumb";
 // ─── Dropdown menu ───────────────────────────────────────────────────────────
 export const DropdownMenu = DropdownPrimitive.Root;
 export const DropdownMenuTrigger = DropdownPrimitive.Trigger;
 export const DropdownMenuGroup = DropdownPrimitive.Group;
-/** Menu popup, aligned to the trigger's start edge by default. */
-export const DropdownMenuContent = forwardRef(({ className, sideOffset = 4, align = "start", ...props }, ref) => (_jsx(DropdownPrimitive.Portal, { children: _jsx(DropdownPrimitive.Content, { ref: ref, sideOffset: sideOffset, align: align, className: cx("fui-popup fui-menu", className), ...props }) })));
+// The thumb runs this far inside the list's top and bottom edges.
+const MENU_THUMB_INSET = 2;
+/**
+ * Menu popup, aligned to the trigger's start edge by default. A list taller than the window scrolls inside it with the
+ * kit's thin scrollbar; `footer` stays under the list.
+ */
+export const DropdownMenuContent = forwardRef(({ className, sideOffset = 4, align = "start", footer, children, ...props }, ref) => {
+    const scroll = useScrollThumb(MENU_THUMB_INSET);
+    return (_jsx(DropdownPrimitive.Portal, { children: _jsxs(DropdownPrimitive.Content, { ref: ref, sideOffset: sideOffset, align: align, className: cx("fui-popup fui-menu", className), ...props, children: [_jsx("div", { ref: scroll.ref, className: "fui-menu__scroll fui-scroll", onScroll: scroll.onScroll, children: children }), scroll.thumb, footer != null && footer !== false && _jsx("div", { className: "fui-popup__footer", children: footer })] }) }));
+});
 DropdownMenuContent.displayName = "DropdownMenuContent";
 /** 32px menu row with optional icon and shortcut hint; taller with a `description`. */
 export const DropdownMenuItem = forwardRef(({ icon, shortcut, destructive, description, className, children, ...props }, ref) => (_jsxs(DropdownPrimitive.Item, { ref: ref, "data-variant": destructive ? "destructive" : undefined, "data-description": description ? "" : undefined, className: cx("fui-menu-item", className), ...props, children: [icon, description ? (_jsxs("span", { className: "fui-menu-item__text fui-menu-item__body", children: [_jsx("span", { children: children }), _jsx("span", { className: "fui-menu-item__description", children: description })] })) : (_jsx("span", { className: "fui-menu-item__text", children: children })), shortcut && _jsx("span", { className: "fui-menu-item__shortcut", children: shortcut })] })));

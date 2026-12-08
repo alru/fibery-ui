@@ -11,6 +11,9 @@ import { addDays, addMonths, calendarDays, clampDay, formatDateText, fromDateInp
 import { Button, IconButton } from "./Button";
 import { useKitLang, useKitTexts } from "./KitLang";
 import { Popover, PopoverAnchor, PopoverContent } from "./Overlay";
+import { useScrollThumb } from "./ScrollThumb";
+// The time list's scroll thumb runs this far inside the list's top and bottom edges.
+const TIME_THUMB_INSET = 2;
 const localeOf = (lang) => (lang === "en" ? "en-GB" : "ru-RU");
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const noon = (iso) => {
@@ -317,8 +320,10 @@ export function TimeInput({ value: rawValue, onChange, step = 15, required, plac
         setOpen(true);
     };
     const close = () => setOpen(false);
+    const scroll = useScrollThumb(TIME_THUMB_INSET);
     // Centre the active row when the list mounts; later moves only scroll as far as needed.
     const listRef = (el) => {
+        scroll.ref(el);
         const row = el?.querySelector("[data-highlighted]");
         if (el && row && !el.dataset.scrolled) {
             el.scrollTop = row.offsetTop - el.clientHeight / 2 + row.offsetHeight / 2;
@@ -387,18 +392,18 @@ export function TimeInput({ value: rawValue, onChange, step = 15, required, plac
         close();
         onBlur?.();
     };
-    return (_jsxs(Popover, { open: open, onOpenChange: (next) => (next ? openList() : close()), children: [_jsx(FieldFrame, { rootRef: rootRef, size: size, invalid: invalid, disabled: disabled, open: open, icon: _jsx(Clock, {}), buttonLabel: t.showTimes, onButton: () => (open ? close() : openList()), onBlur: leave, className: cx("fui-date-field--time", className), children: _jsx("input", { id: id, type: "text", inputMode: "numeric", autoComplete: "off", spellCheck: false, role: "combobox", "aria-autocomplete": "none", "aria-expanded": open, "aria-controls": open ? listId : undefined, "aria-activedescendant": open ? optionId(active) : undefined, "aria-invalid": invalid || undefined, "aria-label": aria["aria-label"], "aria-describedby": aria["aria-describedby"], "aria-required": required || undefined, autoFocus: autoFocus, disabled: disabled, placeholder: placeholder ?? t.timePlaceholder, className: "fui-date-field__input", value: text, onChange: (e) => onTextChange(e.target.value), onClick: () => !open && openList(), onKeyDown: onInputKey }) }), _jsx(PopoverContent, { ref: contentRef, align: "start", className: "fui-time-list", 
+    return (_jsxs(Popover, { open: open, onOpenChange: (next) => (next ? openList() : close()), children: [_jsx(FieldFrame, { rootRef: rootRef, size: size, invalid: invalid, disabled: disabled, open: open, icon: _jsx(Clock, {}), buttonLabel: t.showTimes, onButton: () => (open ? close() : openList()), onBlur: leave, className: cx("fui-date-field--time", className), children: _jsx("input", { id: id, type: "text", inputMode: "numeric", autoComplete: "off", spellCheck: false, role: "combobox", "aria-autocomplete": "none", "aria-expanded": open, "aria-controls": open ? listId : undefined, "aria-activedescendant": open ? optionId(active) : undefined, "aria-invalid": invalid || undefined, "aria-label": aria["aria-label"], "aria-describedby": aria["aria-describedby"], "aria-required": required || undefined, autoFocus: autoFocus, disabled: disabled, placeholder: placeholder ?? t.timePlaceholder, className: "fui-date-field__input", value: text, onChange: (e) => onTextChange(e.target.value), onClick: () => !open && openList(), onKeyDown: onInputKey }) }), _jsxs(PopoverContent, { ref: contentRef, align: "start", className: "fui-time-list", 
                 // Focus stays in the text field; the list is driven by aria-activedescendant.
                 onOpenAutoFocus: (e) => e.preventDefault(), onCloseAutoFocus: (e) => e.preventDefault(), onMouseDown: (e) => e.preventDefault(), onInteractOutside: (e) => {
                     if (rootRef.current?.contains(e.target))
                         e.preventDefault();
-                }, onBlur: leave, children: _jsx("div", { ref: listRef, id: listId, role: "listbox", "aria-label": aria["aria-label"] ?? t.time, className: "fui-time-list__scroll", children: slots.map((slot, i) => {
-                        const selected = slot === value;
-                        return (_jsxs("div", { id: optionId(i), role: "option", "aria-selected": selected, "data-highlighted": i === active ? "" : undefined, "data-selected": selected ? "" : undefined, className: "fui-time-list__option", onMouseMove: () => i !== active && setActive(i), onClick: () => {
-                                commit(slot);
-                                close();
-                            }, children: [slot, selected && _jsx(Check, {})] }, slot));
-                    }) }) })] }));
+                }, onBlur: leave, children: [_jsx("div", { ref: listRef, id: listId, role: "listbox", "aria-label": aria["aria-label"] ?? t.time, className: "fui-time-list__scroll fui-scroll", onScroll: scroll.onScroll, children: slots.map((slot, i) => {
+                            const selected = slot === value;
+                            return (_jsxs("div", { id: optionId(i), role: "option", "aria-selected": selected, "data-highlighted": i === active ? "" : undefined, "data-selected": selected ? "" : undefined, className: "fui-time-list__option", onMouseMove: () => i !== active && setActive(i), onClick: () => {
+                                    commit(slot);
+                                    close();
+                                }, children: [slot, selected && _jsx(Check, {})] }, slot));
+                        }) }), scroll.thumb] })] }));
 }
 /**
  * A date and a time as one value: DateInput with TimeInput beside it, the date taking the spare width. Picking a date

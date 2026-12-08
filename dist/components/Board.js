@@ -5,14 +5,16 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 // `foldable` any column can be folded by the user. With `persistKey` the folds are remembered between visits.
 // Columns end at the bottom of the window and scroll their cards inside (as on Trello, Jira, GitHub Projects), so the
 // board's sideways scrollbar and the column headers stay in view; a board wider than its box is also panned by
-// dragging its empty space with the mouse. A column's scrollbar is drawn by the board (ColumnCards): the native one
-// lives inside its scroll box, and the owner wanted it outside the rounded window the cards are cut by.
+// dragging its empty space with the mouse. A column's scrollbar is the kit's own thumb (useScrollThumb, drawn by
+// ColumnCards): the native one lives inside its scroll box, and the owner wanted it outside the rounded window the cards
+// are cut by.
 import { useId, useLayoutEffect, useRef, useState, } from "react";
 import { FoldHorizontal } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { useKitTexts } from "./KitLang";
 import { persistentStorageKey, usePersistentState } from "./PersistentState";
+import { useScrollThumb } from "./ScrollThumb";
 const isFolds = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && Object.values(v).every((x) => typeof x === "boolean");
 const foldsKey = (persistKey) => `board.${persistKey}`;
 /**
@@ -38,69 +40,13 @@ const MIN_COLUMN_HEIGHT = 240;
 const PAN_SKIP = ".fui-board__card, .fui-board__thumb, button, a, input, textarea, select, label, [role='button'], [contenteditable='true']";
 // The thumb runs this far inside the list's top and bottom, clear of the window's rounded corners.
 const THUMB_INSET = 6;
-const MIN_THUMB = 24;
 /**
- * A column's card list with its own scrollbar thumb beside it, outside the list's rounded clip window. The list keeps
- * native scrolling (wheel, touchpad, keys, drag-over autoscroll) with the native bar hidden; the thumb follows it and
- * can be dragged.
+ * A column's card list with the kit's scrollbar thumb beside it, outside the list's rounded clip window (placed against
+ * the column). Native scrolling (wheel, touchpad, keys, drag-over autoscroll) stays; see useScrollThumb.
  */
 function ColumnCards({ children }) {
-    const listRef = useRef(null);
-    const thumbRef = useRef(null);
-    // Straight to the DOM: it runs on every scroll frame.
-    const sync = () => {
-        const list = listRef.current;
-        const thumb = thumbRef.current;
-        if (!list || !thumb)
-            return;
-        const { scrollHeight, clientHeight, scrollTop } = list;
-        const track = clientHeight - 2 * THUMB_INSET;
-        if (scrollHeight <= clientHeight + 1 || track <= MIN_THUMB) {
-            thumb.hidden = true;
-            return;
-        }
-        const size = Math.max(MIN_THUMB, Math.round((track * clientHeight) / scrollHeight));
-        const offset = Math.round(((track - size) * scrollTop) / (scrollHeight - clientHeight));
-        thumb.hidden = false;
-        thumb.style.top = `${list.offsetTop + THUMB_INSET + offset}px`;
-        thumb.style.height = `${size}px`;
-    };
-    // Cards added or removed change the scroll height without resizing the list; a resize changes both.
-    useLayoutEffect(sync);
-    useLayoutEffect(() => {
-        const list = listRef.current;
-        if (!list)
-            return;
-        const observer = new ResizeObserver(sync);
-        observer.observe(list);
-        return () => observer.disconnect();
-    }, []);
-    const dragThumb = (e) => {
-        const list = listRef.current;
-        if (!list || e.button !== 0)
-            return;
-        e.preventDefault(); // also keeps the board's pan (a mousedown) from starting
-        const thumb = e.currentTarget;
-        const startY = e.clientY;
-        const startTop = list.scrollTop;
-        const free = list.clientHeight - 2 * THUMB_INSET - thumb.offsetHeight;
-        const perPixel = (list.scrollHeight - list.clientHeight) / Math.max(1, free);
-        thumb.setPointerCapture(e.pointerId);
-        thumb.setAttribute("data-dragging", "");
-        const move = (m) => {
-            list.scrollTop = startTop + (m.clientY - startY) * perPixel;
-        };
-        const end = () => {
-            thumb.removeAttribute("data-dragging");
-            thumb.removeEventListener("pointermove", move);
-            thumb.removeEventListener("pointerup", end);
-            thumb.removeEventListener("pointercancel", end);
-        };
-        thumb.addEventListener("pointermove", move);
-        thumb.addEventListener("pointerup", end);
-        thumb.addEventListener("pointercancel", end);
-    };
-    return (_jsxs(_Fragment, { children: [_jsx("ul", { ref: listRef, className: "fui-board__cards", onScroll: sync, children: children }), _jsx("div", { ref: thumbRef, className: "fui-board__thumb", "aria-hidden": true, onPointerDown: dragThumb })] }));
+    const scroll = useScrollThumb(THUMB_INSET, "fui-board__thumb");
+    return (_jsxs(_Fragment, { children: [_jsx("ul", { ref: scroll.ref, className: "fui-board__cards fui-scroll", onScroll: scroll.onScroll, children: children }), scroll.thumb] }));
 }
 // Caps the columns at the window's bottom edge and marks a board wider than its box as pannable. Written straight to
 // the DOM: it runs on every resize, and React doesn't own these attributes, so re-renders keep them.
