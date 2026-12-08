@@ -1830,7 +1830,8 @@
     height: 28px;
     padding: 0 4px;
     border: 0;
-    border-radius: 999px;
+    /* The corners of the inputs and switches beside it (owner, 2026-12-08); the pill inside keeps its own shape. */
+    border-radius: 6px;
     background: var(--background);
     /* The ring of the inputs and selects beside it (owner, 2026-12-08: one ring color across the filter row). */
     box-shadow: inset 0 0 0 1px var(--input);
