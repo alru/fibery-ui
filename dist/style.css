@@ -1801,6 +1801,27 @@
   .fui-chip:disabled { opacity: 0.5; cursor: default; }
   .fui-chip > svg { width: 12px; height: 12px; }
 
+  /* ─── PillToggles: the app's pills as toggles; while some are on, the others fade. Only opacity and a ring change,
+     never the size. ─── */
+  .fui-pill-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .fui-pill-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    transition: opacity 0.12s, box-shadow 0.12s;
+  }
+  .fui-pill-toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
+  .fui-pill-toggle[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--foreground); }
+  .fui-pill-toggle[aria-pressed="true"]:focus-visible { box-shadow: 0 0 0 1.5px var(--foreground), var(--fui-focus-ring); }
+  .fui-pill-toggles[data-some] .fui-pill-toggle[aria-pressed="false"] { opacity: 0.4; }
+  .fui-pill-toggles[data-some] .fui-pill-toggle[aria-pressed="false"]:hover { opacity: 0.75; }
+  .fui-pill-toggles:not([data-some]) .fui-pill-toggle:hover { opacity: 0.8; }
+
   /* ─── QuickDate: the inputs on top, the chips under them, then the picked date in quiet text ─── */
   .fui-quick-date { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .fui-quick-date > .fui-chips,

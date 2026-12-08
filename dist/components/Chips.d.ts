@@ -27,6 +27,27 @@ export type ChipGroupProps<T extends string> = {
  * wraps), it fits many options, e.g. channels or date terms.
  */
 export declare function ChipGroup<T extends string>({ options, value, onValueChange, visible, deselectable, disabled, className, ...props }: ChipGroupProps<T>): import("react").JSX.Element;
+export type PillToggleOption<T extends string> = {
+    value: T;
+    /** The pill itself, e.g. an option's badge in its Fibery color. */
+    label: ReactNode;
+    /** Hover text, e.g. what the option means. */
+    title?: string;
+};
+export type PillTogglesProps<T extends string> = {
+    options: PillToggleOption<T>[];
+    /** The values switched on; `[]` — none, i.e. the filter is off. */
+    value: T[];
+    onValueChange: (value: T[]) => void;
+    "aria-label"?: string;
+    className?: string;
+};
+/**
+ * Filter by several values as a row of the app's own pills (e.g. status badges), each a toggle button. While some are
+ * on, the rest fade, so the picked ones stand out without changing anything's size; with none on, all look normal and
+ * nothing is filtered. `onValueChange` keeps the order of `options`.
+ */
+export declare function PillToggles<T extends string>({ options, value, onValueChange, className, ...props }: PillTogglesProps<T>): import("react").JSX.Element;
 export type QuickDateProps = {
     /** Quick choices with their dates, computed by the app (e.g. "Tomorrow" = tomorrow 10:00); none by default. */
     terms?: QuickTerm[];

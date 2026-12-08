@@ -34,6 +34,18 @@ export function ChipGroup({ options, value, onValueChange, visible, deselectable
                 return (_jsxs("button", { type: "button", role: "radio", "aria-checked": on, tabIndex: i === focusIndex ? 0 : -1, "data-value": option.value, "data-picked": on ? "" : undefined, title: option.title, disabled: disabled, className: "fui-chip", onClick: () => pick(option.value), children: [option.glyph, option.label] }, option.value));
             }), hidden.length > 0 && (_jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { asChild: true, children: _jsxs("button", { type: "button", className: "fui-chip", "data-picked": hiddenPick ? "" : undefined, disabled: disabled, children: [hiddenPick ? (_jsxs(_Fragment, { children: [hiddenPick.glyph, hiddenPick.label] })) : (t.more), _jsx(ChevronDown, {})] }) }), _jsx(DropdownMenuContent, { children: hidden.map((option) => (_jsx(DropdownMenuItem, { icon: option.glyph, title: option.title, onSelect: () => pick(option.value), children: option.label }, option.value))) })] }))] }));
 }
+/**
+ * Filter by several values as a row of the app's own pills (e.g. status badges), each a toggle button. While some are
+ * on, the rest fade, so the picked ones stand out without changing anything's size; with none on, all look normal and
+ * nothing is filtered. `onValueChange` keeps the order of `options`.
+ */
+export function PillToggles({ options, value, onValueChange, className, ...props }) {
+    const toggle = (option) => {
+        const on = value.includes(option) ? value.filter((v) => v !== option) : [...value, option];
+        onValueChange(options.map((o) => o.value).filter((v) => on.includes(v)));
+    };
+    return (_jsx("div", { role: "group", "aria-label": props["aria-label"], "data-some": value.length ? "" : undefined, className: cx("fui-pill-toggles", className), children: options.map((option) => (_jsx("button", { type: "button", "aria-pressed": value.includes(option.value), title: option.title, className: "fui-pill-toggle", onClick: () => toggle(option.value), children: option.label }, option.value))) }));
+}
 // Value of the "now" / "today" chip; term ids are the app's own and never start with "fui:".
 const NOW = "fui:now";
 /**
