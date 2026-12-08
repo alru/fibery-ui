@@ -1,11 +1,12 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // Kanban board: columns of cards by status, cards dragged between columns with native HTML5 drag and drop (no
 // dependencies). The app owns the data: a drop only reports onMove, the app moves the card (and puts it back if the
 // write is refused). Columns may start folded into a narrow strip (a queue nobody works from the board), and with
 // `foldable` any column can be folded by the user. With `persistKey` the folds are remembered between visits.
 // Columns end at the bottom of the window and scroll their cards inside (as on Trello, Jira, GitHub Projects), so the
 // board's sideways scrollbar and the column headers stay in view; a board wider than its box is also panned by
-// dragging its empty space with the mouse.
+// dragging its empty space with the mouse. A column's scrollbar is drawn by the board (ColumnCards): the native one
+// lives inside its scroll box, and the owner wanted it outside the rounded window the cards are cut by.
 import { useId, useLayoutEffect, useRef, useState, } from "react";
 import { FoldHorizontal } from "lucide-react";
 import { cx } from "../cx";
@@ -34,7 +35,73 @@ const BOTTOM_GAP = 20;
 // Below this a column would show hardly a card; the page scrolls instead.
 const MIN_COLUMN_HEIGHT = 240;
 // A press on these does its own thing (open, drag a card, a button), never pans the board.
-const PAN_SKIP = ".fui-board__card, button, a, input, textarea, select, label, [role='button'], [contenteditable='true']";
+const PAN_SKIP = ".fui-board__card, .fui-board__thumb, button, a, input, textarea, select, label, [role='button'], [contenteditable='true']";
+// The thumb runs this far inside the list's top and bottom, clear of the window's rounded corners.
+const THUMB_INSET = 6;
+const MIN_THUMB = 24;
+/**
+ * A column's card list with its own scrollbar thumb beside it, outside the list's rounded clip window. The list keeps
+ * native scrolling (wheel, touchpad, keys, drag-over autoscroll) with the native bar hidden; the thumb follows it and
+ * can be dragged.
+ */
+function ColumnCards({ children }) {
+    const listRef = useRef(null);
+    const thumbRef = useRef(null);
+    // Straight to the DOM: it runs on every scroll frame.
+    const sync = () => {
+        const list = listRef.current;
+        const thumb = thumbRef.current;
+        if (!list || !thumb)
+            return;
+        const { scrollHeight, clientHeight, scrollTop } = list;
+        const track = clientHeight - 2 * THUMB_INSET;
+        if (scrollHeight <= clientHeight + 1 || track <= MIN_THUMB) {
+            thumb.hidden = true;
+            return;
+        }
+        const size = Math.max(MIN_THUMB, Math.round((track * clientHeight) / scrollHeight));
+        const offset = Math.round(((track - size) * scrollTop) / (scrollHeight - clientHeight));
+        thumb.hidden = false;
+        thumb.style.top = `${list.offsetTop + THUMB_INSET + offset}px`;
+        thumb.style.height = `${size}px`;
+    };
+    // Cards added or removed change the scroll height without resizing the list; a resize changes both.
+    useLayoutEffect(sync);
+    useLayoutEffect(() => {
+        const list = listRef.current;
+        if (!list)
+            return;
+        const observer = new ResizeObserver(sync);
+        observer.observe(list);
+        return () => observer.disconnect();
+    }, []);
+    const dragThumb = (e) => {
+        const list = listRef.current;
+        if (!list || e.button !== 0)
+            return;
+        e.preventDefault(); // also keeps the board's pan (a mousedown) from starting
+        const thumb = e.currentTarget;
+        const startY = e.clientY;
+        const startTop = list.scrollTop;
+        const free = list.clientHeight - 2 * THUMB_INSET - thumb.offsetHeight;
+        const perPixel = (list.scrollHeight - list.clientHeight) / Math.max(1, free);
+        thumb.setPointerCapture(e.pointerId);
+        thumb.setAttribute("data-dragging", "");
+        const move = (m) => {
+            list.scrollTop = startTop + (m.clientY - startY) * perPixel;
+        };
+        const end = () => {
+            thumb.removeAttribute("data-dragging");
+            thumb.removeEventListener("pointermove", move);
+            thumb.removeEventListener("pointerup", end);
+            thumb.removeEventListener("pointercancel", end);
+        };
+        thumb.addEventListener("pointermove", move);
+        thumb.addEventListener("pointerup", end);
+        thumb.addEventListener("pointercancel", end);
+    };
+    return (_jsxs(_Fragment, { children: [_jsx("ul", { ref: listRef, className: "fui-board__cards", onScroll: sync, children: children }), _jsx("div", { ref: thumbRef, className: "fui-board__thumb", "aria-hidden": true, onPointerDown: dragThumb })] }));
+}
 // Caps the columns at the window's bottom edge and marks a board wider than its box as pannable. Written straight to
 // the DOM: it runs on every resize, and React doesn't own these attributes, so re-renders keep them.
 function fitBoard(board) {
@@ -165,7 +232,7 @@ export function Board({ columns, cardId, renderCard, onMove, canDrag, limit = 50
             const all = showAll.has(column.id);
             const shown = all ? column.cards : column.cards.slice(0, limit);
             const hidden = column.cards.length - shown.length;
-            return (_jsxs("section", { className: "fui-board__column", "data-drop-target": over === column.id ? "" : undefined, "aria-labelledby": titleId, ...dropProps, children: [_jsxs("header", { className: "fui-board__header", children: [_jsxs("div", { className: "fui-board__heading", children: [_jsxs("h3", { id: titleId, className: "fui-board__title", children: [column.title, _jsx("span", { className: "fui-board__count", children: count })] }), column.aside != null && _jsx("span", { className: "fui-board__aside", children: column.aside }), (column.collapsed || foldable) && (_jsx(IconButton, { icon: _jsx(FoldHorizontal, {}), "aria-label": t.collapseColumn, size: "sm", className: "fui-board__fold", onClick: () => open(column, false) }))] }), column.note != null && _jsx("div", { className: "fui-board__note", children: column.note })] }), _jsxs("ul", { className: "fui-board__cards", children: [shown.map((card) => {
+            return (_jsxs("section", { className: "fui-board__column", "data-drop-target": over === column.id ? "" : undefined, "aria-labelledby": titleId, ...dropProps, children: [_jsxs("header", { className: "fui-board__header", children: [_jsxs("div", { className: "fui-board__heading", children: [_jsxs("h3", { id: titleId, className: "fui-board__title", children: [column.title, _jsx("span", { className: "fui-board__count", children: count })] }), column.aside != null && _jsx("span", { className: "fui-board__aside", children: column.aside }), (column.collapsed || foldable) && (_jsx(IconButton, { icon: _jsx(FoldHorizontal, {}), "aria-label": t.collapseColumn, size: "sm", className: "fui-board__fold", onClick: () => open(column, false) }))] }), column.note != null && _jsx("div", { className: "fui-board__note", children: column.note })] }), _jsxs(ColumnCards, { children: [shown.map((card) => {
                                 const id = cardId(card);
                                 const draggable = onMove != null && (canDrag?.(id) ?? true);
                                 return (_jsx("li", { className: "fui-board__card", draggable: draggable, "data-dragging": drag?.cardId === id ? "" : undefined, onDragStart: draggable
