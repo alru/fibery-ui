@@ -35,9 +35,10 @@ export function ChipGroup({ options, value, onValueChange, visible, deselectable
             }), hidden.length > 0 && (_jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { asChild: true, children: _jsxs("button", { type: "button", className: "fui-chip", "data-picked": hiddenPick ? "" : undefined, disabled: disabled, children: [hiddenPick ? (_jsxs(_Fragment, { children: [hiddenPick.glyph, hiddenPick.label] })) : (t.more), _jsx(ChevronDown, {})] }) }), _jsx(DropdownMenuContent, { children: hidden.map((option) => (_jsx(DropdownMenuItem, { icon: option.glyph, title: option.title, onSelect: () => pick(option.value), children: option.label }, option.value))) })] }))] }));
 }
 /**
- * Filter that includes or excludes values (owner, 2026-12-08): a row of the app's own pills (e.g. status badges, a
- * hint "?" inside them works), each on a 28px chip that switches its value in or out of the results. An included pill
- * looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order of `options`.
+ * Filter that includes or excludes values (owner, 2026-12-08): the app's own pills (e.g. status badges, a hint "?"
+ * inside them works) in one white 28px frame, each pill a toggle that switches its value in or out of the results. An
+ * included pill looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order
+ * of `options`.
  */
 export function PillToggles({ options, value, onValueChange, className, ...props }) {
     const toggle = (option) => {

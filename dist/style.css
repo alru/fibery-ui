@@ -1820,31 +1820,41 @@
   .fui-chip:disabled { opacity: 0.5; cursor: default; }
   .fui-chip > svg { width: 12px; height: 12px; }
 
-  /* ─── PillToggles / PillToggle: each pill sits on an opaque 28px chip (a tinted pill straight on a grey page reads
-     washed out), so the row matches the height of the other filters. In a group an excluded value's pill fades to
-     grey, the chip itself stays; a single toggle that is on gets the accent ring. Nothing changes size. ─── */
-  .fui-pill-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  /* ─── PillToggles: one white 28px frame for the whole filter (owner, 2026-12-08: the values of one filter belong
+     together, as a switch's segments do), with the ring and corners of the inputs beside it. Each pill inside toggles
+     its value; an excluded value's pill fades to grey. PillToggle: a single on/off filter on such a frame, the accent
+     ring while on. Nothing changes size. ─── */
+  .fui-pill-toggles,
+  .fui-pill-toggle[data-single] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--background);
+    box-shadow: inset 0 0 0 1px var(--input);
+  }
+  .fui-pill-toggles { gap: 2px; padding: 0 2px; }
   .fui-pill-toggle {
     display: inline-flex;
     align-items: center;
-    height: 28px;
-    padding: 0 4px;
+    height: 24px;
+    padding: 0 2px;
     border: 0;
-    /* The corners of the inputs and switches beside it (owner, 2026-12-08); the pill inside keeps its own shape. */
-    border-radius: 6px;
-    background: var(--background);
-    /* The ring of the inputs and selects beside it (owner, 2026-12-08: one ring color across the filter row). */
-    box-shadow: inset 0 0 0 1px var(--input);
+    border-radius: 12px;
+    background: transparent;
     font: inherit;
     cursor: pointer;
     transition: background-color 0.12s, box-shadow 0.12s;
   }
   .fui-pill-toggle > * { transition: opacity 0.12s, filter 0.12s; }
-  .fui-pill-toggle:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
-  .fui-pill-toggle:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--input), var(--fui-focus-ring); }
-  .fui-pill-toggles .fui-pill-toggle[aria-pressed="false"] > * { opacity: 0.45; filter: grayscale(1); }
-  .fui-pill-toggles .fui-pill-toggle[aria-pressed="false"]:hover > * { opacity: 0.8; }
+  .fui-pill-toggles > .fui-pill-toggle:hover { background: color-mix(in oklab, var(--background), var(--foreground) 6%); }
+  .fui-pill-toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
+  .fui-pill-toggles > .fui-pill-toggle[aria-pressed="false"] > * { opacity: 0.45; filter: grayscale(1); }
+  .fui-pill-toggles > .fui-pill-toggle[aria-pressed="false"]:hover > * { opacity: 0.8; }
   .fui-pill-toggle[data-single] { gap: 4px; padding: 0 10px; color: var(--foreground); font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; }
+  .fui-pill-toggle[data-single]:hover { background: color-mix(in oklab, var(--background), var(--foreground) 5%); box-shadow: inset 0 0 0 1px var(--fui-line-strong); }
+  .fui-pill-toggle[data-single]:focus-visible { box-shadow: inset 0 0 0 1px var(--input), var(--fui-focus-ring); }
   .fui-pill-toggle[data-single] > svg { width: 14px; height: 14px; }
   .fui-pill-toggle[data-single][aria-pressed="true"] {
     background: color-mix(in oklab, var(--background), var(--primary) 8%);

@@ -43,9 +43,10 @@ export type PillTogglesProps<T extends string> = {
     className?: string;
 };
 /**
- * Filter that includes or excludes values (owner, 2026-12-08): a row of the app's own pills (e.g. status badges, a
- * hint "?" inside them works), each on a 28px chip that switches its value in or out of the results. An included pill
- * looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order of `options`.
+ * Filter that includes or excludes values (owner, 2026-12-08): the app's own pills (e.g. status badges, a hint "?"
+ * inside them works) in one white 28px frame, each pill a toggle that switches its value in or out of the results. An
+ * included pill looks as usual, an excluded one fades to grey; nothing changes size. `onValueChange` keeps the order
+ * of `options`.
  */
 export declare function PillToggles<T extends string>({ options, value, onValueChange, className, ...props }: PillTogglesProps<T>): import("react").JSX.Element;
 export type PillToggleProps = {
