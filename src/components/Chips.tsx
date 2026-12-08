@@ -1,4 +1,5 @@
-// Choice chips: ChipGroup — separate small chips that wrap, one value at a time, the rest in a «ещё ▾» menu — and
+// Choice chips: ChipGroup — separate small chips that wrap, one value at a time, the rest in a «ещё ▾» menu —,
+// PillToggles — the app's pills as toggles, several values at a time — and
 // QuickDate: the kit's DateInput and TimeInput with quick terms ("Now", "Tomorrow", "+1 week") under them as chips,
 // and the picked date spelled out under the chips.
 import {type KeyboardEvent, type ReactNode} from "react";
@@ -113,6 +114,51 @@ export function ChipGroup<T extends string>({
           </DropdownMenuContent>
         </DropdownMenu>
       )}
+    </div>
+  );
+}
+
+export type PillToggleOption<T extends string> = {
+  value: T;
+  /** The pill itself, e.g. an option's badge in its Fibery color. */
+  label: ReactNode;
+  /** Hover text, e.g. what the option means. */
+  title?: string;
+};
+
+export type PillTogglesProps<T extends string> = {
+  options: PillToggleOption<T>[];
+  /** The values switched on; `[]` — none, i.e. the filter is off. */
+  value: T[];
+  onValueChange: (value: T[]) => void;
+  "aria-label"?: string;
+  className?: string;
+};
+
+/**
+ * Filter by several values as a row of the app's own pills (e.g. status badges), each a toggle button. While some are
+ * on, the rest fade, so the picked ones stand out without changing anything's size; with none on, all look normal and
+ * nothing is filtered. `onValueChange` keeps the order of `options`.
+ */
+export function PillToggles<T extends string>({options, value, onValueChange, className, ...props}: PillTogglesProps<T>) {
+  const toggle = (option: T) => {
+    const on = value.includes(option) ? value.filter((v) => v !== option) : [...value, option];
+    onValueChange(options.map((o) => o.value).filter((v) => on.includes(v)));
+  };
+  return (
+    <div role="group" aria-label={props["aria-label"]} data-some={value.length ? "" : undefined} className={cx("fui-pill-toggles", className)}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={value.includes(option.value)}
+          title={option.title}
+          className="fui-pill-toggle"
+          onClick={() => toggle(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
     </div>
   );
 }

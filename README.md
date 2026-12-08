@@ -472,6 +472,10 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 // Filter by several values: trigger "Status: Active +1", menu stays open while toggling; [] = no filter.
 <MultiSelect size="sm" label="Status" value={statuses} onValueChange={setStatuses}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
+
+// The same filter laid out as the pills themselves, each a toggle: while some are on, the rest fade; [] = no filter.
+<PillToggles aria-label="Status" value={statuses} onValueChange={setStatuses}
+  options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
 ```
 
 **Overlays**
