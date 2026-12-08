@@ -2,7 +2,7 @@
 // itself or of its table row); the pencil turns the value into a field. Enter (Ctrl+Enter in a textarea) or leaving
 // the field saves, Escape or the × next to the field cancels. InlineSelect: the value itself opens the option list,
 // a pick saves at once. All of them keep a failed save's error under the value and work inside clickable rows.
-import {useRef, useState, type ReactNode} from "react";
+import {useRef, useState, type FocusEvent, type ReactNode} from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import {ChevronDown, Pencil, X} from "lucide-react";
 import {cx} from "../cx";
@@ -44,6 +44,13 @@ function useInlineSave() {
 }
 
 const stop = (e: {stopPropagation: () => void}) => e.stopPropagation();
+
+// An opened editor puts the caret after the text (the browser would put it before), a long text scrolled to its end.
+const caretToEnd = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const field = e.currentTarget;
+  field.setSelectionRange(field.value.length, field.value.length);
+  field.scrollTop = field.scrollHeight;
+};
 
 // Pencil after a value, shown on hover; opens the editor.
 function EditButton({label, onEdit}: {label: string; onEdit: () => void}) {
@@ -143,6 +150,7 @@ export function InlineEdit({
             value={draft}
             disabled={saving}
             invalid={error != null}
+            onFocus={caretToEnd}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => {
@@ -222,6 +230,7 @@ export function InlineTextarea({
             value={draft}
             disabled={saving}
             invalid={error != null}
+            onFocus={caretToEnd}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => {

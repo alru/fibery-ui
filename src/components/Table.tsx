@@ -5,7 +5,7 @@
 // `data-interactive` on a body <tr> gives it a pointer cursor and a focus ring (add onClick/tabIndex yourself),
 // `data-selected` tints the row whose details are open (master–detail with a SidePanel). In a `responsive` table,
 // `data-narrow-hide` cells drop out below 720px of the table's width and `data-narrow-only` elements show only then.
-import type {CSSProperties, ReactNode, TableHTMLAttributes, ThHTMLAttributes} from "react";
+import {useRef, type CSSProperties, type ReactNode, type TableHTMLAttributes, type ThHTMLAttributes} from "react";
 import {ArrowDown, ArrowUp, ArrowUpDown} from "lucide-react";
 import {cx} from "../cx";
 
@@ -35,7 +35,17 @@ export type TableProps = TableHTMLAttributes<HTMLTableElement> & {
   responsive?: boolean;
 };
 
-/** Table on a card-like surface; scrolls horizontally when wider than its container (unless the header sticks). */
+// Text fields inside a table: an inline editor, a search in a cell.
+const FIELD = "input, textarea, select, [contenteditable='true']";
+const inField = (target: EventTarget) => target instanceof Element && target.closest(FIELD) != null;
+// Controls keep their clicks: a button doesn't clear a text selection, so the selection alone can't tell.
+const inControl = (target: EventTarget) => target instanceof Element && target.closest("button, a, label, [role='button']") != null;
+
+/**
+ * Table on a card-like surface; scrolls horizontally when wider than its container (unless the header sticks).
+ * A click that only ends a text selection never reaches a clickable row: a press in a field released outside it (the
+ * browser then clicks the row), or a drag that selected text in the cells.
+ */
 export function Table({
   editing,
   flat,
@@ -48,9 +58,21 @@ export function Table({
   ...props
 }: TableProps) {
   const sticky = stickyHeader != null && stickyHeader !== false;
+  const pressedInField = useRef(false);
   return (
     <div
       className="fui-table-wrap"
+      onMouseDownCapture={(e) => {
+        pressedInField.current = inField(e.target);
+      }}
+      onClickCapture={(e) => {
+        const fromField = pressedInField.current;
+        pressedInField.current = false;
+        if (inField(e.target) || inControl(e.target)) return;
+        const selection = window.getSelection();
+        const selectedHere = !!selection && !selection.isCollapsed && e.currentTarget.contains(selection.anchorNode);
+        if (fromField || selectedHere) e.stopPropagation();
+      }}
       data-editing={editing ? "" : undefined}
       data-flat={flat ? "" : undefined}
       data-header={header === "tinted" ? "tinted" : undefined}
