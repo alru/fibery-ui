@@ -63,6 +63,9 @@ const RU = {
   expandColumn: "Развернуть колонку",
   collapseColumn: "Свернуть колонку",
   was: "было",
+  // Change dialogs
+  changesTo: "станет",
+  consequences: "Последствия",
   // Access
   accessChecking: "Проверка доступа…",
   accessDenied: "Недостаточно доступа",
@@ -208,6 +211,8 @@ const EN: KitTexts = {
   expandColumn: "Expand column",
   collapseColumn: "Collapse column",
   was: "was",
+  changesTo: "becomes",
+  consequences: "What happens",
   accessChecking: "Checking access…",
   accessDenied: "Not enough access",
   accessDeniedText: (missing) =>

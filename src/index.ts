@@ -156,7 +156,17 @@ export {
   type DropdownMenuItemProps,
   type TooltipProps,
   type DialogContentProps,
+  type DialogRecord,
 } from "./components/Overlay";
+export {
+  ChangeDialog,
+  ChangeRow,
+  Consequences,
+  type ChangeDialogProps,
+  type ChangeRowProps,
+  type Consequence,
+  type ConsequencesProps,
+} from "./components/ChangeDialog";
 export {
   Tabs,
   TabsList,

@@ -16,6 +16,11 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean;
   /** Applies button styles to the single child (e.g. an `<a>`) instead of rendering a `<button>`. */
   asChild?: boolean;
+  /**
+   * Every label the button may show, e.g. as a choice in its form renames it ("Done" / "Move to On Hold"): the button
+   * keeps the width of the widest, so nothing beside it moves when the label changes.
+   */
+  widthOf?: ReactNode[];
 };
 
 /**
@@ -24,7 +29,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    {variant = "primary", size = "md", icon, loading = false, asChild = false, type = "button", disabled, className, children, ...props},
+    {variant = "primary", size = "md", icon, loading = false, asChild = false, widthOf, type = "button", disabled, className, children, ...props},
     ref,
   ) => {
     if (asChild) {
@@ -47,7 +52,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading ? <Spinner size="sm" /> : icon}
-        {children}
+        {widthOf?.length ? (
+          // The other labels lie hidden in the same grid cell, so the widest of them sets the width.
+          <span className="fui-button__labels">
+            <span>{children}</span>
+            {widthOf.map((label, i) => (
+              <span key={i} aria-hidden data-ghost="">
+                {label}
+              </span>
+            ))}
+          </span>
+        ) : (
+          children
+        )}
       </button>
     );
   },
