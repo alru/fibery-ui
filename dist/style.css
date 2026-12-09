@@ -273,8 +273,9 @@
   .fui-side-panel .fui-badge[data-hue]:not([data-variant="outline"]) {
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fui-hue-fg) 35%, transparent);
   }
-  /* Not in a feed's rows: there they stay flat (owner, 2026-12-09). */
-  .fui-side-panel .fui-timeline .fui-badge[data-hue]:not([data-variant="outline"]) { box-shadow: none; }
+  /* Not in a feed's rows: there they stay flat (owner, 2026-12-09); nor inside an element marked `fui-flat-badges`,
+     e.g. a panel's list of people, whose rows read like a feed's (owner, 2026-12-10). */
+  .fui-side-panel :is(.fui-timeline, .fui-flat-badges) .fui-badge[data-hue]:not([data-variant="outline"]) { box-shadow: none; }
 
   /* ─── EnumBadge: --fui-enum-color is set inline from the option's Fibery color ─── */
   .fui-enum-badge {
