@@ -7,6 +7,7 @@ export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions,
 export { RelationLink } from "./components/RelationLink";
 export { WebLink } from "./components/WebLink";
 export { ValuePill } from "./components/ValuePill";
+export { PillMenu } from "./components/PillMenu";
 export { Timeline } from "./components/Timeline";
 export { CountNav } from "./components/CountNav";
 export { CheckToggle, ChipGroup, PillToggles, QuickDate, } from "./components/Chips";
