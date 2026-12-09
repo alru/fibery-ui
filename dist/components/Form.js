@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// Form controls: inputs with Fibery's ring-style borders, labels, field wrapper, checkbox and switch (Radix).
+// Form controls: inputs with Fibery's ring-style borders, labels, field wrapper, checkbox and switch (Radix), and a
+// list of radio rows with descriptions (plain buttons with role=radio, as SegmentedControl).
 import { forwardRef, } from "react";
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
@@ -39,3 +40,27 @@ Checkbox.displayName = "Checkbox";
 /** 34×20px toggle, as in Fibery settings popups. */
 export const Switch = forwardRef(({ label, className, ...props }, ref) => withLabel(_jsx(SwitchPrimitive.Root, { ref: ref, className: cx("fui-switch", !label && className), ...props, children: _jsx(SwitchPrimitive.Thumb, { className: "fui-switch__thumb" }) }), label, className));
 Switch.displayName = "Switch";
+/**
+ * Single choice as a column of rows — a radio circle, a title and an optional one-line description — for a decision
+ * whose options need a word on what they lead to (SegmentedControl is for short values). Rows have one fixed height
+ * (two lines when any option has a description), so nothing shifts; arrow keys move the selection, like native radios.
+ */
+export function RadioList({ options, value, onValueChange, className, ...props }) {
+    const enabled = options.filter((o) => !o.disabled);
+    // The tab stop: the selected row, or the first one that can be picked.
+    const tabStop = enabled.some((o) => o.value === value) ? value : enabled[0]?.value;
+    const onKeyDown = (e) => {
+        const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+        if (!step || enabled.length === 0)
+            return;
+        e.preventDefault();
+        const at = enabled.findIndex((o) => o.value === value);
+        const next = enabled[at < 0 ? (step > 0 ? 0 : enabled.length - 1) : (at + step + enabled.length) % enabled.length];
+        onValueChange(next.value);
+        e.currentTarget.querySelector(`[data-value="${CSS.escape(next.value)}"]`)?.focus();
+    };
+    return (_jsx("div", { role: "radiogroup", "aria-label": props["aria-label"], "data-described": options.some((o) => o.description != null && o.description !== "") ? "" : undefined, className: cx("fui-radio-list", className), onKeyDown: onKeyDown, children: options.map((option) => {
+            const checked = option.value === value;
+            return (_jsxs("button", { type: "button", role: "radio", "aria-checked": checked, tabIndex: option.value === tabStop ? 0 : -1, disabled: option.disabled, "data-value": option.value, "data-state": checked ? "checked" : "unchecked", className: "fui-radio-list__row", onClick: () => onValueChange(option.value), children: [_jsx("span", { className: "fui-radio", "aria-hidden": true }), _jsxs("span", { className: "fui-radio-list__text", children: [_jsx("span", { className: "fui-radio-list__label", children: option.label }), option.description != null && option.description !== "" && (_jsx("span", { className: "fui-radio-list__description", children: option.description }))] })] }, option.value));
+        }) }));
+}

@@ -90,6 +90,9 @@
 @keyframes fui-dialog-in {
   from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
 }
+@keyframes fui-dialog-in-top {
+  from { opacity: 0; transform: translate(-50%, 8px) scale(0.98); }
+}
 @keyframes fui-flash {
   from, 30% { background-color: var(--muted); }
 }
@@ -2005,6 +2008,46 @@
     transition: transform 0.15s;
   }
   .fui-switch__thumb[data-state="checked"] { transform: translateX(14px); }
+
+  /* ─── RadioList: rows of one fixed height (two lines with descriptions), the circle filled by a thick accent ring ─── */
+  .fui-radio-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .fui-radio-list__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 32px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.12s, box-shadow 0.12s;
+  }
+  .fui-radio-list[data-described] .fui-radio-list__row { height: 48px; }
+  .fui-radio-list__row:hover { background: var(--fui-subtle); }
+  .fui-radio-list__row:focus-visible { box-shadow: var(--fui-focus-ring); }
+  .fui-radio-list__row:disabled { opacity: 0.5; cursor: not-allowed; }
+  .fui-radio {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    border-radius: 9999px;
+    background: var(--background);
+    box-shadow: inset 0 0 0 1px var(--fui-line-strong);
+    transition: box-shadow 0.12s;
+  }
+  .fui-radio-list__row[data-state="checked"] .fui-radio { box-shadow: inset 0 0 0 5px var(--primary); }
+  .fui-radio-list__text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+  .fui-radio-list__label,
+  .fui-radio-list__description { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fui-radio-list__label { font-size: 14px; font-weight: var(--fui-regular); line-height: 20px; }
+  .fui-radio-list__description { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
 }
 
 @layer components {
@@ -2541,6 +2584,14 @@
   .fui-dialog[data-size="lg"] { width: min(720px, calc(100vw - 32px)); }
   .fui-dialog[data-state="open"] { animation: fui-dialog-in 0.15s ease-out; }
   .fui-dialog[data-state="closed"] { animation: fui-fade-out 0.12s ease-in; }
+  /* anchor="top": the top edge stays put while the content below grows or shrinks, so nothing above a block that
+     opens with a choice moves (a centered dialog shifts by half of every change). */
+  .fui-dialog[data-anchor="top"] {
+    top: max(48px, 10vh);
+    max-height: calc(100vh - max(48px, 10vh) - 24px);
+    transform: translate(-50%, 0);
+  }
+  .fui-dialog[data-anchor="top"][data-state="open"] { animation-name: fui-dialog-in-top; }
   .fui-dialog__header { display: flex; flex-direction: column; gap: 4px; padding-right: 24px; }
   .fui-dialog__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
   .fui-dialog__description { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 20px; }

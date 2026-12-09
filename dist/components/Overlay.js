@@ -50,9 +50,9 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 /** Modal window with overlay, title and optional description. Put actions in a DialogFooter. */
-export const DialogContent = forwardRef(({ title, description, size = "md", closeButton = true, className, children, ...props }, ref) => {
+export const DialogContent = forwardRef(({ title, description, size = "md", closeButton = true, anchor = "center", className, children, ...props }, ref) => {
     const t = useKitTexts();
-    return (_jsxs(DialogPrimitive.Portal, { children: [_jsx(DialogPrimitive.Overlay, { className: "fui-dialog-overlay" }), _jsxs(DialogPrimitive.Content, { ref: ref, "data-size": size, ...(!description && { "aria-describedby": undefined }), className: cx("fui-dialog", className), ...props, children: [_jsxs("div", { className: "fui-dialog__header", children: [_jsx(DialogPrimitive.Title, { className: "fui-dialog__title", children: title }), description && _jsx(DialogPrimitive.Description, { className: "fui-dialog__description", children: description })] }), children, closeButton && (_jsx(DialogPrimitive.Close, { asChild: true, children: _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", className: "fui-dialog__close" }) }))] })] }));
+    return (_jsxs(DialogPrimitive.Portal, { children: [_jsx(DialogPrimitive.Overlay, { className: "fui-dialog-overlay" }), _jsxs(DialogPrimitive.Content, { ref: ref, "data-size": size, "data-anchor": anchor === "top" ? "top" : undefined, ...(!description && { "aria-describedby": undefined }), className: cx("fui-dialog", className), ...props, children: [_jsxs("div", { className: "fui-dialog__header", children: [_jsx(DialogPrimitive.Title, { className: "fui-dialog__title", children: title }), description && _jsx(DialogPrimitive.Description, { className: "fui-dialog__description", children: description })] }), children, closeButton && (_jsx(DialogPrimitive.Close, { asChild: true, children: _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", className: "fui-dialog__close" }) }))] })] }));
 });
 DialogContent.displayName = "DialogContent";
 /** Right-aligned action row at the bottom of a dialog. */

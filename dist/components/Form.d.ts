@@ -61,4 +61,25 @@ export declare const Checkbox: import("react").ForwardRefExoticComponent<Omit<Ch
 export type SwitchProps = ComponentPropsWithoutRef<typeof SwitchPrimitive.Root> & ChoiceLabel;
 /** 34×20px toggle, as in Fibery settings popups. */
 export declare const Switch: import("react").ForwardRefExoticComponent<Omit<SwitchPrimitive.SwitchProps & import("react").RefAttributes<HTMLButtonElement>, "ref"> & ChoiceLabel & import("react").RefAttributes<HTMLButtonElement>>;
+export type RadioOption<T extends string> = {
+    value: T;
+    label: ReactNode;
+    /** One muted line under the label, cut with an ellipsis: what picking the option leads to. */
+    description?: ReactNode;
+    disabled?: boolean;
+};
+export type RadioListProps<T extends string> = {
+    options: RadioOption<T>[];
+    value: T;
+    onValueChange: (value: T) => void;
+    /** Describes the choice for screen readers, e.g. "Next step". */
+    "aria-label"?: string;
+    className?: string;
+};
+/**
+ * Single choice as a column of rows — a radio circle, a title and an optional one-line description — for a decision
+ * whose options need a word on what they lead to (SegmentedControl is for short values). Rows have one fixed height
+ * (two lines when any option has a description), so nothing shifts; arrow keys move the selection, like native radios.
+ */
+export declare function RadioList<T extends string>({ options, value, onValueChange, className, ...props }: RadioListProps<T>): import("react").JSX.Element;
 export {};

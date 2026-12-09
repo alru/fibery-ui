@@ -68,6 +68,11 @@ export type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof DialogPrim
     size?: "sm" | "md" | "lg";
     /** Close (×) button in the corner; on by default. */
     closeButton?: boolean;
+    /**
+     * `"center"` (default): centered on the screen. `"top"`: the top edge is fixed near the top of the screen, so a
+     * dialog whose content grows or shrinks with a choice (a block opening below) never moves its title or what's above.
+     */
+    anchor?: "center" | "top";
 };
 /** Modal window with overlay, title and optional description. Put actions in a DialogFooter. */
 export declare const DialogContent: import("react").ForwardRefExoticComponent<Omit<Omit<DialogPrimitive.DialogContentProps & import("react").RefAttributes<HTMLDivElement>, "ref">, "title"> & {
@@ -78,6 +83,11 @@ export declare const DialogContent: import("react").ForwardRefExoticComponent<Om
     size?: "sm" | "md" | "lg";
     /** Close (×) button in the corner; on by default. */
     closeButton?: boolean;
+    /**
+     * `"center"` (default): centered on the screen. `"top"`: the top edge is fixed near the top of the screen, so a
+     * dialog whose content grows or shrinks with a choice (a block opening below) never moves its title or what's above.
+     */
+    anchor?: "center" | "top";
 } & import("react").RefAttributes<HTMLDivElement>>;
 /** Right-aligned action row at the bottom of a dialog. */
 export declare function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>): import("react").JSX.Element;
