@@ -2,7 +2,10 @@ import { type AnchorHTMLAttributes } from "react";
 export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
     /** Arrow size to match the text: `"md"` (default) 14px after 14px text, `"sm"` 12px after 13px text and smaller. */
     size?: "sm" | "md";
-    /** `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value. Plain text by default. */
+    /**
+     * `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value, with a chevron instead of the
+     * arrow. Plain text by default.
+     */
     shape?: "plain" | "pill";
     /**
      * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,
@@ -18,7 +21,10 @@ export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 export declare const RelationLink: import("react").ForwardRefExoticComponent<AnchorHTMLAttributes<HTMLAnchorElement> & {
     /** Arrow size to match the text: `"md"` (default) 14px after 14px text, `"sm"` 12px after 13px text and smaller. */
     size?: "sm" | "md";
-    /** `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value. Plain text by default. */
+    /**
+     * `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value, with a chevron instead of the
+     * arrow. Plain text by default.
+     */
     shape?: "plain" | "pill";
     /**
      * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,

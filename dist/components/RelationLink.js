@@ -4,11 +4,15 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 // TanStack's <Link>) instead of rendering an <a>.
 import { cloneElement, forwardRef, isValidElement } from "react";
 import { Slot } from "@radix-ui/react-slot";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { cx } from "../cx";
 // The word joiner (U+2060) forbids a line break between the name and the arrow, so the arrow wraps with the last word
 // and never stands alone on a new line.
-const content = (name) => (_jsxs(_Fragment, { children: [_jsx("span", { className: "fui-relation-link__name", children: name }), "⁠", _jsx(ArrowUpRight, { className: "fui-relation-link__arrow", "aria-hidden": true })] }));
+// A pill ends with a chevron instead of the arrow (owner, 2026-12-09): inside a capsule it reads as "open".
+const content = (name, pill) => {
+    const Arrow = pill ? ChevronRight : ArrowUpRight;
+    return (_jsxs(_Fragment, { children: [_jsx("span", { className: "fui-relation-link__name", children: name }), "⁠", _jsx(Arrow, { className: "fui-relation-link__arrow", "aria-hidden": true })] }));
+};
 /**
  * A link to a related record: the name, then a muted arrow on the line of its last word. The name wraps (never "…")
  * and alone gets the hover underline; the color is inherited, so it reads in a muted line too. Anything that stands
@@ -18,8 +22,8 @@ export const RelationLink = forwardRef(({ size = "md", shape = "plain", asChild 
     const dataShape = shape === "pill" ? "pill" : undefined;
     if (asChild && isValidElement(children)) {
         const child = children;
-        return (_jsx(Slot, { ref: ref, "data-size": size, "data-shape": dataShape, className: cx("fui-relation-link", className), ...props, children: cloneElement(child, undefined, content(child.props.children)) }));
+        return (_jsx(Slot, { ref: ref, "data-size": size, "data-shape": dataShape, className: cx("fui-relation-link", className), ...props, children: cloneElement(child, undefined, content(child.props.children, shape === "pill")) }));
     }
-    return (_jsx("a", { ref: ref, "data-size": size, "data-shape": dataShape, className: cx("fui-relation-link", className), ...props, children: content(children) }));
+    return (_jsx("a", { ref: ref, "data-size": size, "data-shape": dataShape, className: cx("fui-relation-link", className), ...props, children: content(children, shape === "pill") }));
 });
 RelationLink.displayName = "RelationLink";
