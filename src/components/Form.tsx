@@ -1,9 +1,11 @@
-// Form controls: inputs with Fibery's ring-style borders, labels, field wrapper, checkbox and switch (Radix).
+// Form controls: inputs with Fibery's ring-style borders, labels, field wrapper, checkbox and switch (Radix), and a
+// list of radio rows with descriptions (plain buttons with role=radio, as SegmentedControl).
 import {
   forwardRef,
   type ComponentPropsWithoutRef,
   type ElementRef,
   type InputHTMLAttributes,
+  type KeyboardEvent,
   type LabelHTMLAttributes,
   type ReactNode,
   type TextareaHTMLAttributes,
@@ -176,3 +178,75 @@ export const Switch = forwardRef<ElementRef<typeof SwitchPrimitive.Root>, Switch
   ),
 );
 Switch.displayName = "Switch";
+
+export type RadioOption<T extends string> = {
+  value: T;
+  label: ReactNode;
+  /** One muted line under the label, cut with an ellipsis: what picking the option leads to. */
+  description?: ReactNode;
+  disabled?: boolean;
+};
+
+export type RadioListProps<T extends string> = {
+  options: RadioOption<T>[];
+  value: T;
+  onValueChange: (value: T) => void;
+  /** Describes the choice for screen readers, e.g. "Next step". */
+  "aria-label"?: string;
+  className?: string;
+};
+
+/**
+ * Single choice as a column of rows — a radio circle, a title and an optional one-line description — for a decision
+ * whose options need a word on what they lead to (SegmentedControl is for short values). Rows have one fixed height
+ * (two lines when any option has a description), so nothing shifts; arrow keys move the selection, like native radios.
+ */
+export function RadioList<T extends string>({options, value, onValueChange, className, ...props}: RadioListProps<T>) {
+  const enabled = options.filter((o) => !o.disabled);
+  // The tab stop: the selected row, or the first one that can be picked.
+  const tabStop = enabled.some((o) => o.value === value) ? value : enabled[0]?.value;
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!step || enabled.length === 0) return;
+    e.preventDefault();
+    const at = enabled.findIndex((o) => o.value === value);
+    const next = enabled[at < 0 ? (step > 0 ? 0 : enabled.length - 1) : (at + step + enabled.length) % enabled.length];
+    onValueChange(next.value);
+    e.currentTarget.querySelector<HTMLElement>(`[data-value="${CSS.escape(next.value)}"]`)?.focus();
+  };
+  return (
+    <div
+      role="radiogroup"
+      aria-label={props["aria-label"]}
+      data-described={options.some((o) => o.description != null && o.description !== "") ? "" : undefined}
+      className={cx("fui-radio-list", className)}
+      onKeyDown={onKeyDown}
+    >
+      {options.map((option) => {
+        const checked = option.value === value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            tabIndex={option.value === tabStop ? 0 : -1}
+            disabled={option.disabled}
+            data-value={option.value}
+            data-state={checked ? "checked" : "unchecked"}
+            className="fui-radio-list__row"
+            onClick={() => onValueChange(option.value)}
+          >
+            <span className="fui-radio" aria-hidden />
+            <span className="fui-radio-list__text">
+              <span className="fui-radio-list__label">{option.label}</span>
+              {option.description != null && option.description !== "" && (
+                <span className="fui-radio-list__description">{option.description}</span>
+              )}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

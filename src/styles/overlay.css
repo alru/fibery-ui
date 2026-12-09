@@ -212,6 +212,14 @@
   .fui-dialog[data-size="lg"] { width: min(720px, calc(100vw - 32px)); }
   .fui-dialog[data-state="open"] { animation: fui-dialog-in 0.15s ease-out; }
   .fui-dialog[data-state="closed"] { animation: fui-fade-out 0.12s ease-in; }
+  /* anchor="top": the top edge stays put while the content below grows or shrinks, so nothing above a block that
+     opens with a choice moves (a centered dialog shifts by half of every change). */
+  .fui-dialog[data-anchor="top"] {
+    top: max(48px, 10vh);
+    max-height: calc(100vh - max(48px, 10vh) - 24px);
+    transform: translate(-50%, 0);
+  }
+  .fui-dialog[data-anchor="top"][data-state="open"] { animation-name: fui-dialog-in-top; }
   .fui-dialog__header { display: flex; flex-direction: column; gap: 4px; padding-right: 24px; }
   .fui-dialog__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
   .fui-dialog__description { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 20px; }

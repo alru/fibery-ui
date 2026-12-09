@@ -572,6 +572,9 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
   </DialogContent>
 </Dialog>
 
+// anchor="top": the top edge stays put — for a dialog whose content grows with a choice, so the title never jumps.
+<DialogContent title="What's next?" anchor="top">…</DialogContent>
+
 // Ask before an action: Cancel (focused first; «Отмена» / "Cancel" by default) and a button named by the action.
 // It never closes itself on confirm: close it in onConfirm, or after the action while `busy` shows a spinner and
 // keeps it open.
@@ -631,6 +634,13 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 // Same look, but every option toggles on and off by itself (filled while on); value is an array. Any combination,
 // including none, is allowed — the caller decides what "all off" means.
 <SegmentedToggles label="Level" aria-label="Levels" value={levels} onValueChange={setLevels} options={…} />
+
+// A decision whose options need a word on what they lead to: radio rows with a title and a one-line description
+// (cut with an ellipsis). One fixed row height, arrow keys move the selection; `disabled` skips a row.
+<RadioList aria-label="Next step" value={choice} onValueChange={setChoice} options={[
+  {value: "plan", label: "Plan an activity", description: "Opens the new activity form"},
+  {value: "none", label: "No next step", description: "Put the deal on hold or close it"},
+]} />
 ```
 
 **Search**

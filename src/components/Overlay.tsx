@@ -176,11 +176,16 @@ export type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof DialogPrim
   size?: "sm" | "md" | "lg";
   /** Close (×) button in the corner; on by default. */
   closeButton?: boolean;
+  /**
+   * `"center"` (default): centered on the screen. `"top"`: the top edge is fixed near the top of the screen, so a
+   * dialog whose content grows or shrinks with a choice (a block opening below) never moves its title or what's above.
+   */
+  anchor?: "center" | "top";
 };
 
 /** Modal window with overlay, title and optional description. Put actions in a DialogFooter. */
 export const DialogContent = forwardRef<ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
-  ({title, description, size = "md", closeButton = true, className, children, ...props}, ref) => {
+  ({title, description, size = "md", closeButton = true, anchor = "center", className, children, ...props}, ref) => {
     const t = useKitTexts();
     return (
       <DialogPrimitive.Portal>
@@ -188,6 +193,7 @@ export const DialogContent = forwardRef<ElementRef<typeof DialogPrimitive.Conten
         <DialogPrimitive.Content
           ref={ref}
           data-size={size}
+          data-anchor={anchor === "top" ? "top" : undefined}
           // Radix links the description itself; without one, an explicit undefined silences its a11y warning.
           {...(!description && {"aria-describedby": undefined})}
           className={cx("fui-dialog", className)}
