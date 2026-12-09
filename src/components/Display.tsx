@@ -305,7 +305,8 @@ export function PropertyAdd({fields, onAdd, label, className}: PropertyAddProps)
 }
 
 export type PropertyGroupProps = {
-  title: ReactNode;
+  /** Omit for a group without a header, e.g. the first block of a card whose title already names it. */
+  title?: ReactNode;
   /** Lucide icon before the title: the anchor the eye finds when scanning a long card. */
   icon?: ReactNode;
   actions?: ReactNode;
@@ -351,19 +352,21 @@ export function PropertyGroup({
   );
   return (
     <section className={cx("fui-property-group", className)} data-collapsed={open ? undefined : ""}>
-      <div className="fui-property-group__header">
-        <h3 className="fui-property-group__title">
-          {collapsible ? (
-            <button type="button" className="fui-property-group__toggle" aria-expanded={open} onClick={toggle}>
-              <span className="fui-property-group__heading">{heading}</span>
-              <ChevronDown className="fui-property-group__chevron" aria-hidden />
-            </button>
-          ) : (
-            heading
-          )}
-        </h3>
-        {actions && <div className="fui-property-group__actions">{actions}</div>}
-      </div>
+      {title != null && (
+        <div className="fui-property-group__header">
+          <h3 className="fui-property-group__title">
+            {collapsible ? (
+              <button type="button" className="fui-property-group__toggle" aria-expanded={open} onClick={toggle}>
+                <span className="fui-property-group__heading">{heading}</span>
+                <ChevronDown className="fui-property-group__chevron" aria-hidden />
+              </button>
+            ) : (
+              heading
+            )}
+          </h3>
+          {actions && <div className="fui-property-group__actions">{actions}</div>}
+        </div>
+      )}
       {open && children}
     </section>
   );
