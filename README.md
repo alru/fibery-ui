@@ -123,6 +123,9 @@ dresses the app's router link.
 <RelationLink href="…" shape="pill">Acme Ltd</RelationLink>                          // in an outline capsule, as a pill Badge; › instead of ↗; icon={<Building2 />} before the name
 <ValuePill icon={<Phone />} copy="+1 555 0100">+1 555 0100</ValuePill>              // a card's value: capsule, icon, copy button
 <ValuePill copy={email}><WebLink href={`mailto:${email}`} icon={<Mail />} target={undefined}>{email}</WebLink></ValuePill>
+<PillMenu label="Change status" menu={<DropdownMenuItem>Done</DropdownMenuItem>}>  // a value switched in place: the pill as is,
+  <OptionBadge name="Open" shape="pill" />                                          // then a round grey-ringed chevron that opens the menu
+</PillMenu>
 <WebLink href="https://example.com/jane">example.com/jane</WebLink>                  // a web page: blue, link icon, new tab; shape="pill" — in a grey-ringed capsule
 <span className="flex items-center gap-1.5">
   <Avatar name="Jane Doe" size="sm" />

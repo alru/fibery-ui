@@ -45,6 +45,7 @@ export {
 export {RelationLink, type RelationLinkProps} from "./components/RelationLink";
 export {WebLink, type WebLinkProps} from "./components/WebLink";
 export {ValuePill, type ValuePillProps} from "./components/ValuePill";
+export {PillMenu, type PillMenuProps} from "./components/PillMenu";
 export {Timeline, type TimelineItem, type TimelineProps} from "./components/Timeline";
 export {CountNav, type CountNavItem, type CountNavProps} from "./components/CountNav";
 export {
