@@ -1,8 +1,8 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // Content building blocks modeled on Fibery entity pages: avatar, card, list rows (Fibery relation rows or divided
 // worklist rows with an actions column), property list.
-import { createContext, forwardRef, useContext, useState, } from "react";
-import { ChevronDown, Plus } from "lucide-react";
+import { createContext, forwardRef, useContext, useId, useState, } from "react";
+import { ChevronDown, CircleHelp, Plus } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Tooltip } from "./Overlay";
@@ -83,13 +83,15 @@ export function PropertyAdd({ fields, onAdd, label, className }) {
  * the first, and denser property rows with smaller muted labels, so groups read apart at a glance. With
  * `collapsible`, the header becomes a toggle with a chevron on the right.
  */
-export function PropertyGroup({ title, icon, actions, children, collapsible, open: openProp, onOpenChange, defaultOpen = true, className, }) {
+export function PropertyGroup({ title, icon, hint, actions, children, collapsible, open: openProp, onOpenChange, defaultOpen = true, className, }) {
     const [ownOpen, setOwnOpen] = useState(defaultOpen);
+    const hintId = useId();
     const open = !collapsible || (openProp ?? ownOpen);
     const toggle = () => {
         setOwnOpen(!open);
         onOpenChange?.(!open);
     };
-    const heading = (_jsxs(_Fragment, { children: [icon, title] }));
-    return (_jsxs("section", { className: cx("fui-property-group", className), "data-collapsed": open ? undefined : "", children: [title != null && (_jsxs("div", { className: "fui-property-group__header", children: [_jsx("h3", { className: "fui-property-group__title", children: collapsible ? (_jsx("button", { type: "button", className: "fui-property-group__toggle", "aria-expanded": open, onClick: toggle, children: _jsx("span", { className: "fui-property-group__heading", children: heading }) })) : (heading) }), actions && _jsx("div", { className: "fui-property-group__actions", children: actions }), collapsible && (_jsx("button", { type: "button", className: "fui-property-group__chevron-button", tabIndex: -1, "aria-hidden": true, onClick: toggle, children: _jsx(ChevronDown, { className: "fui-property-group__chevron" }) }))] })), open && children] }));
+    const hasHint = hint != null && hint !== "";
+    const heading = (_jsxs(_Fragment, { children: [icon, title, hasHint && (_jsx(Tooltip, { content: hint, children: _jsx("span", { className: "fui-property-group__hint", "aria-hidden": true, onClick: (e) => e.stopPropagation(), children: _jsx(CircleHelp, {}) }) }))] }));
+    return (_jsxs("section", { className: cx("fui-property-group", className), "data-collapsed": open ? undefined : "", children: [title != null && (_jsxs("div", { className: "fui-property-group__header", children: [_jsxs("h3", { className: "fui-property-group__title", children: [collapsible ? (_jsx("button", { type: "button", className: "fui-property-group__toggle", "aria-expanded": open, "aria-describedby": hasHint ? hintId : undefined, onClick: toggle, children: _jsx("span", { className: "fui-property-group__heading", children: heading }) })) : (heading), hasHint && (_jsx("span", { id: hintId, className: "fui-visually-hidden", children: hint }))] }), actions && _jsx("div", { className: "fui-property-group__actions", children: actions }), collapsible && (_jsx("button", { type: "button", className: "fui-property-group__chevron-button", tabIndex: -1, "aria-hidden": true, onClick: toggle, children: _jsx(ChevronDown, { className: "fui-property-group__chevron" }) }))] })), open && children] }));
 }

@@ -184,6 +184,11 @@ export type PropertyGroupProps = {
     title?: ReactNode;
     /** Lucide icon before the title: the anchor the eye finds when scanning a long card. */
     icon?: ReactNode;
+    /**
+     * What the group holds, behind a "?" right after the title (on hover; screen readers get it as the title's
+     * description), e.g. that a list runs across several records. A click on it doesn't fold the group.
+     */
+    hint?: ReactNode;
     actions?: ReactNode;
     /** A PropertyList (rows get denser inside a group), form fields or any other content. */
     children: ReactNode;
@@ -201,4 +206,4 @@ export type PropertyGroupProps = {
  * the first, and denser property rows with smaller muted labels, so groups read apart at a glance. With
  * `collapsible`, the header becomes a toggle with a chevron on the right.
  */
-export declare function PropertyGroup({ title, icon, actions, children, collapsible, open: openProp, onOpenChange, defaultOpen, className, }: PropertyGroupProps): import("react").JSX.Element;
+export declare function PropertyGroup({ title, icon, hint, actions, children, collapsible, open: openProp, onOpenChange, defaultOpen, className, }: PropertyGroupProps): import("react").JSX.Element;
