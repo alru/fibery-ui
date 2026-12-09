@@ -9,6 +9,8 @@ import {cx} from "../cx";
 export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** Arrow size to match the text: `"md"` (default) 14px after 14px text, `"sm"` 12px after 13px text and smaller. */
   size?: "sm" | "md";
+  /** `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value. Plain text by default. */
+  shape?: "plain" | "pill";
   /**
    * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,
    * instead of an `<a>`. The child's own children are the name.
@@ -32,17 +34,18 @@ const content = (name: ReactNode) => (
  * before the name (a person's avatar) goes outside the link.
  */
 export const RelationLink = forwardRef<HTMLAnchorElement, RelationLinkProps>(
-  ({size = "md", asChild = false, className, children, ...props}, ref) => {
+  ({size = "md", shape = "plain", asChild = false, className, children, ...props}, ref) => {
+    const dataShape = shape === "pill" ? "pill" : undefined;
     if (asChild && isValidElement(children)) {
       const child = children as ReactElement<{children?: ReactNode}>;
       return (
-        <Slot ref={ref} data-size={size} className={cx("fui-relation-link", className)} {...props}>
+        <Slot ref={ref} data-size={size} data-shape={dataShape} className={cx("fui-relation-link", className)} {...props}>
           {cloneElement(child, undefined, content(child.props.children))}
         </Slot>
       );
     }
     return (
-      <a ref={ref} data-size={size} className={cx("fui-relation-link", className)} {...props}>
+      <a ref={ref} data-size={size} data-shape={dataShape} className={cx("fui-relation-link", className)} {...props}>
         {content(children)}
       </a>
     );

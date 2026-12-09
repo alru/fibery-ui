@@ -119,6 +119,7 @@ dresses the app's router link.
 
 ```tsx
 <RelationLink href="…">Acme Ltd</RelationLink>                                       // 14px arrow after 14px text
+<RelationLink href="…" shape="pill">Acme Ltd</RelationLink>                          // in an outline capsule, as a pill Badge
 <span className="flex items-center gap-1.5">
   <Avatar name="Jane Doe" size="sm" />
   <RelationLink size="sm" asChild>                                                     // 12px arrow after 13px text
