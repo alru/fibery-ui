@@ -556,18 +556,21 @@
     justify-content: space-between;
     gap: 8px;
     min-width: 0;
-    margin: -2px -4px;
-    padding: 2px 4px;
+    padding: 0;
     border: 0;
-    border-radius: 6px;
+    border-radius: 4px;
     background: transparent;
     color: inherit;
     font: inherit;
     text-align: left;
     cursor: pointer;
   }
-  .fui-property-group__toggle:hover { background: var(--fui-hover); }
   .fui-property-group__toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
+  /* The header row highlights as one, title and chevron together (owner, 2026-12-09), inside the section's width like
+     the rows below it. */
+  .fui-property-group__header:has(> .fui-property-group__chevron-button) { padding: 2px 4px; border-radius: 6px; }
+  .fui-property-group__header:has(> .fui-property-group__title > .fui-property-group__toggle:hover),
+  .fui-property-group__header:has(> .fui-property-group__chevron-button:hover) { background: var(--fui-hover); }
   .fui-property-group__heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .fui-property-group__chevron { flex-shrink: 0; width: 16px; height: 16px; color: var(--muted-foreground); transition: rotate 0.15s; }
   .fui-property-group:not([data-collapsed]) .fui-property-group__chevron { rotate: 180deg; }
@@ -585,7 +588,6 @@
     background: none;
     cursor: pointer;
   }
-  .fui-property-group__chevron-button:hover { background: var(--fui-hover); }
   @media (prefers-reduced-motion: reduce) { .fui-property-group__chevron { transition: none; } }
   .fui-property-group__actions { display: flex; gap: 4px; }
   /* Rows 32px apart by 4px: a card's fields read as separate lines, not a dense block. */
@@ -991,18 +993,29 @@
 
   /* ─── List variant="divided": worklist rows edge to edge, a hairline between them, no rings ─── */
   .fui-list[data-variant="divided"] { gap: 0; }
+  /* Rounded like the other rows of a card (owner, 2026-12-09); the divider is a line inside the row's padding, so the
+     rounding doesn't bend it. */
   .fui-list[data-variant="divided"] > .fui-list-item {
+    position: relative;
     gap: 12px;
     min-height: 36px;
     padding: 6px 8px;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
+    border-radius: 6px;
     background: transparent;
     box-shadow: none;
     font-size: 13px;
     line-height: 20px;
   }
-  .fui-list[data-variant="divided"] > .fui-list-item:last-child { border-bottom: 0; }
+  .fui-list[data-variant="divided"] > .fui-list-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    left: 8px;
+    height: 1px;
+    background: var(--border);
+    pointer-events: none;
+  }
   .fui-list[data-variant="divided"] > .fui-list-item[data-interactive]:not([data-selected]):hover { background: var(--fui-hover); box-shadow: none; }
   /* Rows touch, so focus and selection rings go inside the row. */
   .fui-list[data-variant="divided"] > .fui-list-item[data-interactive]:focus-visible {
@@ -1198,6 +1211,19 @@
     overflow: hidden;
     color: var(--muted-foreground);
     font-size: 12px;
+    white-space: nowrap;
+  }
+  /* Right column of a row: meta on the title's line (20px), its note on the description's line. */
+  .fui-timeline__side { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
+  .fui-timeline__side > .fui-timeline__meta { min-height: 20px; }
+  .fui-timeline__meta-note {
+    display: flex;
+    align-items: center;
+    max-width: 14rem;
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    line-height: 16px;
     white-space: nowrap;
   }
   /* fui-reveal-on-hover: a quiet control (a menu chevron, a secondary verb) that shows only with its row: on hover,

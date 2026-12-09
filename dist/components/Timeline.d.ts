@@ -17,6 +17,8 @@ export type TimelineItem = {
     title: ReactNode;
     /** Muted context at the right edge, e.g. channel and person. */
     meta?: ReactNode;
+    /** Second line under `meta`, in the description's small muted type, e.g. the channel beside the description. */
+    metaNote?: ReactNode;
     /** Muted second line under the title. */
     description?: ReactNode;
     /** Struck-through muted title: the event was cancelled. */
