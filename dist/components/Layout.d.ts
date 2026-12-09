@@ -91,7 +91,8 @@ export type PanelLayoutProps = {
     onDismiss?: () => void;
     /**
      * A vertical line between the list and the open panel, the full height of the layout (side by side only). For
-     * content that runs on under the panel, e.g. a board scrolling sideways, so its cut edge reads as a border.
+     * content that runs on under the panel, e.g. a board scrolling sideways, so its cut edge reads as a border. A Board
+     * inside the layout always gets it, so a board can't end up without the line.
      */
     divider?: boolean;
     className?: string;
