@@ -1,10 +1,27 @@
 // A value pill that can be switched in place: the pill exactly as it reads elsewhere, then a round grey-ringed button
 // with a chevron that opens a menu of other values (a status, a stage). The pill itself is not the trigger, so its
 // hint "?" keeps working and the value looks the same for those who can and can't change it.
-import type {ReactNode} from "react";
+// The round button is also exported alone (CircleButton) for other actions on a pill, e.g. "move to another company".
+import {forwardRef, type ButtonHTMLAttributes, type ReactNode} from "react";
 import {ChevronDown} from "lucide-react";
 import {cx} from "../cx";
 import {DropdownMenu, DropdownMenuContent, DropdownMenuTrigger} from "./Overlay";
+
+export type CircleButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** The icon inside, e.g. `<ArrowRightLeft />`. */
+  children: ReactNode;
+  /** Accessible name; the button has no text. */
+  "aria-label": string;
+};
+
+/**
+ * The round grey-ringed icon button that follows a pill: 20px (24px in a card's field, the height of the pill there),
+ * fills on hover and while its menu is open. Forwards its ref, so it works inside Tooltip and as an `asChild` trigger.
+ */
+export const CircleButton = forwardRef<HTMLButtonElement, CircleButtonProps>(({type = "button", className, ...props}, ref) => (
+  <button ref={ref} type={type} className={cx("fui-circle-button", className)} {...props} />
+));
+CircleButton.displayName = "CircleButton";
 
 export type PillMenuProps = {
   /** The value as a pill (a Badge / OptionBadge), unchanged. */
@@ -19,19 +36,16 @@ export type PillMenuProps = {
   className?: string;
 };
 
-/**
- * Pill + a 20px round button (24px in a card's field, the height of the pill there) with a grey ring and a chevron;
- * the button fills on hover and while the menu is open.
- */
+/** Pill + a CircleButton with a chevron that opens the menu. */
 export function PillMenu({children, label, menu, align = "start", disabled, className}: PillMenuProps) {
   return (
     <span className={cx("fui-pill-menu", className)}>
       {children}
       <DropdownMenu>
         <DropdownMenuTrigger asChild disabled={disabled}>
-          <button type="button" className="fui-pill-menu__button" aria-label={label}>
+          <CircleButton aria-label={label}>
             <ChevronDown aria-hidden />
-          </button>
+          </CircleButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent align={align}>{menu}</DropdownMenuContent>
       </DropdownMenu>
