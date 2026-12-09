@@ -196,7 +196,11 @@
   }
   .fui-web-link[data-shape="pill"] > svg.fui-web-link__icon { flex-shrink: 0; margin-right: 0; }
   .fui-web-link[data-shape="pill"] > .fui-web-link__text { min-width: 0; }
-  .fui-web-link[data-shape="pill"]:hover { background: var(--fui-hover); }
+  /* Blue only on hover (owner, 2026-12-09): a pale fill and the ring in the link's own blue. */
+  .fui-web-link[data-shape="pill"]:hover {
+    background: color-mix(in oklab, var(--highlight-blue-fg) 8%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--highlight-blue-fg) 45%, transparent);
+  }
   .fui-web-link[data-shape="pill"]:hover .fui-web-link__text { text-decoration: none; }
 
   /* ─── Card ─── */
