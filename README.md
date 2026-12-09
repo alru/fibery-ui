@@ -408,6 +408,8 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // A Board inside the layout always gets the line, with or without `divider`.
 // SidePanel `icon`: a muted Lucide icon before the title, naming the kind of record (long titles wrap beside it).
 // SidePanel `meta`: a full-width row under the title and the actions (date, status, channel chips of the record).
+// SidePanel `assistant`: an AssistantBar between the header and the body (pinned, as wide as the panel); nothing when
+// empty, and then the header's line is the only divider.
 <PanelLayout
   onDismiss={close}
   panel={item && (
@@ -419,6 +421,25 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 >
   <List>…</List>
 </PanelLayout>
+
+// AssistantBar: the record's assistant under the panel's header — what needs doing now. One fixed icon (a lightning
+// bolt), a title, a description and at most one quick action on the title's line; `tone="hint"` is a grey block with the
+// normal dividers, `tone="attention"` a yellow block with yellow dividers. With children it folds: a chevron at the end
+// of the title's line (the title is the keyboard toggle), collapsed by default, no memory across records. An action with
+// `menu` opens a dropdown (DropdownMenuItem children). The app decides which assistant a record gets, or none.
+<SidePanel title={item.name} onClose={close}
+  assistant={
+    <AssistantBar key="overdue" tone="attention" title="Step overdue by 3 d"
+      description="Mon 07.12.26, 10:00 · Follow-up call · Jane Doe"
+      action={{label: "Mark done", icon: <Check />, onClick: markDone}}>
+      <div className="flex gap-2">
+        <AssistantBarButton action={{label: "Reschedule", menu: <DropdownMenuItem onSelect={tomorrow}>Tomorrow</DropdownMenuItem>}} />
+        <AssistantBarButton action={{label: "Cancel step", onClick: cancel}} />
+      </div>
+    </AssistantBar>
+  }>
+  …
+</SidePanel>
 ```
 
 **Forms**

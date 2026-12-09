@@ -1,5 +1,5 @@
 // Content building blocks modeled on Fibery entity pages: avatar, card, list rows (Fibery relation rows or divided
-// worklist rows with an actions column), property list.
+// worklist rows with an actions column), property list, the assistant bar under a details panel's header.
 import {
   createContext,
   forwardRef,
@@ -12,7 +12,7 @@ import {
   type LiHTMLAttributes,
   type ReactNode,
 } from "react";
-import {ChevronDown, CircleHelp, Plus} from "lucide-react";
+import {ChevronDown, CircleHelp, Plus, Zap} from "lucide-react";
 import {cx} from "../cx";
 import type {Hue} from "../colors";
 import {Button, IconButton, type IconButtonProps} from "./Button";
@@ -403,6 +403,101 @@ export function PropertyGroup({
         </div>
       )}
       {open && children}
+    </section>
+  );
+}
+
+/** A button of an AssistantBar: exactly one of `onClick` / `menu`. */
+export type AssistantBarAction = {
+  label: ReactNode;
+  icon?: ReactNode;
+  onClick?: () => void;
+  /** DropdownMenuContent children: the button opens this menu and gets a chevron (e.g. "Reschedule ▾"). */
+  menu?: ReactNode;
+  disabled?: boolean;
+  loading?: boolean;
+};
+
+export type AssistantBarProps = {
+  /** `"hint"` — a grey block with the normal dividers; `"attention"` — a yellow block with yellow dividers. */
+  tone: "hint" | "attention";
+  title: ReactNode;
+  description?: ReactNode;
+  /** The one quick action, at the end of the title's line; visible while collapsed too. */
+  action?: AssistantBarAction;
+  /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the line's end. */
+  children?: ReactNode;
+  /** Initial state; default false. No memory across records: a new record starts collapsed again. */
+  defaultOpen?: boolean;
+  className?: string;
+};
+
+/** One outline button of an AssistantBar, a menu trigger when the action has a menu. */
+export function AssistantBarButton({action}: {action: AssistantBarAction}) {
+  const button = (
+    <Button variant="outline" size="sm" icon={action.icon} disabled={action.disabled} loading={action.loading} onClick={action.onClick}>
+      {/* A span, so the chevron after it never counts as a leading icon (less padding on the left). */}
+      <span>{action.label}</span>
+      {action.menu && <ChevronDown className="fui-assistant__menu-chevron" aria-hidden />}
+    </Button>
+  );
+  if (!action.menu) return button;
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
+      <DropdownMenuContent align="end">{action.menu}</DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/**
+ * The record's assistant: a full-width block right under a SidePanel's header (its `assistant` prop) that says what
+ * needs doing — a fixed lightning icon, the title, a description and at most one quick action; with `children`, a
+ * chevron folds more content (rows, secondary buttons). The block draws both dividers itself, covering the header's
+ * bottom line, so a yellow block gets yellow lines on both sides. Not a live region: it is there when the card opens.
+ */
+export function AssistantBar({tone, title, description, action, children, defaultOpen = false, className}: AssistantBarProps) {
+  const [open, setOpen] = useState(defaultOpen);
+  const titleId = useId();
+  const contentId = useId();
+  const expandable = children != null && children !== false;
+  const toggle = () => setOpen(!open);
+  return (
+    <section
+      className={cx("fui-assistant", className)}
+      data-tone={tone}
+      data-open={expandable && open ? "" : undefined}
+      aria-labelledby={titleId}
+    >
+      <span className="fui-assistant__icon" aria-hidden>
+        <Zap />
+      </span>
+      <h3 className="fui-assistant__title" id={titleId}>
+        {expandable ? (
+          <button type="button" className="fui-assistant__toggle" aria-expanded={open} aria-controls={contentId} onClick={toggle}>
+            {title}
+          </button>
+        ) : (
+          title
+        )}
+      </h3>
+      {(action || expandable) && (
+        <div className="fui-assistant__end">
+          {action && <AssistantBarButton action={action} />}
+          {/* The title is the toggle for keyboards and screen readers; this second one is for the mouse only. */}
+          {expandable && (
+            <button type="button" className="fui-assistant__chevron-button" tabIndex={-1} aria-hidden onClick={toggle}>
+              <ChevronDown className="fui-assistant__chevron" />
+            </button>
+          )}
+        </div>
+      )}
+      {description != null && description !== false && <div className="fui-assistant__description">{description}</div>}
+      {expandable && (
+        <div id={contentId} className="fui-assistant__content" hidden={!open}>
+          {children}
+        </div>
+      )}
     </section>
   );
 }
