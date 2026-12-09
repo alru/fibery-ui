@@ -612,6 +612,41 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 // anchor="top": the top edge stays put — for a dialog whose content grows with a choice, so the title never jumps.
 <DialogContent title="What's next?" anchor="top">…</DialogContent>
 
+// record: the record a dialog changes, in a line under the title (icon, name, current state); hairlines set the
+// header and the footer off. It is the dialog's description for screen readers.
+<DialogContent title="Change stage" record={{icon: <Handshake />, name: "Acme — level design", state: <Badge>Proposed</Badge>}}>…</DialogContent>
+// Several records: `name` counts them, `items` follow in a muted line; a click lists them all under it.
+<DialogContent title="Put 3 deals on hold" record={{icon: <Handshake />, name: "3 deals", items: ["Acme", "Globex", "Initech"]}}>…</DialogContent>
+
+// A dialog that changes a record: anchored at the top, 520px, the record line, Ctrl+Enter presses the primary, Esc and
+// × do what the secondary does (nothing closes it while `busy`; the fields are disabled then). The primary names the
+// verb and the target; `submitLabels` lists every label it may show, so it keeps the widest one's width.
+<ChangeDialog
+  title="Change company"
+  record={{icon: <ContactRound />, name: "Jane Doe", state: "Globex"}}
+  submitLabel={target ? `Move to ${target.name}` : "Move"}
+  submitLabels={["Move", "Move to a long company name"]}
+  onSubmit={save}
+  busy={saving}
+  onClose={close}
+>
+  // "label: was → becomes" in the label column of the side fields; the right side is a control or, when the target is
+  // known in advance, the value itself (a badge, not a one-option select).
+  <ChangeRow label="Account" from="Globex" required error={error}>
+    <AccountPicker value={target} onChange={setTarget} />
+  </ChangeRow>
+  // What else happens, one short line each, last before the buttons; `action` undoes one, `tone="warning"` marks one
+  // the user may not want. Falsy entries are skipped; with none, nothing renders.
+  <Consequences items={[
+    {text: "Status becomes Not Reached"},
+    planned > 0 && {text: `${planned} planned activities are cancelled`, action: <Checkbox label="keep them" checked={keep} onCheckedChange={…} />},
+    noReturn && {text: "The deal is left without a return date", tone: "warning"},
+  ]} />
+</ChangeDialog>
+
+// widthOf on any Button: the labels it may show; it keeps the width of the widest, so nothing beside it moves.
+<Button widthOf={["Done", "Plan…", "Move to On Hold"]}>{label}</Button>
+
 // Ask before an action: Cancel (focused first; «Отмена» / "Cancel" by default) and a button named by the action.
 // It never closes itself on confirm: close it in onConfirm, or after the action while `busy` shows a spinner and
 // keeps it open.

@@ -2,6 +2,7 @@
 // the ask-before-acting dialog every app needs.
 import {
   forwardRef,
+  useState,
   type ComponentPropsWithoutRef,
   type ElementRef,
   type HTMLAttributes,
@@ -11,7 +12,7 @@ import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import {Check, X} from "lucide-react";
+import {Check, ChevronDown, X} from "lucide-react";
 import {cx} from "../cx";
 import {Button, IconButton} from "./Button";
 import {useKitTexts} from "./KitLang";
@@ -179,10 +180,30 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 
+/** The record a dialog changes, named in a line under its title. */
+export type DialogRecord = {
+  /** The record kind's icon, e.g. a handshake for a deal (Lucide, muted). */
+  icon?: ReactNode;
+  /** Its name; a long one is cut with "…". */
+  name: ReactNode;
+  /** Its current state after a "·": a stage badge, a company, a status. */
+  state?: ReactNode;
+  /**
+   * Several records (a bulk action): `name` says how many ("3 deals"), these names follow it in one muted line, and
+   * a click on the line lists them all under it.
+   */
+  items?: string[];
+};
+
 export type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof DialogPrimitive.Content>, "title"> & {
   /** Required by Radix for screen readers. */
   title: ReactNode;
   description?: ReactNode;
+  /**
+   * The record the dialog changes (a change dialog): icon, name and current state in a line under the title, set off
+   * from the body by a hairline, as the footer is. It is the dialog's description for screen readers.
+   */
+  record?: DialogRecord;
   /** 400 / 520 / 720px. */
   size?: "sm" | "md" | "lg";
   /** Close (×) button in the corner; on by default. */
@@ -194,9 +215,43 @@ export type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof DialogPrim
   anchor?: "center" | "top";
 };
 
-/** Modal window with overlay, title and optional description. Put actions in a DialogFooter. */
+function RecordLine({icon, name, state, items}: DialogRecord) {
+  const [open, setOpen] = useState(false);
+  const many = !!items?.length;
+  const line = (
+    <>
+      {icon && <span className="fui-dialog__record-icon">{icon}</span>}
+      <span className="fui-dialog__record-name">{name}</span>
+      {state != null && state !== false && <span className="fui-dialog__record-state">{state}</span>}
+      {many && <span className="fui-dialog__record-items">{items.join(", ")}</span>}
+      {many && <ChevronDown className="fui-dialog__record-chevron" aria-hidden />}
+    </>
+  );
+  return (
+    <>
+      <DialogPrimitive.Description asChild>
+        {many ? (
+          <button type="button" className="fui-dialog__record" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {line}
+          </button>
+        ) : (
+          <div className="fui-dialog__record">{line}</div>
+        )}
+      </DialogPrimitive.Description>
+      {many && open && (
+        <ul className="fui-dialog__record-list">
+          {items.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+/** Modal window with overlay, title and optional description or record line. Put actions in a DialogFooter. */
 export const DialogContent = forwardRef<ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
-  ({title, description, size = "md", closeButton = true, anchor = "center", className, children, ...props}, ref) => {
+  ({title, description, record, size = "md", closeButton = true, anchor = "center", className, children, ...props}, ref) => {
     const t = useKitTexts();
     return (
       <DialogPrimitive.Portal>
@@ -205,14 +260,22 @@ export const DialogContent = forwardRef<ElementRef<typeof DialogPrimitive.Conten
           ref={ref}
           data-size={size}
           data-anchor={anchor === "top" ? "top" : undefined}
+          data-record={record ? "" : undefined}
           // Radix links the description itself; without one, an explicit undefined silences its a11y warning.
-          {...(!description && {"aria-describedby": undefined})}
+          {...(!description && !record && {"aria-describedby": undefined})}
           className={cx("fui-dialog", className)}
           {...props}
         >
           <div className="fui-dialog__header">
             <DialogPrimitive.Title className="fui-dialog__title">{title}</DialogPrimitive.Title>
-            {description && <DialogPrimitive.Description className="fui-dialog__description">{description}</DialogPrimitive.Description>}
+            {/* One element carries the description id: with a record line, that is the line. */}
+            {description &&
+              (record ? (
+                <p className="fui-dialog__description">{description}</p>
+              ) : (
+                <DialogPrimitive.Description className="fui-dialog__description">{description}</DialogPrimitive.Description>
+              ))}
+            {record && <RecordLine {...record} />}
           </div>
           {children}
           {closeButton && (
