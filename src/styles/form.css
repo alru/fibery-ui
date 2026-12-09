@@ -56,6 +56,9 @@
   }
   .fui-select-trigger[data-placeholder] .fui-select-trigger__value { color: var(--muted-foreground); }
   .fui-select-trigger__value { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  /* A SelectItem `icon`: Radix copies the row's mark and name into SelectValue's own inline span, where the 20px mark
+     would sit on the text's baseline (raised) with no gap. Lay them out as in the row: centred, 6px apart. */
+  .fui-select-trigger__value > span:has(> .fui-select-item__name) { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .fui-select-trigger > svg { color: var(--muted-foreground); }
 
   /* ─── InlineEdit: negative margins keep the 20px line, so rows don't grow with the button or the field ─── */
