@@ -57,6 +57,10 @@
   .fui-button[data-variant="ghost"]:hover,
   .fui-button[data-variant="ghost"][data-state="open"] { background: var(--fui-hover); color: var(--foreground); }
 
+  /* A text action, e.g. "+ Activity" in a section's header: no frame or fill, muted, underlined on hover. */
+  .fui-button[data-variant="link"] { padding-right: 2px !important; padding-left: 2px !important; background: transparent; color: var(--muted-foreground); }
+  .fui-button[data-variant="link"]:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 2px; }
+
   /* Fibery pairs destructive with plain white text (see custom-apps-dev guide). */
   .fui-button[data-variant="destructive"] { background: var(--destructive); color: white; }
   .fui-button[data-variant="destructive"]:hover { background: color-mix(in oklab, var(--destructive) 88%, black); }

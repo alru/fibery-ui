@@ -86,7 +86,8 @@ const lang = useKitLang();                             // inside the provider, e
 **Actions**
 
 ```tsx
-<Button>Save</Button>                                   // primary | secondary | outline | ghost | destructive
+<Button>Save</Button>                                   // primary | secondary | outline | ghost | link | destructive
+<Button variant="link" size="sm" icon={<Plus />}>Activity</Button>  // a section header's action: text, underlined on hover
 <Button variant="ghost" size="sm" icon={<Plus />}>Add</Button>   // sm 24px | md 28px | lg 32px
 <Button loading>Saving</Button>
 <Button asChild variant="outline"><a href="…">Open</a></Button>
