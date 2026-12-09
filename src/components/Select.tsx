@@ -132,8 +132,11 @@ export type MultiSelectOption = {
 };
 
 export type MultiSelectProps = {
-  /** Muted caption before the selection in the trigger, e.g. "Status"; the trigger adds the colon. */
-  label: ReactNode;
+  /**
+   * Muted caption before the selection in the trigger, e.g. "Status"; the trigger adds the colon. Leave it out in a
+   * form, where the field's own label already names it.
+   */
+  label?: ReactNode;
   options: MultiSelectOption[];
   value: string[];
   onValueChange: (value: string[]) => void;
@@ -148,8 +151,8 @@ export type MultiSelectProps = {
 };
 
 /**
- * Filter picker for several values: an input-styled trigger "Label: first value +N" and a menu of checkable rows
- * that stays open while toggling. An empty selection means "no filter".
+ * Filter picker for several values: an input-styled trigger "Label: first value +N" (without `label`, a form field's
+ * "first value +N") and a menu of checkable rows that stays open while toggling. An empty selection means "no filter".
  */
 export function MultiSelect({
   label,
@@ -175,7 +178,7 @@ export function MultiSelect({
         className={cx("fui-input fui-select-trigger fui-multiselect", className)}
       >
         <span className="fui-select-trigger__value">
-          <span className="fui-multiselect__label">{label}:</span>
+          {label != null && <span className="fui-multiselect__label">{label}:</span>}
           {selected.length === 0 ? (
             (placeholder ?? t.all)
           ) : (

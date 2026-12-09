@@ -494,7 +494,8 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 </Select>
 
 // Filter by several values: trigger "Status: Active +1", menu stays open while toggling; [] = no filter. The
-// «Сбросить» / "Reset" row (shown while something is picked) stays pinned under a long list.
+// «Сбросить» / "Reset" row (shown while something is picked) stays pinned under a long list. In a form, leave `label`
+// out (the Field names it) and pass `aria-label` and a `placeholder` such as "Not set".
 <MultiSelect size="sm" label="Status" value={statuses} onValueChange={setStatuses}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
 
