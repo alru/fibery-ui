@@ -1,5 +1,7 @@
-import { type AnchorHTMLAttributes } from "react";
+import { type AnchorHTMLAttributes, type ReactNode } from "react";
 export type WebLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+    /** Icon instead of the link icon, e.g. an envelope for a `mailto:` address (pass `target={undefined}` there). */
+    icon?: ReactNode;
     /** `"pill"`: in a capsule with a grey ring, like the other pill values of a card, blue on hover. Plain text by default. */
     shape?: "plain" | "pill";
 };
@@ -9,6 +11,8 @@ export type WebLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
  * scheme.
  */
 export declare const WebLink: import("react").ForwardRefExoticComponent<AnchorHTMLAttributes<HTMLAnchorElement> & {
+    /** Icon instead of the link icon, e.g. an envelope for a `mailto:` address (pass `target={undefined}` there). */
+    icon?: ReactNode;
     /** `"pill"`: in a capsule with a grey ring, like the other pill values of a card, blue on hover. Plain text by default. */
     shape?: "plain" | "pill";
 } & import("react").RefAttributes<HTMLAnchorElement>>;
