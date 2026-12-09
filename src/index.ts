@@ -43,6 +43,7 @@ export {
   type PropertyGroupProps,
 } from "./components/Display";
 export {RelationLink, type RelationLinkProps} from "./components/RelationLink";
+export {WebLink, type WebLinkProps} from "./components/WebLink";
 export {Timeline, type TimelineItem, type TimelineProps} from "./components/Timeline";
 export {CountNav, type CountNavItem, type CountNavProps} from "./components/CountNav";
 export {
