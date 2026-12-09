@@ -14,11 +14,12 @@ const content = (name) => (_jsxs(_Fragment, { children: [_jsx("span", { classNam
  * and alone gets the hover underline; the color is inherited, so it reads in a muted line too. Anything that stands
  * before the name (a person's avatar) goes outside the link.
  */
-export const RelationLink = forwardRef(({ size = "md", asChild = false, className, children, ...props }, ref) => {
+export const RelationLink = forwardRef(({ size = "md", shape = "plain", asChild = false, className, children, ...props }, ref) => {
+    const dataShape = shape === "pill" ? "pill" : undefined;
     if (asChild && isValidElement(children)) {
         const child = children;
-        return (_jsx(Slot, { ref: ref, "data-size": size, className: cx("fui-relation-link", className), ...props, children: cloneElement(child, undefined, content(child.props.children)) }));
+        return (_jsx(Slot, { ref: ref, "data-size": size, "data-shape": dataShape, className: cx("fui-relation-link", className), ...props, children: cloneElement(child, undefined, content(child.props.children)) }));
     }
-    return (_jsx("a", { ref: ref, "data-size": size, className: cx("fui-relation-link", className), ...props, children: content(children) }));
+    return (_jsx("a", { ref: ref, "data-size": size, "data-shape": dataShape, className: cx("fui-relation-link", className), ...props, children: content(children) }));
 });
 RelationLink.displayName = "RelationLink";
