@@ -70,12 +70,14 @@ type OptionListProps = {
   onPick: (option: ComboboxOption) => void;
   /** Options from this index on are pinned under the scrolling list, always in view (the Combobox's create row). */
   pinnedFrom?: number;
+  /** This many first options are pinned over the scrolling list, always in view (the Combobox's clear row). */
+  pinnedTop?: number;
 };
 
 // The thumb runs this far inside the list's top and bottom edges.
 const LIST_THUMB_INSET = 2;
 
-function OptionList({options, tokens, emptyText, separator, nav, onPick, pinnedFrom = options.length}: OptionListProps) {
+function OptionList({options, tokens, emptyText, separator, nav, onPick, pinnedFrom = options.length, pinnedTop = 0}: OptionListProps) {
   const scroll = useScrollThumb<HTMLDivElement>(LIST_THUMB_INSET);
   let lastGroup: string | undefined;
   const row = (option: ComboboxOption, index: number) => {
@@ -89,6 +91,7 @@ function OptionList({options, tokens, emptyText, separator, nav, onPick, pinnedF
           role="option"
           aria-selected={index === nav.active}
           data-highlighted={index === nav.active ? "" : undefined}
+          data-clear={option.value === CLEAR_VALUE ? "" : undefined}
           className="fui-menu-item"
           onMouseMove={() => index !== nav.active && nav.setActive(index)}
           // Keep focus in the search field so typing and arrow keys keep working.
@@ -104,12 +107,19 @@ function OptionList({options, tokens, emptyText, separator, nav, onPick, pinnedF
     );
   };
   const pinned = options.slice(pinnedFrom);
+  const top = options.slice(0, pinnedTop);
   // The thumb is placed against the popup (positioned in CSS), so it sits in the popup's edge, not over the rows.
   return (
     <div id={nav.listId} role="listbox" className="fui-combobox__list">
+      {top.length > 0 && (
+        <div role="presentation" className="fui-popup__header">
+          {top.map((option, index) => row(option, index))}
+          {pinnedFrom > pinnedTop && <div role="presentation" className="fui-menu-separator" />}
+        </div>
+      )}
       <div ref={scroll.ref} role="presentation" className="fui-combobox__scroll fui-scroll" onScroll={scroll.onScroll}>
         {options.length === 0 && emptyText && <div className="fui-combobox__empty">{emptyText}</div>}
-        {options.slice(0, pinnedFrom).map((option, index) => row(option, index))}
+        {options.slice(pinnedTop, pinnedFrom).map((option, index) => row(option, pinnedTop + index))}
       </div>
       {scroll.thumb}
       {pinned.length > 0 && (
@@ -122,8 +132,9 @@ function OptionList({options, tokens, emptyText, separator, nav, onPick, pinnedF
   );
 }
 
-// Value of the synthetic "create" row; cannot clash with real option values, which are ids.
+// Values of the synthetic "create" and "clear" rows; cannot clash with real option values, which are ids.
 const CREATE_VALUE = "\u0000create";
+const CLEAR_VALUE = "\u0000clear";
 
 export type ComboboxProps = {
   options: ComboboxOption[];
@@ -136,6 +147,13 @@ export type ComboboxProps = {
   onCreate?: (text: string) => void;
   /** Text of the create row; «Создать «text»» / "Create “text”" by default. */
   createText?: (text: string) => string;
+  /**
+   * Adds a first row, muted and pinned over the list, that empties the field (an optional one that has a value): «Не
+   * задано» / "Not set" by default, like a Select's empty choice. Shown while nothing is typed.
+   */
+  onClear?: () => void;
+  /** Text of the clear row. */
+  clearText?: string;
   /** Trigger element (e.g. a Button); must accept a ref. */
   children: ReactElement;
   /** Search field placeholder; «Поиск…» / "Search…" by default. */
@@ -150,14 +168,17 @@ export type ComboboxProps = {
 };
 
 /**
- * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. The search
- * field stays on top and the create row under the list while the options scroll.
+ * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value or clears the field. Closes
+ * after a pick. The search field and the clear row stay on top and the create row under the list while the options
+ * scroll.
  */
 export function Combobox({
   options,
   onSelect,
   onCreate,
   createText,
+  onClear,
+  clearText,
   children,
   placeholder,
   emptyText,
@@ -171,10 +192,14 @@ export function Combobox({
   const tokens = searchTokens(query);
   const typed = query.trim();
   const exists = options.some((o) => normalizeSearchText(o.text) === normalizeSearchText(typed));
+  const clearRow = !!onClear && !typed;
   const filtered = [
+    ...(clearRow ? [{value: CLEAR_VALUE, text: clearText ?? t.notSet}] : []),
     ...filterOptions(options, tokens),
     ...(onCreate && typed && !exists ? [{value: CREATE_VALUE, text: (createText ?? t.create)(typed)}] : []),
   ];
+  // The first real option is active, not the clear row: Enter right after opening must not empty the field.
+  const firstActive = (empty: boolean) => (onClear && empty && options.length ? 1 : 0);
 
   const close = () => {
     setOpen(false);
@@ -184,13 +209,21 @@ export function Combobox({
   const pick = (option: ComboboxOption | undefined) => {
     if (!option) return;
     if (option.value === CREATE_VALUE) onCreate?.(typed);
+    else if (option.value === CLEAR_VALUE) onClear?.();
     else onSelect(option.value);
     close();
   };
   const nav = useOptionNavigation(filtered, pick);
 
   return (
-    <Popover open={open} onOpenChange={(next) => (next ? setOpen(true) : close())}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) return close();
+        nav.setActive(firstActive(true));
+        setOpen(true);
+      }}
+    >
       <PopoverTrigger asChild>{children}</PopoverTrigger>
       <PopoverContent align={align} className={cx("fui-combobox", className)}>
         <SearchInput
@@ -201,7 +234,7 @@ export function Combobox({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            nav.setActive(0);
+            nav.setActive(firstActive(!e.target.value.trim()));
           }}
           onKeyDown={nav.handleKey}
         />
@@ -215,6 +248,7 @@ export function Combobox({
             onPick={pick}
             // The create row is an action, not a match: it stays in view under a long list of partial matches.
             pinnedFrom={filtered[filtered.length - 1]?.value === CREATE_VALUE ? filtered.length - 1 : undefined}
+            pinnedTop={clearRow ? 1 : 0}
           />
         </div>
       </PopoverContent>

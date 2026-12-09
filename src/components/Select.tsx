@@ -157,8 +157,13 @@ export type MultiSelectProps = {
   /** Trigger text while nothing is selected, i.e. the filter is off; «Все» / "All" by default. */
   placeholder?: ReactNode;
   /** Text of the menu row that clears the selection, shown only when something is selected; «Сбросить» / "Reset"
-   *  by default. */
+   *  by default, «Не задано» / "Not set" with `clearPosition="top"`. */
   clearLabel?: string;
+  /**
+   * Where the clear row goes: `"footer"` (default) pinned under the list, a filter's reset; `"top"` first in the list
+   * and muted, a form field's empty choice, like a Select's.
+   */
+  clearPosition?: "footer" | "top";
   size?: "sm" | "md";
   className?: string;
   "aria-label"?: string;
@@ -175,6 +180,7 @@ export function MultiSelect({
   onValueChange,
   placeholder,
   clearLabel,
+  clearPosition = "footer",
   size = "md",
   className,
   "aria-label": ariaLabel,
@@ -207,7 +213,8 @@ export function MultiSelect({
       <DropdownMenuContent
         // The reset row stays in view under a long list.
         footer={
-          selected.length > 0 && (
+          selected.length > 0 &&
+          clearPosition === "footer" && (
             <>
               <DropdownPrimitive.Separator className="fui-menu-separator" />
               <DropdownPrimitive.Item className="fui-menu-item" onSelect={() => onValueChange([])}>
@@ -217,6 +224,11 @@ export function MultiSelect({
           )
         }
       >
+        {selected.length > 0 && clearPosition === "top" && (
+          <DropdownPrimitive.Item className="fui-menu-item" data-clear="" onSelect={() => onValueChange([])}>
+            <span className="fui-menu-item__text">{clearLabel ?? t.notSet}</span>
+          </DropdownPrimitive.Item>
+        )}
         {options.map((o) => (
           <DropdownPrimitive.CheckboxItem
             key={o.value}

@@ -27,7 +27,8 @@
   .fui-combobox,
   .fui-autocomplete { position: relative; }
   .fui-popup .fui-scroll-thumb { right: 0; }
-  .fui-popup__footer { flex-shrink: 0; }
+  .fui-popup__footer,
+  .fui-popup__header { flex-shrink: 0; }
   /* The separator's top gap belongs to the footer, so a footer pinned over the list hides the rows scrolled under it. */
   .fui-popup__footer:has(> .fui-menu-separator:first-child) { padding-top: 4px; }
   .fui-popup__footer > .fui-menu-separator:first-child { margin-top: 0; }
@@ -78,6 +79,8 @@
   .fui-menu-item > svg { color: var(--muted-foreground); }
   .fui-menu-item[data-highlighted] { background: var(--fui-hover); }
   .fui-menu-item[data-disabled] { opacity: 0.5; pointer-events: none; }
+  /* The row that empties an optional field («Не задано»): muted, like an empty value. */
+  .fui-menu-item[data-clear] { color: var(--muted-foreground); }
   .fui-menu-item[data-variant="destructive"],
   .fui-menu-item[data-variant="destructive"] > svg { color: var(--destructive); }
   .fui-menu-item[data-variant="destructive"][data-highlighted] { background: color-mix(in oklab, var(--destructive) 10%, transparent); }
