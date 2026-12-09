@@ -4,6 +4,7 @@ import {
   createContext,
   forwardRef,
   useContext,
+  useId,
   useState,
   type CSSProperties,
   type HTMLAttributes,
@@ -11,7 +12,7 @@ import {
   type LiHTMLAttributes,
   type ReactNode,
 } from "react";
-import {ChevronDown, Plus} from "lucide-react";
+import {ChevronDown, CircleHelp, Plus} from "lucide-react";
 import {cx} from "../cx";
 import type {Hue} from "../colors";
 import {Button, IconButton, type IconButtonProps} from "./Button";
@@ -309,6 +310,11 @@ export type PropertyGroupProps = {
   title?: ReactNode;
   /** Lucide icon before the title: the anchor the eye finds when scanning a long card. */
   icon?: ReactNode;
+  /**
+   * What the group holds, behind a "?" right after the title (on hover; screen readers get it as the title's
+   * description), e.g. that a list runs across several records. A click on it doesn't fold the group.
+   */
+  hint?: ReactNode;
   actions?: ReactNode;
   /** A PropertyList (rows get denser inside a group), form fields or any other content. */
   children: ReactNode;
@@ -330,6 +336,7 @@ export type PropertyGroupProps = {
 export function PropertyGroup({
   title,
   icon,
+  hint,
   actions,
   children,
   collapsible,
@@ -339,15 +346,26 @@ export function PropertyGroup({
   className,
 }: PropertyGroupProps) {
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const hintId = useId();
   const open = !collapsible || (openProp ?? ownOpen);
   const toggle = () => {
     setOwnOpen(!open);
     onOpenChange?.(!open);
   };
+  const hasHint = hint != null && hint !== "";
   const heading = (
     <>
       {icon}
       {title}
+      {/* Inside the toggle a second focusable control would be invalid, so the mark is for the mouse only and the
+          text below reaches screen readers as the title's description. */}
+      {hasHint && (
+        <Tooltip content={hint}>
+          <span className="fui-property-group__hint" aria-hidden onClick={(e) => e.stopPropagation()}>
+            <CircleHelp />
+          </span>
+        </Tooltip>
+      )}
     </>
   );
   return (
@@ -356,11 +374,22 @@ export function PropertyGroup({
         <div className="fui-property-group__header">
           <h3 className="fui-property-group__title">
             {collapsible ? (
-              <button type="button" className="fui-property-group__toggle" aria-expanded={open} onClick={toggle}>
+              <button
+                type="button"
+                className="fui-property-group__toggle"
+                aria-expanded={open}
+                aria-describedby={hasHint ? hintId : undefined}
+                onClick={toggle}
+              >
                 <span className="fui-property-group__heading">{heading}</span>
               </button>
             ) : (
               heading
+            )}
+            {hasHint && (
+              <span id={hintId} className="fui-visually-hidden">
+                {hint}
+              </span>
             )}
           </h3>
           {actions && <div className="fui-property-group__actions">{actions}</div>}

@@ -413,6 +413,10 @@
   .fui-property-group__header:has(> .fui-property-group__title > .fui-property-group__toggle:hover),
   .fui-property-group__header:has(> .fui-property-group__chevron-button:hover) { background: var(--fui-hover); }
   .fui-property-group__heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  /* The title's "?", 4px after the text (the heading's 8px gap minus 4), quiet like the badges' hint. */
+  .fui-property-group__hint { display: inline-flex; flex-shrink: 0; margin-left: -4px; color: var(--muted-foreground); font-weight: 400; cursor: help; }
+  .fui-property-group__hint:hover { color: var(--foreground); }
+  .fui-property-group__hint > svg { width: 14px; height: 14px; }
   .fui-property-group__chevron { flex-shrink: 0; width: 16px; height: 16px; color: var(--muted-foreground); transition: rotate 0.15s; }
   .fui-property-group:not([data-collapsed]) .fui-property-group__chevron { rotate: 180deg; }
   /* After the actions, at the header's right end. */
