@@ -6,7 +6,7 @@ export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions,
 export { RelationLink, type RelationLinkProps } from "./components/RelationLink";
 export { WebLink, type WebLinkProps } from "./components/WebLink";
 export { ValuePill, type ValuePillProps } from "./components/ValuePill";
-export { PillMenu, type PillMenuProps } from "./components/PillMenu";
+export { CircleButton, PillMenu, type CircleButtonProps, type PillMenuProps } from "./components/PillMenu";
 export { Timeline, type TimelineItem, type TimelineProps } from "./components/Timeline";
 export { CountNav, type CountNavItem, type CountNavProps } from "./components/CountNav";
 export { CheckToggle, ChipGroup, PillToggles, QuickDate, type CheckToggleProps, type ChipOption, type ChipGroupProps, type PillToggleOption, type PillTogglesProps, type QuickDateProps, } from "./components/Chips";
