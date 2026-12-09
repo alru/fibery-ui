@@ -25,6 +25,8 @@ export type TimelineItem = {
   title: ReactNode;
   /** Muted context at the right edge, e.g. channel and person. */
   meta?: ReactNode;
+  /** Second line under `meta`, in the description's small muted type, e.g. the channel beside the description. */
+  metaNote?: ReactNode;
   /** Muted second line under the title. */
   description?: ReactNode;
   /** Struck-through muted title: the event was cancelled. */
@@ -98,7 +100,12 @@ export function Timeline({items, nowIndex, nowLabel, limit = 10, empty, start, c
                 <span className="fui-timeline__title">{item.title}</span>
                 {item.description != null && <span className="fui-timeline__description">{item.description}</span>}
               </span>
-              {item.meta != null && <span className="fui-timeline__meta">{item.meta}</span>}
+              {(item.meta != null || item.metaNote != null) && (
+                <span className="fui-timeline__side">
+                  {item.meta != null && <span className="fui-timeline__meta">{item.meta}</span>}
+                  {item.metaNote != null && <span className="fui-timeline__meta-note">{item.metaNote}</span>}
+                </span>
+              )}
             </li>
           </Fragment>
         ))}
