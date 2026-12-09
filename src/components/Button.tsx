@@ -4,7 +4,7 @@ import {Slot} from "@radix-ui/react-slot";
 import {cx} from "../cx";
 import {Spinner} from "./States";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "link" | "destructive";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
