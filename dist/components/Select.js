@@ -27,7 +27,11 @@ export const SelectContent = forwardRef(({ className, children, footer, position
 });
 SelectContent.displayName = "SelectContent";
 /** Option row with a check mark when selected. Children may start with an icon or EnumBadge. */
-export const SelectItem = forwardRef(({ description, className, children, ...props }, ref) => (_jsxs(SelectPrimitive.Item, { ref: ref, "data-description": description ? "" : undefined, className: cx("fui-menu-item", className), ...props, children: [description ? (_jsxs("span", { className: "fui-menu-item__body", children: [_jsx(SelectPrimitive.ItemText, { children: children }), _jsx("span", { className: "fui-menu-item__description", children: description })] })) : (_jsx(SelectPrimitive.ItemText, { children: children })), _jsx(SelectPrimitive.ItemIndicator, { className: "fui-menu-item__check", children: _jsx(Check, {}) })] })));
+export const SelectItem = forwardRef(({ description, icon, className, children, ...props }, ref) => {
+    // ItemText is what Radix copies into the trigger's SelectValue: the icon goes with the name, the description not.
+    const text = (_jsxs(SelectPrimitive.ItemText, { children: [icon, icon ? _jsx("span", { className: "fui-select-item__name", children: children }) : children] }));
+    return (_jsxs(SelectPrimitive.Item, { ref: ref, "data-description": description ? "" : undefined, "data-icon": icon ? "" : undefined, className: cx("fui-menu-item", className), ...props, children: [description ? (_jsxs("span", { className: "fui-menu-item__body", children: [text, _jsx("span", { className: "fui-menu-item__description", children: description })] })) : (text), _jsx(SelectPrimitive.ItemIndicator, { className: "fui-menu-item__check", children: _jsx(Check, {}) })] }));
+});
 SelectItem.displayName = "SelectItem";
 /** Muted group caption inside SelectContent. */
 export const SelectLabel = forwardRef(({ className, ...props }, ref) => _jsx(SelectPrimitive.Label, { ref: ref, className: cx("fui-menu-label", className), ...props }));

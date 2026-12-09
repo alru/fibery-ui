@@ -151,6 +151,15 @@ export declare const OptionBadge: import("react").ForwardRefExoticComponent<Omit
     /** The option's meaning behind a "?" inside the badge (see Badge); not for the `"dot"` variant. */
     hint?: ReactNode;
 } & import("react").RefAttributes<HTMLSpanElement>>;
+export type OptionIconProps = Pick<OptionBadgeProps, "color" | "icon" | "fallbackHue" | "glyph"> & {
+    className?: string;
+};
+/**
+ * The mark of an option without its badge, for option rows (`SelectItem` / `DropdownMenuItem` `icon`) next to the plain
+ * name: `glyph` (e.g. a StageGlyph) in the option's hue, else its emoji, else a dot in the hue. Always a 16px slot,
+ * so the names of a list line up whatever mark each option has. Decorative: the name says what it is.
+ */
+export declare function OptionIcon({ color, icon, fallbackHue, glyph, className }: OptionIconProps): import("react").JSX.Element;
 export type StageGlyphProps = {
     /**
      * Kind of state, as Fibery's workflow types: `notStarted` — empty ring; `started` — ring filled `step / steps`;

@@ -1,6 +1,6 @@
 export { Button, IconButton, type ButtonProps, type IconButtonProps, type ButtonVariant, type ButtonSize } from "./components/Button";
 export { CopyButton, ValueChip, type CopyButtonProps, type ValueChipProps } from "./components/CopyButton";
-export { Badge, EnumBadge, OptionBadge, Dot, StageGlyph, Emoji, type BadgeProps, type EmojiProps, type EnumBadgeProps, type OptionBadgeProps, type DotProps, type StageGlyphProps, type Hue, } from "./components/Badge";
+export { Badge, EnumBadge, OptionBadge, OptionIcon, Dot, StageGlyph, Emoji, type BadgeProps, type EmojiProps, type EnumBadgeProps, type OptionBadgeProps, type OptionIconProps, type DotProps, type StageGlyphProps, type Hue, } from "./components/Badge";
 export { fiberyHue, fiberyEmoji, hueFor, emojiRenders, type GlyphProbe } from "./colors";
 export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions, RowAction, PropertyList, Property, PropertyAdd, PropertyGroup, type AvatarProps, type CardProps, type CardHeaderProps, type ListProps, type ListItemProps, type ListItemActionsProps, type RowActionProps, type PropertyListProps, type PropertyProps, type PropertyAddProps, type PropertyGroupProps, } from "./components/Display";
 export { RelationLink, type RelationLinkProps } from "./components/RelationLink";

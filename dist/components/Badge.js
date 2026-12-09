@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-// Badges and marks: theme-colored labels and pills (Badge), Fibery options on theme hues (OptionBadge), labels painted
-// with an option's own color (EnumBadge), 8px dots (Dot), the progress ring of a workflow state (StageGlyph) and emoji
-// that are left out where the browser can't draw them (Emoji).
+// Badges and marks: theme-colored labels and pills (Badge), Fibery options on theme hues (OptionBadge) and their bare
+// marks for option rows (OptionIcon), labels painted with an option's own color (EnumBadge), 8px dots (Dot), the
+// progress ring of a workflow state (StageGlyph) and emoji that are left out where the browser can't draw them (Emoji).
 import { forwardRef } from "react";
 import { CircleHelp, X } from "lucide-react";
 import { cx } from "../cx";
@@ -41,6 +41,16 @@ export const OptionBadge = forwardRef(({ name, color, icon, fallbackHue, variant
     return (_jsxs(Badge, { ref: ref, hue: hue, variant: variant, shape: shape, wrap: wrap ?? shape === "pill", hint: hint, className: cx("fui-option-badge", className), ...props, children: [mark, _jsx("span", { className: "fui-option-badge__name", children: name })] }));
 });
 OptionBadge.displayName = "OptionBadge";
+/**
+ * The mark of an option without its badge, for option rows (`SelectItem` / `DropdownMenuItem` `icon`) next to the plain
+ * name: `glyph` (e.g. a StageGlyph) in the option's hue, else its emoji, else a dot in the hue. Always a 16px slot,
+ * so the names of a list line up whatever mark each option has. Decorative: the name says what it is.
+ */
+export function OptionIcon({ color, icon, fallbackHue, glyph, className }) {
+    const hue = fiberyHue(color) ?? fallbackHue;
+    const emoji = fiberyEmoji(icon);
+    return (_jsx("span", { "aria-hidden": true, "data-hue": hue, className: cx("fui-option-icon", className), children: glyph ?? (emoji && emojiRenders(emoji) ? _jsx(Emoji, { char: emoji }) : _jsx(Dot, { hue: hue ?? "grey" })) }));
+}
 /**
  * 12px progress ring of a workflow state, like Fibery's state icons: how far a record has come, readable without
  * the state's name. Drawn in `currentColor`; inside a neutral Badge it takes the muted text color.

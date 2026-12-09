@@ -6,7 +6,7 @@ import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { useKitTexts } from "./KitLang";
@@ -27,7 +27,7 @@ export const DropdownMenuContent = forwardRef(({ className, sideOffset = 4, alig
 });
 DropdownMenuContent.displayName = "DropdownMenuContent";
 /** 32px menu row with optional icon and shortcut hint; taller with a `description`. */
-export const DropdownMenuItem = forwardRef(({ icon, shortcut, destructive, description, className, children, ...props }, ref) => (_jsxs(DropdownPrimitive.Item, { ref: ref, "data-variant": destructive ? "destructive" : undefined, "data-description": description ? "" : undefined, className: cx("fui-menu-item", className), ...props, children: [icon, description ? (_jsxs("span", { className: "fui-menu-item__text fui-menu-item__body", children: [_jsx("span", { children: children }), _jsx("span", { className: "fui-menu-item__description", children: description })] })) : (_jsx("span", { className: "fui-menu-item__text", children: children })), shortcut && _jsx("span", { className: "fui-menu-item__shortcut", children: shortcut })] })));
+export const DropdownMenuItem = forwardRef(({ icon, shortcut, destructive, description, selected, className, children, ...props }, ref) => (_jsxs(DropdownPrimitive.Item, { ref: ref, "data-variant": destructive ? "destructive" : undefined, "data-description": description ? "" : undefined, "aria-current": selected || undefined, className: cx("fui-menu-item", className), ...props, children: [icon, description ? (_jsxs("span", { className: "fui-menu-item__text fui-menu-item__body", children: [_jsx("span", { children: children }), _jsx("span", { className: "fui-menu-item__description", children: description })] })) : (_jsx("span", { className: "fui-menu-item__text", children: children })), shortcut && _jsx("span", { className: "fui-menu-item__shortcut", children: shortcut }), selected && (_jsx("span", { className: "fui-menu-item__check", children: _jsx(Check, {}) }))] })));
 DropdownMenuItem.displayName = "DropdownMenuItem";
 export const DropdownMenuLabel = forwardRef(({ className, ...props }, ref) => _jsx(DropdownPrimitive.Label, { ref: ref, className: cx("fui-menu-label", className), ...props }));
 DropdownMenuLabel.displayName = "DropdownMenuLabel";

@@ -1,7 +1,7 @@
 // Public entry of @alru/fibery-ui. Styles ship separately: import "@alru/fibery-ui/style.css".
 export { Button, IconButton } from "./components/Button";
 export { CopyButton, ValueChip } from "./components/CopyButton";
-export { Badge, EnumBadge, OptionBadge, Dot, StageGlyph, Emoji, } from "./components/Badge";
+export { Badge, EnumBadge, OptionBadge, OptionIcon, Dot, StageGlyph, Emoji, } from "./components/Badge";
 export { fiberyHue, fiberyEmoji, hueFor, emojiRenders } from "./colors";
 export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions, RowAction, PropertyList, Property, PropertyAdd, PropertyGroup, } from "./components/Display";
 export { RelationLink } from "./components/RelationLink";

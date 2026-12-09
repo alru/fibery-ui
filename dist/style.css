@@ -1024,6 +1024,19 @@
   .fui-option-dot { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; color: var(--foreground); }
   .fui-option-badge__name,
   .fui-option-dot__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* OptionIcon: a 16px slot one text line tall, so it sits level with the name's first line; the ring a little larger
+     than in a pill, where it stands in for an icon of its own. */
+  .fui-option-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 20px;
+    color: var(--muted-foreground);
+  }
+  .fui-option-icon[data-hue] { color: var(--fui-hue-fg); }
+  .fui-option-icon > .fui-stage-glyph { width: 14px; height: 14px; }
   /* Emoji from Fibery's option icons: 13px on a 1-line box, so it never raises the line or shifts the baseline. */
   .fui-emoji { flex-shrink: 0; font-size: 13px; font-style: normal; line-height: 1; }
 
@@ -2468,6 +2481,10 @@
   .fui-menu-item__body > span:first-child { display: flex; align-items: center; gap: 8px; min-width: 0; line-height: 20px; }
   .fui-menu-item__description { color: var(--muted-foreground); font-size: 12px; line-height: 16px; white-space: normal; }
   .fui-menu-item[data-description] .fui-menu-item__check { padding-top: 2px; }
+  /* A select row's icon sits inside its ItemText (the trigger shows it too): the description starts under the name. */
+  .fui-select-content .fui-menu-item[data-icon] .fui-menu-item__description { padding-left: 24px; }
+  /* The name after the icon, here and copied into the trigger: a long one ends with "…" there. */
+  .fui-select-item__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* DropdownMenuItem with a description: label over the muted line; the icon stays level with the label. */
   .fui-menu-item__text.fui-menu-item__body { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; }
   .fui-menu-item[data-description] > svg:first-child { margin-top: 2px; }

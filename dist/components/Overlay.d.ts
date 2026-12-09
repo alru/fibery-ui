@@ -30,6 +30,11 @@ export type DropdownMenuItemProps = ComponentPropsWithoutRef<typeof DropdownPrim
     destructive?: boolean;
     /** Muted line under the label, wrapping; the row grows to fit it (like `SelectItem`'s `description`). */
     description?: ReactNode;
+    /**
+     * The current value of a menu that picks one (a status, a stage): a check mark at the right, as `SelectItem` has,
+     * so a menu of options reads like a select's list.
+     */
+    selected?: boolean;
 };
 /** 32px menu row with optional icon and shortcut hint; taller with a `description`. */
 export declare const DropdownMenuItem: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuItemProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & {
@@ -39,6 +44,11 @@ export declare const DropdownMenuItem: import("react").ForwardRefExoticComponent
     destructive?: boolean;
     /** Muted line under the label, wrapping; the row grows to fit it (like `SelectItem`'s `description`). */
     description?: ReactNode;
+    /**
+     * The current value of a menu that picks one (a status, a stage): a check mark at the right, as `SelectItem` has,
+     * so a menu of options reads like a select's list.
+     */
+    selected?: boolean;
 } & import("react").RefAttributes<HTMLDivElement>>;
 export declare const DropdownMenuLabel: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuLabelProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
 export declare const DropdownMenuSeparator: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuSeparatorProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;

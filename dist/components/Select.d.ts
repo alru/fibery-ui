@@ -33,11 +33,21 @@ export declare const SelectContent: import("react").ForwardRefExoticComponent<Om
 export type SelectItemProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Item> & {
     /** Muted second line under the option, e.g. what it means. Only in the list: the trigger shows the option alone. */
     description?: ReactNode;
+    /**
+     * Mark before the option, e.g. an `OptionIcon`; the trigger shows it too, and a description lines up under the name.
+     * Give every option of a list one, so the names line up.
+     */
+    icon?: ReactNode;
 };
 /** Option row with a check mark when selected. Children may start with an icon or EnumBadge. */
 export declare const SelectItem: import("react").ForwardRefExoticComponent<Omit<SelectPrimitive.SelectItemProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & {
     /** Muted second line under the option, e.g. what it means. Only in the list: the trigger shows the option alone. */
     description?: ReactNode;
+    /**
+     * Mark before the option, e.g. an `OptionIcon`; the trigger shows it too, and a description lines up under the name.
+     * Give every option of a list one, so the names line up.
+     */
+    icon?: ReactNode;
 } & import("react").RefAttributes<HTMLDivElement>>;
 /** Muted group caption inside SelectContent. */
 export declare const SelectLabel: import("react").ForwardRefExoticComponent<Omit<SelectPrimitive.SelectLabelProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
