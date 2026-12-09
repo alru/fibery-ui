@@ -160,6 +160,8 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   /** Lucide icon before the title, muted: says what kind of record the panel shows. Long titles wrap beside it. */
   icon?: ReactNode;
   description?: ReactNode;
+  /** A full-width row under the title and the actions, e.g. the record's date, status and channel as chips. */
+  meta?: ReactNode;
   /** Buttons in the header, left of the close button. */
   actions?: ReactNode;
   /** Shows a close (×) button and closes on Escape while focus is inside the panel. */
@@ -172,7 +174,7 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
  * Details panel next to a list (master–detail): header with title and actions, scrollable body.
  * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export function SidePanel({title, icon, description, actions, onClose, editing, className, children, ...props}: SidePanelProps) {
+export function SidePanel({title, icon, description, meta, actions, onClose, editing, className, children, ...props}: SidePanelProps) {
   const t = useKitTexts();
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key === "Escape" && onClose) {
@@ -203,6 +205,7 @@ export function SidePanel({title, icon, description, actions, onClose, editing, 
           {actions}
           {onClose && <IconButton icon={<X />} aria-label={t.close} size="sm" onClick={onClose} />}
         </div>
+        {meta && <div className="fui-side-panel__meta">{meta}</div>}
       </header>
       <div className="fui-side-panel__body">{children}</div>
     </aside>

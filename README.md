@@ -392,6 +392,7 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // (a click on the veil calls onDismiss). The panel's own classes (width, sticky) apply only side by side.
 // `divider`: a full-height line between them, for content that runs on under the panel (a board scrolling sideways).
 // SidePanel `icon`: a muted Lucide icon before the title, naming the kind of record (long titles wrap beside it).
+// SidePanel `meta`: a full-width row under the title and the actions (date, status, channel chips of the record).
 <PanelLayout
   onDismiss={close}
   panel={item && (
