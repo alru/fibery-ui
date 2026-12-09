@@ -3,13 +3,16 @@
 // TanStack's <Link>) instead of rendering an <a>.
 import {cloneElement, forwardRef, isValidElement, type AnchorHTMLAttributes, type ReactElement, type ReactNode} from "react";
 import {Slot} from "@radix-ui/react-slot";
-import {ArrowUpRight} from "lucide-react";
+import {ArrowUpRight, ChevronRight} from "lucide-react";
 import {cx} from "../cx";
 
 export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** Arrow size to match the text: `"md"` (default) 14px after 14px text, `"sm"` 12px after 13px text and smaller. */
   size?: "sm" | "md";
-  /** `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value. Plain text by default. */
+  /**
+   * `"pill"`: inside an outline capsule, like a pill Badge next to it in a card's value, with a chevron instead of the
+   * arrow. Plain text by default.
+   */
   shape?: "plain" | "pill";
   /**
    * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,
@@ -20,13 +23,17 @@ export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 // The word joiner (U+2060) forbids a line break between the name and the arrow, so the arrow wraps with the last word
 // and never stands alone on a new line.
-const content = (name: ReactNode) => (
-  <>
-    <span className="fui-relation-link__name">{name}</span>
-    {"⁠"}
-    <ArrowUpRight className="fui-relation-link__arrow" aria-hidden />
-  </>
-);
+// A pill ends with a chevron instead of the arrow (owner, 2026-12-09): inside a capsule it reads as "open".
+const content = (name: ReactNode, pill: boolean) => {
+  const Arrow = pill ? ChevronRight : ArrowUpRight;
+  return (
+    <>
+      <span className="fui-relation-link__name">{name}</span>
+      {"⁠"}
+      <Arrow className="fui-relation-link__arrow" aria-hidden />
+    </>
+  );
+};
 
 /**
  * A link to a related record: the name, then a muted arrow on the line of its last word. The name wraps (never "…")
@@ -40,13 +47,13 @@ export const RelationLink = forwardRef<HTMLAnchorElement, RelationLinkProps>(
       const child = children as ReactElement<{children?: ReactNode}>;
       return (
         <Slot ref={ref} data-size={size} data-shape={dataShape} className={cx("fui-relation-link", className)} {...props}>
-          {cloneElement(child, undefined, content(child.props.children))}
+          {cloneElement(child, undefined, content(child.props.children, shape === "pill"))}
         </Slot>
       );
     }
     return (
       <a ref={ref} data-size={size} data-shape={dataShape} className={cx("fui-relation-link", className)} {...props}>
-        {content(children)}
+        {content(children, shape === "pill")}
       </a>
     );
   },
