@@ -128,6 +128,7 @@ dresses the app's router link.
 <PillMenu label="Change status" menu={<DropdownMenuItem>Done</DropdownMenuItem>}>  // a value switched in place: the pill as is,
   <OptionBadge name="Open" shape="pill" />                                          // then a round grey-ringed chevron that opens the menu
 </PillMenu>
+<Tooltip content="Move"><CircleButton aria-label="Move" onClick={…}><ArrowRightLeft /></CircleButton></Tooltip>  // the same round button with any icon, after a pill
 <WebLink href="https://example.com/jane">example.com/jane</WebLink>                  // a web page: blue, link icon, new tab; shape="pill" — in a grey-ringed capsule
 <span className="flex items-center gap-1.5">
   <Avatar name="Jane Doe" size="sm" />
