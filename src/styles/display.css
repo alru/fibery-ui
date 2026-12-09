@@ -828,6 +828,19 @@
   .fui-option-dot { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; color: var(--foreground); }
   .fui-option-badge__name,
   .fui-option-dot__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* OptionIcon: a 16px slot one text line tall, so it sits level with the name's first line; the ring a little larger
+     than in a pill, where it stands in for an icon of its own. */
+  .fui-option-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 20px;
+    color: var(--muted-foreground);
+  }
+  .fui-option-icon[data-hue] { color: var(--fui-hue-fg); }
+  .fui-option-icon > .fui-stage-glyph { width: 14px; height: 14px; }
   /* Emoji from Fibery's option icons: 13px on a 1-line box, so it never raises the line or shifts the baseline. */
   .fui-emoji { flex-shrink: 0; font-size: 13px; font-style: normal; line-height: 1; }
 

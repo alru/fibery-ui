@@ -493,6 +493,12 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
   </SelectContent>
 </Select>
 
+// A status or stage pick: the option's own mark and its plain name, what it means under it. `icon` goes into the
+// trigger too; the description lines up under the name. The same row as a picking DropdownMenuItem (see Overlays).
+<SelectItem value="qualified" icon={<OptionIcon color={o.color} glyph={<StageGlyph type="started" step={3} steps={6} />} />}
+  description="Qualified, awaiting a proposal">Qualified</SelectItem>
+<OptionIcon color={o.color} icon={o.icon} />   // 16px slot: glyph in the option's hue, else its emoji, else a dot
+
 // Filter by several values: trigger "Status: Active +1", menu stays open while toggling; [] = no filter. The
 // «Сбросить» / "Reset" row (shown while something is picked) stays pinned under a long list. In a form, leave `label`
 // out (the Field names it) and pass `aria-label` and a `placeholder` such as "Not set".
@@ -520,6 +526,9 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
     {/* A muted line under the label; the row grows to fit it. */}
     <DropdownMenuItem icon={<Archive />} description="Hidden from lists, kept in Fibery">Archive</DropdownMenuItem>
     <DropdownMenuSeparator />
+    {/* A menu that picks a value (a status switched in place): every option, the current one `selected` (a check at
+        the right, as in a select), each with its OptionIcon and meaning. */}
+    <DropdownMenuItem icon={<OptionIcon color={s.color} />} selected={s.id === current} description="We're in touch">Connected</DropdownMenuItem>
     <DropdownMenuItem icon={<Trash2 />} destructive>Delete</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>

@@ -86,31 +86,45 @@ SelectContent.displayName = "SelectContent";
 export type SelectItemProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Item> & {
   /** Muted second line under the option, e.g. what it means. Only in the list: the trigger shows the option alone. */
   description?: ReactNode;
+  /**
+   * Mark before the option, e.g. an `OptionIcon`; the trigger shows it too, and a description lines up under the name.
+   * Give every option of a list one, so the names line up.
+   */
+  icon?: ReactNode;
 };
 
 /** Option row with a check mark when selected. Children may start with an icon or EnumBadge. */
 export const SelectItem = forwardRef<ElementRef<typeof SelectPrimitive.Item>, SelectItemProps>(
-  ({description, className, children, ...props}, ref) => (
-    <SelectPrimitive.Item
-      ref={ref}
-      data-description={description ? "" : undefined}
-      className={cx("fui-menu-item", className)}
-      {...props}
-    >
-      {description ? (
-        // ItemText is what Radix copies into the trigger's SelectValue, so the description stays outside it.
-        <span className="fui-menu-item__body">
-          <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-          <span className="fui-menu-item__description">{description}</span>
-        </span>
-      ) : (
-        <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-      )}
-      <SelectPrimitive.ItemIndicator className="fui-menu-item__check">
-        <Check />
-      </SelectPrimitive.ItemIndicator>
-    </SelectPrimitive.Item>
-  ),
+  ({description, icon, className, children, ...props}, ref) => {
+    // ItemText is what Radix copies into the trigger's SelectValue: the icon goes with the name, the description not.
+    const text = (
+      <SelectPrimitive.ItemText>
+        {icon}
+        {icon ? <span className="fui-select-item__name">{children}</span> : children}
+      </SelectPrimitive.ItemText>
+    );
+    return (
+      <SelectPrimitive.Item
+        ref={ref}
+        data-description={description ? "" : undefined}
+        data-icon={icon ? "" : undefined}
+        className={cx("fui-menu-item", className)}
+        {...props}
+      >
+        {description ? (
+          <span className="fui-menu-item__body">
+            {text}
+            <span className="fui-menu-item__description">{description}</span>
+          </span>
+        ) : (
+          text
+        )}
+        <SelectPrimitive.ItemIndicator className="fui-menu-item__check">
+          <Check />
+        </SelectPrimitive.ItemIndicator>
+      </SelectPrimitive.Item>
+    );
+  },
 );
 SelectItem.displayName = "SelectItem";
 

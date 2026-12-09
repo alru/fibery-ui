@@ -11,7 +11,7 @@ import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import {X} from "lucide-react";
+import {Check, X} from "lucide-react";
 import {cx} from "../cx";
 import {Button, IconButton} from "./Button";
 import {useKitTexts} from "./KitLang";
@@ -71,15 +71,21 @@ export type DropdownMenuItemProps = ComponentPropsWithoutRef<typeof DropdownPrim
   destructive?: boolean;
   /** Muted line under the label, wrapping; the row grows to fit it (like `SelectItem`'s `description`). */
   description?: ReactNode;
+  /**
+   * The current value of a menu that picks one (a status, a stage): a check mark at the right, as `SelectItem` has,
+   * so a menu of options reads like a select's list.
+   */
+  selected?: boolean;
 };
 
 /** 32px menu row with optional icon and shortcut hint; taller with a `description`. */
 export const DropdownMenuItem = forwardRef<ElementRef<typeof DropdownPrimitive.Item>, DropdownMenuItemProps>(
-  ({icon, shortcut, destructive, description, className, children, ...props}, ref) => (
+  ({icon, shortcut, destructive, description, selected, className, children, ...props}, ref) => (
     <DropdownPrimitive.Item
       ref={ref}
       data-variant={destructive ? "destructive" : undefined}
       data-description={description ? "" : undefined}
+      aria-current={selected || undefined}
       className={cx("fui-menu-item", className)}
       {...props}
     >
@@ -93,6 +99,11 @@ export const DropdownMenuItem = forwardRef<ElementRef<typeof DropdownPrimitive.I
         <span className="fui-menu-item__text">{children}</span>
       )}
       {shortcut && <span className="fui-menu-item__shortcut">{shortcut}</span>}
+      {selected && (
+        <span className="fui-menu-item__check">
+          <Check />
+        </span>
+      )}
     </DropdownPrimitive.Item>
   ),
 );
