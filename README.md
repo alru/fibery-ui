@@ -501,7 +501,8 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 
 // Filter by several values: trigger "Status: Active +1", menu stays open while toggling; [] = no filter. The
 // «Сбросить» / "Reset" row (shown while something is picked) stays pinned under a long list. In a form, leave `label`
-// out (the Field names it) and pass `aria-label` and a `placeholder` such as "Not set".
+// out (the Field names it), pass `aria-label` and a `placeholder` such as "Not set", and `clearPosition="top"`: the
+// clear row becomes a muted «Не задано» / "Not set" first in the list, like a Select's empty choice.
 <MultiSelect size="sm" label="Status" value={statuses} onValueChange={setStatuses}
   options={states.map((s) => ({value: s.id, label: <EnumBadge name={s.name} color={s.color} />}))} />
 
@@ -562,6 +563,8 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
     <PickerButton placeholder="Choose…">{groupName}</PickerButton>
   </Combobox>
 </Field>
+// An optional field with a value: onClear adds a muted «Не задано» row pinned on top (shown while nothing is typed).
+<Combobox options={countries} onSelect={setCountry} onClear={country ? () => setCountry(null) : undefined}>…</Combobox>
 
 // Search field with suggestions under it while typing; pick one to apply an exact filter.
 <Autocomplete size="sm" value={query} onValueChange={setQuery} options={skillOptions}
