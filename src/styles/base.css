@@ -90,6 +90,9 @@
 @keyframes fui-dialog-in {
   from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
 }
+@keyframes fui-dialog-in-top {
+  from { opacity: 0; transform: translate(-50%, 8px) scale(0.98); }
+}
 @keyframes fui-flash {
   from, 30% { background-color: var(--muted); }
 }
