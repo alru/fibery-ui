@@ -68,6 +68,8 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
     /** Lucide icon before the title, muted: says what kind of record the panel shows. Long titles wrap beside it. */
     icon?: ReactNode;
     description?: ReactNode;
+    /** A full-width row under the title and the actions, e.g. the record's date, status and channel as chips. */
+    meta?: ReactNode;
     /** Buttons in the header, left of the close button. */
     actions?: ReactNode;
     /** Shows a close (×) button and closes on Escape while focus is inside the panel. */
@@ -79,7 +81,7 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
  * Details panel next to a list (master–detail): header with title and actions, scrollable body.
  * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export declare function SidePanel({ title, icon, description, actions, onClose, editing, className, children, ...props }: SidePanelProps): import("react").JSX.Element;
+export declare function SidePanel({ title, icon, description, meta, actions, onClose, editing, className, children, ...props }: SidePanelProps): import("react").JSX.Element;
 export type PanelLayoutProps = {
     /** The list or table. */
     children: ReactNode;

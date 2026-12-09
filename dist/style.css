@@ -679,9 +679,10 @@
   }
   .fui-side-panel__header {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px 12px;
     padding: 14px 16px 12px;
     border-bottom: 1px solid var(--border);
   }
@@ -689,7 +690,9 @@
     box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 60%, transparent), 0 2px 6px 0 rgb(23 23 23 / 0.06);
   }
   .fui-side-panel[data-editing] .fui-side-panel__header { background: color-mix(in oklab, var(--primary) 7%, var(--card)); }
-  .fui-side-panel__heading { min-width: 0; }
+  /* Grows from zero, so the actions always stay on the title's line and only the meta row wraps below. */
+  .fui-side-panel__heading { flex: 1 1 0; min-width: 0; }
+  .fui-side-panel__meta { display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; font-size: 13px; line-height: 20px; }
   .fui-side-panel__title { display: flex; gap: 8px; margin: 0; font-size: 18px; font-weight: 600; line-height: 26px; overflow-wrap: anywhere; }
   .fui-side-panel__icon { display: flex; flex-shrink: 0; align-items: center; height: 26px; color: var(--muted-foreground); }
   .fui-side-panel__icon > svg { width: 18px; height: 18px; }
