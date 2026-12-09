@@ -35,10 +35,10 @@ export function ShowMore({ shown, total, onShowAll, className }) {
     return (_jsxs("div", { className: cx("fui-show-more", className), children: [_jsx("span", { className: "fui-show-more__count", children: t.shownOf(shown, total) }), _jsx(Button, { variant: "ghost", size: "sm", onClick: onShowAll, children: t.showAll })] }));
 }
 /**
- * Details panel next to a list (master–detail): header with title and actions, scrollable body.
- * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
+ * Details panel next to a list (master–detail): header with title and actions, an optional assistant bar, scrollable
+ * body. Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export function SidePanel({ title, icon, description, meta, actions, onClose, editing, className, children, ...props }) {
+export function SidePanel({ title, icon, description, meta, actions, onClose, editing, assistant, className, children, ...props }) {
     const t = useKitTexts();
     const onKeyDown = (e) => {
         if (e.key === "Escape" && onClose) {
@@ -46,7 +46,7 @@ export function SidePanel({ title, icon, description, meta, actions, onClose, ed
             onClose();
         }
     };
-    return (_jsxs("aside", { "data-editing": editing ? "" : undefined, className: cx("fui-side-panel", className), onKeyDown: onKeyDown, ...props, children: [_jsxs("header", { className: "fui-side-panel__header", children: [_jsxs("div", { className: "fui-side-panel__heading", children: [_jsxs("h2", { className: "fui-side-panel__title", children: [icon && (_jsx("span", { className: "fui-side-panel__icon", "aria-hidden": true, children: icon })), _jsx("span", { className: "fui-side-panel__title-text", children: title })] }), description && _jsx("p", { className: "fui-side-panel__description", children: description })] }), _jsxs("div", { className: "fui-side-panel__actions", children: [actions, onClose && _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", onClick: onClose })] }), meta && _jsx("div", { className: "fui-side-panel__meta", children: meta })] }), _jsx("div", { className: "fui-side-panel__body", children: children })] }));
+    return (_jsxs("aside", { "data-editing": editing ? "" : undefined, className: cx("fui-side-panel", className), onKeyDown: onKeyDown, ...props, children: [_jsxs("header", { className: "fui-side-panel__header", children: [_jsxs("div", { className: "fui-side-panel__heading", children: [_jsxs("h2", { className: "fui-side-panel__title", children: [icon && (_jsx("span", { className: "fui-side-panel__icon", "aria-hidden": true, children: icon })), _jsx("span", { className: "fui-side-panel__title-text", children: title })] }), description && _jsx("p", { className: "fui-side-panel__description", children: description })] }), _jsxs("div", { className: "fui-side-panel__actions", children: [actions, onClose && _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", onClick: onClose })] }), meta && _jsx("div", { className: "fui-side-panel__meta", children: meta })] }), assistant, _jsx("div", { className: "fui-side-panel__body", children: children })] }));
 }
 /**
  * List + details panel. Wide (≥ 1024px): side by side, the panel's own classes set its width and stickiness.

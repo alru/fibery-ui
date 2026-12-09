@@ -1,8 +1,8 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // Content building blocks modeled on Fibery entity pages: avatar, card, list rows (Fibery relation rows or divided
-// worklist rows with an actions column), property list.
+// worklist rows with an actions column), property list, the assistant bar under a details panel's header.
 import { createContext, forwardRef, useContext, useId, useState, } from "react";
-import { ChevronDown, CircleHelp, Plus } from "lucide-react";
+import { ChevronDown, CircleHelp, Plus, Zap } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Tooltip } from "./Overlay";
@@ -94,4 +94,25 @@ export function PropertyGroup({ title, icon, hint, actions, children, collapsibl
     const hasHint = hint != null && hint !== "";
     const heading = (_jsxs(_Fragment, { children: [icon, title, hasHint && (_jsx(Tooltip, { content: hint, children: _jsx("span", { className: "fui-property-group__hint", "aria-hidden": true, onClick: (e) => e.stopPropagation(), children: _jsx(CircleHelp, {}) }) }))] }));
     return (_jsxs("section", { className: cx("fui-property-group", className), "data-collapsed": open ? undefined : "", children: [title != null && (_jsxs("div", { className: "fui-property-group__header", children: [_jsxs("h3", { className: "fui-property-group__title", children: [collapsible ? (_jsx("button", { type: "button", className: "fui-property-group__toggle", "aria-expanded": open, "aria-describedby": hasHint ? hintId : undefined, onClick: toggle, children: _jsx("span", { className: "fui-property-group__heading", children: heading }) })) : (heading), hasHint && (_jsx("span", { id: hintId, className: "fui-visually-hidden", children: hint }))] }), actions && _jsx("div", { className: "fui-property-group__actions", children: actions }), collapsible && (_jsx("button", { type: "button", className: "fui-property-group__chevron-button", tabIndex: -1, "aria-hidden": true, onClick: toggle, children: _jsx(ChevronDown, { className: "fui-property-group__chevron" }) }))] })), open && children] }));
+}
+/** One outline button of an AssistantBar, a menu trigger when the action has a menu. */
+export function AssistantBarButton({ action }) {
+    const button = (_jsxs(Button, { variant: "outline", size: "sm", icon: action.icon, disabled: action.disabled, loading: action.loading, onClick: action.onClick, children: [_jsx("span", { children: action.label }), action.menu && _jsx(ChevronDown, { className: "fui-assistant__menu-chevron", "aria-hidden": true })] }));
+    if (!action.menu)
+        return button;
+    return (_jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { asChild: true, children: button }), _jsx(DropdownMenuContent, { align: "end", children: action.menu })] }));
+}
+/**
+ * The record's assistant: a full-width block right under a SidePanel's header (its `assistant` prop) that says what
+ * needs doing — a fixed lightning icon, the title, a description and at most one quick action; with `children`, a
+ * chevron folds more content (rows, secondary buttons). The block draws both dividers itself, covering the header's
+ * bottom line, so a yellow block gets yellow lines on both sides. Not a live region: it is there when the card opens.
+ */
+export function AssistantBar({ tone, title, description, action, children, defaultOpen = false, className }) {
+    const [open, setOpen] = useState(defaultOpen);
+    const titleId = useId();
+    const contentId = useId();
+    const expandable = children != null && children !== false;
+    const toggle = () => setOpen(!open);
+    return (_jsxs("section", { className: cx("fui-assistant", className), "data-tone": tone, "data-open": expandable && open ? "" : undefined, "aria-labelledby": titleId, children: [_jsx("span", { className: "fui-assistant__icon", "aria-hidden": true, children: _jsx(Zap, {}) }), _jsx("h3", { className: "fui-assistant__title", id: titleId, children: expandable ? (_jsx("button", { type: "button", className: "fui-assistant__toggle", "aria-expanded": open, "aria-controls": contentId, onClick: toggle, children: title })) : (title) }), (action || expandable) && (_jsxs("div", { className: "fui-assistant__end", children: [action && _jsx(AssistantBarButton, { action: action }), expandable && (_jsx("button", { type: "button", className: "fui-assistant__chevron-button", tabIndex: -1, "aria-hidden": true, onClick: toggle, children: _jsx(ChevronDown, { className: "fui-assistant__chevron" }) }))] })), description != null && description !== false && _jsx("div", { className: "fui-assistant__description", children: description }), expandable && (_jsx("div", { id: contentId, className: "fui-assistant__content", hidden: !open, children: children }))] }));
 }

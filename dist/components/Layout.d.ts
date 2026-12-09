@@ -76,12 +76,17 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
     onClose?: () => void;
     /** Accent ring and tinted header: makes an explicit edit mode obvious, so nothing is changed by accident. */
     editing?: boolean;
+    /**
+     * An `AssistantBar` between the header and the body, as wide as the panel and not scrolling with the body; nothing
+     * when empty (the header's line stays the only divider).
+     */
+    assistant?: ReactNode;
 };
 /**
- * Details panel next to a list (master–detail): header with title and actions, scrollable body.
- * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
+ * Details panel next to a list (master–detail): header with title and actions, an optional assistant bar, scrollable
+ * body. Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export declare function SidePanel({ title, icon, description, meta, actions, onClose, editing, className, children, ...props }: SidePanelProps): import("react").JSX.Element;
+export declare function SidePanel({ title, icon, description, meta, actions, onClose, editing, assistant, className, children, ...props }: SidePanelProps): import("react").JSX.Element;
 export type PanelLayoutProps = {
     /** The list or table. */
     children: ReactNode;

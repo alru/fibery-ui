@@ -3,7 +3,7 @@ export { Button, IconButton } from "./components/Button";
 export { CopyButton, ValueChip } from "./components/CopyButton";
 export { Badge, EnumBadge, OptionBadge, OptionIcon, Dot, StageGlyph, Emoji, } from "./components/Badge";
 export { fiberyHue, fiberyEmoji, hueFor, emojiRenders } from "./colors";
-export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions, RowAction, PropertyList, Property, PropertyAdd, PropertyGroup, } from "./components/Display";
+export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions, RowAction, PropertyList, Property, PropertyAdd, PropertyGroup, AssistantBar, AssistantBarButton, } from "./components/Display";
 export { RelationLink } from "./components/RelationLink";
 export { WebLink } from "./components/WebLink";
 export { ValuePill } from "./components/ValuePill";

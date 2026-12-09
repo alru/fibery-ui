@@ -664,6 +664,81 @@
   .fui-callout__icon { display: flex; flex-shrink: 0; padding-top: 1px; }
   .fui-callout__icon > svg { width: 16px; height: 16px; }
   .fui-callout__text { min-width: 0; }
+
+  /* ─── AssistantBar: the record's assistant under a SidePanel's header, as wide as the panel ─── */
+  /* It draws both dividers itself and moves up 1px over the header's bottom line, so a yellow block gets yellow lines
+     on both sides without the panel knowing its tone. Grey = the neutral Callout, yellow = the warning Callout. */
+  .fui-assistant {
+    --fui-assistant-line: var(--border);
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    margin-top: -1px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--fui-assistant-line);
+    border-bottom: 1px solid var(--fui-assistant-line);
+    background: var(--highlight-grey-bg);
+    color: var(--foreground);
+    font-size: 13px;
+    font-weight: var(--fui-regular);
+    line-height: 18px;
+  }
+  /* Tuned by eye: half the yellow text color reads as a yellow line, not a brown one. */
+  .fui-assistant[data-tone="attention"] {
+    --fui-assistant-line: color-mix(in oklab, var(--highlight-yellow-fg) 50%, var(--highlight-yellow-bg));
+    background: var(--highlight-yellow-bg);
+  }
+  .fui-assistant__icon { display: flex; grid-row: 1; grid-column: 1; align-items: center; height: 20px; color: var(--muted-foreground); }
+  .fui-assistant[data-tone="attention"] .fui-assistant__icon { color: var(--highlight-yellow-fg); }
+  .fui-assistant__title {
+    grid-row: 1;
+    grid-column: 2;
+    min-width: 0;
+    margin: 0;
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+  .fui-assistant__toggle {
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .fui-assistant__toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
+  /* The 24px button and chevron centre on the 20px title line without making it taller. */
+  .fui-assistant__end { display: flex; grid-row: 1; grid-column: 3; align-items: center; gap: 4px; height: 20px; }
+  .fui-assistant__chevron-button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .fui-assistant__chevron-button:hover { background: var(--fui-hover); color: var(--foreground); }
+  .fui-assistant__chevron { width: 16px; height: 16px; transition: rotate 0.15s; }
+  .fui-assistant[data-open] .fui-assistant__chevron { rotate: 180deg; }
+  @media (prefers-reduced-motion: reduce) { .fui-assistant__chevron { transition: none; } }
+  .fui-assistant__menu-chevron { width: 12px; height: 12px; color: var(--muted-foreground); }
+  .fui-assistant__description { grid-column: 2 / -1; margin-top: 2px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+  .fui-assistant__content { display: flex; grid-column: 2 / -1; flex-direction: column; gap: 8px; min-width: 0; margin-top: 8px; }
+  .fui-assistant__content[hidden] { display: none; }
   .fui-refresh-warning__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
   .fui-refresh-warning__message {
     display: -webkit-box;

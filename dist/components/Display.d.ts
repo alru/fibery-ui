@@ -207,3 +207,37 @@ export type PropertyGroupProps = {
  * `collapsible`, the header becomes a toggle with a chevron on the right.
  */
 export declare function PropertyGroup({ title, icon, hint, actions, children, collapsible, open: openProp, onOpenChange, defaultOpen, className, }: PropertyGroupProps): import("react").JSX.Element;
+/** A button of an AssistantBar: exactly one of `onClick` / `menu`. */
+export type AssistantBarAction = {
+    label: ReactNode;
+    icon?: ReactNode;
+    onClick?: () => void;
+    /** DropdownMenuContent children: the button opens this menu and gets a chevron (e.g. "Reschedule ▾"). */
+    menu?: ReactNode;
+    disabled?: boolean;
+    loading?: boolean;
+};
+export type AssistantBarProps = {
+    /** `"hint"` — a grey block with the normal dividers; `"attention"` — a yellow block with yellow dividers. */
+    tone: "hint" | "attention";
+    title: ReactNode;
+    description?: ReactNode;
+    /** The one quick action, at the end of the title's line; visible while collapsed too. */
+    action?: AssistantBarAction;
+    /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the line's end. */
+    children?: ReactNode;
+    /** Initial state; default false. No memory across records: a new record starts collapsed again. */
+    defaultOpen?: boolean;
+    className?: string;
+};
+/** One outline button of an AssistantBar, a menu trigger when the action has a menu. */
+export declare function AssistantBarButton({ action }: {
+    action: AssistantBarAction;
+}): import("react").JSX.Element;
+/**
+ * The record's assistant: a full-width block right under a SidePanel's header (its `assistant` prop) that says what
+ * needs doing — a fixed lightning icon, the title, a description and at most one quick action; with `children`, a
+ * chevron folds more content (rows, secondary buttons). The block draws both dividers itself, covering the header's
+ * bottom line, so a yellow block gets yellow lines on both sides. Not a live region: it is there when the card opens.
+ */
+export declare function AssistantBar({ tone, title, description, action, children, defaultOpen, className }: AssistantBarProps): import("react").JSX.Element;
