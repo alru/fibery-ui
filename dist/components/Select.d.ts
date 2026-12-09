@@ -69,8 +69,13 @@ export type MultiSelectProps = {
     /** Trigger text while nothing is selected, i.e. the filter is off; «Все» / "All" by default. */
     placeholder?: ReactNode;
     /** Text of the menu row that clears the selection, shown only when something is selected; «Сбросить» / "Reset"
-     *  by default. */
+     *  by default, «Не задано» / "Not set" with `clearPosition="top"`. */
     clearLabel?: string;
+    /**
+     * Where the clear row goes: `"footer"` (default) pinned under the list, a filter's reset; `"top"` first in the list
+     * and muted, a form field's empty choice, like a Select's.
+     */
+    clearPosition?: "footer" | "top";
     size?: "sm" | "md";
     className?: string;
     "aria-label"?: string;
@@ -79,4 +84,4 @@ export type MultiSelectProps = {
  * Filter picker for several values: an input-styled trigger "Label: first value +N" (without `label`, a form field's
  * "first value +N") and a menu of checkable rows that stays open while toggling. An empty selection means "no filter".
  */
-export declare function MultiSelect({ label, options, value, onValueChange, placeholder, clearLabel, size, className, "aria-label": ariaLabel, }: MultiSelectProps): import("react").JSX.Element;
+export declare function MultiSelect({ label, options, value, onValueChange, placeholder, clearLabel, clearPosition, size, className, "aria-label": ariaLabel, }: MultiSelectProps): import("react").JSX.Element;

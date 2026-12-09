@@ -24,6 +24,7 @@ const RU = {
     create: (text) => `Создать «${text}»`,
     all: "Все",
     reset: "Сбросить",
+    notSet: "Не задано",
     // Lists, sections, dates, editing in place
     more: "ещё",
     moreCount: (count) => `Ещё ${count}`,
@@ -163,6 +164,7 @@ const EN = {
     create: (text) => `Create “${text}”`,
     all: "All",
     reset: "Reset",
+    notSet: "Not set",
     more: "more",
     moreCount: (count) => `${count} more`,
     shownOf: (shown, total) => `Showing ${shown} of ${total}`,

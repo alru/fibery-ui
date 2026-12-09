@@ -22,6 +22,13 @@ export type ComboboxProps = {
     onCreate?: (text: string) => void;
     /** Text of the create row; «Создать «text»» / "Create “text”" by default. */
     createText?: (text: string) => string;
+    /**
+     * Adds a first row, muted and pinned over the list, that empties the field (an optional one that has a value): «Не
+     * задано» / "Not set" by default, like a Select's empty choice. Shown while nothing is typed.
+     */
+    onClear?: () => void;
+    /** Text of the clear row. */
+    clearText?: string;
     /** Trigger element (e.g. a Button); must accept a ref. */
     children: ReactElement;
     /** Search field placeholder; «Поиск…» / "Search…" by default. */
@@ -35,10 +42,11 @@ export type ComboboxProps = {
     className?: string;
 };
 /**
- * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value. Closes after a pick. The search
- * field stays on top and the create row under the list while the options scroll.
+ * Picker with search, groups and ↑ ↓ Enter navigation; optionally creates a new value or clears the field. Closes
+ * after a pick. The search field and the clear row stay on top and the create row under the list while the options
+ * scroll.
  */
-export declare function Combobox({ options, onSelect, onCreate, createText, children, placeholder, emptyText, align, separator, className, }: ComboboxProps): import("react").JSX.Element;
+export declare function Combobox({ options, onSelect, onCreate, createText, onClear, clearText, children, placeholder, emptyText, align, separator, className, }: ComboboxProps): import("react").JSX.Element;
 export type PickerButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
     /** Current value; `placeholder` is shown while it is empty. */
     children?: ReactNode;

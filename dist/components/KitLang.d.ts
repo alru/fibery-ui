@@ -24,6 +24,7 @@ export declare const useKitTexts: () => {
     create: (text: string) => string;
     all: string;
     reset: string;
+    notSet: string;
     more: string;
     moreCount: (count: number) => string;
     shownOf: (shown: number, total: number) => string;
