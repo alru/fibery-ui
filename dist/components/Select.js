@@ -35,14 +35,14 @@ SelectLabel.displayName = "SelectLabel";
 export const SelectSeparator = forwardRef(({ className, ...props }, ref) => _jsx(SelectPrimitive.Separator, { ref: ref, className: cx("fui-menu-separator", className), ...props }));
 SelectSeparator.displayName = "SelectSeparator";
 /**
- * Filter picker for several values: an input-styled trigger "Label: first value +N" and a menu of checkable rows
- * that stays open while toggling. An empty selection means "no filter".
+ * Filter picker for several values: an input-styled trigger "Label: first value +N" (without `label`, a form field's
+ * "first value +N") and a menu of checkable rows that stays open while toggling. An empty selection means "no filter".
  */
 export function MultiSelect({ label, options, value, onValueChange, placeholder, clearLabel, size = "md", className, "aria-label": ariaLabel, }) {
     const t = useKitTexts();
     const selected = options.filter((o) => value.includes(o.value));
     const toggle = (option, checked) => onValueChange(checked ? [...value, option] : value.filter((v) => v !== option));
-    return (_jsxs(DropdownPrimitive.Root, { children: [_jsxs(DropdownPrimitive.Trigger, { "data-size": size, "data-placeholder": selected.length === 0 ? "" : undefined, "aria-label": ariaLabel, className: cx("fui-input fui-select-trigger fui-multiselect", className), children: [_jsxs("span", { className: "fui-select-trigger__value", children: [_jsxs("span", { className: "fui-multiselect__label", children: [label, ":"] }), selected.length === 0 ? ((placeholder ?? t.all)) : (_jsxs(_Fragment, { children: [selected[0].label, selected.length > 1 && _jsxs("span", { className: "fui-multiselect__more", children: ["+", selected.length - 1] })] }))] }), _jsx(ChevronDown, {})] }), _jsx(DropdownMenuContent
+    return (_jsxs(DropdownPrimitive.Root, { children: [_jsxs(DropdownPrimitive.Trigger, { "data-size": size, "data-placeholder": selected.length === 0 ? "" : undefined, "aria-label": ariaLabel, className: cx("fui-input fui-select-trigger fui-multiselect", className), children: [_jsxs("span", { className: "fui-select-trigger__value", children: [label != null && _jsxs("span", { className: "fui-multiselect__label", children: [label, ":"] }), selected.length === 0 ? ((placeholder ?? t.all)) : (_jsxs(_Fragment, { children: [selected[0].label, selected.length > 1 && _jsxs("span", { className: "fui-multiselect__more", children: ["+", selected.length - 1] })] }))] }), _jsx(ChevronDown, {})] }), _jsx(DropdownMenuContent
             // The reset row stays in view under a long list.
             , { 
                 // The reset row stays in view under a long list.

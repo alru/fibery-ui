@@ -48,8 +48,11 @@ export type MultiSelectOption = {
     label: ReactNode;
 };
 export type MultiSelectProps = {
-    /** Muted caption before the selection in the trigger, e.g. "Status"; the trigger adds the colon. */
-    label: ReactNode;
+    /**
+     * Muted caption before the selection in the trigger, e.g. "Status"; the trigger adds the colon. Leave it out in a
+     * form, where the field's own label already names it.
+     */
+    label?: ReactNode;
     options: MultiSelectOption[];
     value: string[];
     onValueChange: (value: string[]) => void;
@@ -63,7 +66,7 @@ export type MultiSelectProps = {
     "aria-label"?: string;
 };
 /**
- * Filter picker for several values: an input-styled trigger "Label: first value +N" and a menu of checkable rows
- * that stays open while toggling. An empty selection means "no filter".
+ * Filter picker for several values: an input-styled trigger "Label: first value +N" (without `label`, a form field's
+ * "first value +N") and a menu of checkable rows that stays open while toggling. An empty selection means "no filter".
  */
 export declare function MultiSelect({ label, options, value, onValueChange, placeholder, clearLabel, size, className, "aria-label": ariaLabel, }: MultiSelectProps): import("react").JSX.Element;
