@@ -165,6 +165,28 @@
   .fui-relation-link[data-shape="pill"]:hover { background: var(--fui-hover); }
   .fui-relation-link[data-shape="pill"]:hover .fui-relation-link__name { text-decoration: none; }
 
+  /* ─── ValuePill: a card's value in an outline capsule, a muted icon before it, a copy button inside at the end ─── */
+  .fui-value-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    min-height: 24px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--border);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .fui-value-pill[data-copy] { padding-right: 2px; }
+  .fui-value-pill__icon { display: flex; flex-shrink: 0; color: var(--muted-foreground); }
+  .fui-value-pill__icon > svg { width: 14px; height: 14px; stroke-width: 1.75; }
+  .fui-value-pill__value { min-width: 0; overflow-wrap: anywhere; }
+  /* A WebLink inside: flex, so its icon sits at the line's middle like the pill's own icon. */
+  .fui-value-pill .fui-web-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+  .fui-value-pill .fui-web-link > svg.fui-web-link__icon { flex-shrink: 0; margin-right: 0; }
+  .fui-value-pill .fui-web-link__text { min-width: 0; }
+
   /* ─── WebLink: a link to a web page, blue with a link icon before it ─── */
   .fui-web-link {
     border-radius: 4px;
