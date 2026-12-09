@@ -1,4 +1,4 @@
-import { type AnchorHTMLAttributes } from "react";
+import { type AnchorHTMLAttributes, type ReactNode } from "react";
 export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
     /** Arrow size to match the text: `"md"` (default) 14px after 14px text, `"sm"` 12px after 13px text and smaller. */
     size?: "sm" | "md";
@@ -7,6 +7,8 @@ export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
      * arrow. Plain text by default.
      */
     shape?: "plain" | "pill";
+    /** Muted Lucide icon before the name, saying what kind of record it leads to (a company, a deal, a person). */
+    icon?: ReactNode;
     /**
      * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,
      * instead of an `<a>`. The child's own children are the name.
@@ -26,6 +28,8 @@ export declare const RelationLink: import("react").ForwardRefExoticComponent<Anc
      * arrow. Plain text by default.
      */
     shape?: "plain" | "pill";
+    /** Muted Lucide icon before the name, saying what kind of record it leads to (a company, a deal, a person). */
+    icon?: ReactNode;
     /**
      * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,
      * instead of an `<a>`. The child's own children are the name.

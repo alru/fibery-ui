@@ -261,6 +261,12 @@
   .fui-badge[data-variant="outline"][data-hue="yellow"] { color: var(--highlight-yellow-fg); box-shadow: inset 0 0 0 1px var(--highlight-yellow-fg); }
   .fui-badge[data-variant="outline"][data-hue="orange"] { color: var(--highlight-orange-fg); box-shadow: inset 0 0 0 1px var(--highlight-orange-fg); }
 
+  /* In a details panel (view or edit) a filled colored badge gets a ring of its own hue (owner, 2026-12-09), so it
+     holds its shape beside the outline pills there. */
+  .fui-side-panel .fui-badge[data-hue]:not([data-variant="outline"]) {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fui-hue-fg) 35%, transparent);
+  }
+
   /* ─── EnumBadge: --fui-enum-color is set inline from the option's Fibery color ─── */
   .fui-enum-badge {
     display: inline-flex;
@@ -350,6 +356,11 @@
     line-height: 20px;
   }
   .fui-relation-link[data-shape="pill"] > .fui-relation-link__name { min-width: 0; }
+  /* The icon before the name: in a pill a flex item, in plain text an inline mark on the first line. */
+  .fui-relation-link__icon { display: inline-flex; margin-right: 4px; vertical-align: middle; color: var(--muted-foreground); }
+  .fui-relation-link[data-shape="pill"] > .fui-relation-link__icon { flex-shrink: 0; margin-right: 2px; }
+  .fui-relation-link__icon > svg { width: 14px; height: 14px; stroke-width: 1.75; }
+  .fui-relation-link[data-size="sm"] .fui-relation-link__icon > svg { width: 12px; height: 12px; }
   .fui-relation-link[data-shape="pill"] > svg.fui-relation-link__arrow { flex-shrink: 0; margin-left: 0; }
   .fui-relation-link[data-shape="pill"]:hover { background: var(--fui-hover); }
   .fui-relation-link[data-shape="pill"]:hover .fui-relation-link__name { text-decoration: none; }
@@ -536,7 +547,7 @@
   }
   .fui-property-group__title > svg,
   .fui-property-group__heading > svg { width: 16px; height: 16px; color: var(--muted-foreground); }
-  /* Collapsible: the whole header is the toggle; the chevron at the right end points down when closed. */
+  /* Collapsible: the title is the toggle; the chevron, after the actions at the right end, points down when closed. */
   .fui-property-group__title:has(> .fui-property-group__toggle) { flex: 1; min-width: 0; }
   .fui-property-group__toggle {
     display: flex;
@@ -559,7 +570,22 @@
   .fui-property-group__toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
   .fui-property-group__heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .fui-property-group__chevron { flex-shrink: 0; width: 16px; height: 16px; color: var(--muted-foreground); transition: rotate 0.15s; }
-  .fui-property-group__toggle[aria-expanded="true"] .fui-property-group__chevron { rotate: 180deg; }
+  .fui-property-group:not([data-collapsed]) .fui-property-group__chevron { rotate: 180deg; }
+  /* After the actions, at the header's right end. */
+  .fui-property-group__chevron-button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+  }
+  .fui-property-group__chevron-button:hover { background: var(--fui-hover); }
   @media (prefers-reduced-motion: reduce) { .fui-property-group__chevron { transition: none; } }
   .fui-property-group__actions { display: flex; gap: 4px; }
   /* Rows 32px apart by 4px: a card's fields read as separate lines, not a dense block. */
@@ -1134,7 +1160,7 @@
   .fui-timeline__list > li:only-child::before { display: none; }
   .fui-timeline__item {
     display: grid;
-    grid-template-columns: 24px 80px minmax(0, 1fr) auto;
+    grid-template-columns: 24px var(--fui-timeline-time, 80px) minmax(0, 1fr) auto;
     column-gap: 8px;
     align-items: start;
     padding: 6px 4px 6px 0;
@@ -1159,6 +1185,7 @@
   .fui-timeline__marker > svg { width: 12px; height: 12px; }
   .fui-timeline__marker > svg.lucide { stroke-width: 2; }
   .fui-timeline__time { overflow: hidden; color: var(--muted-foreground); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+  .fui-timeline__time-note { display: flex; margin-top: 4px; }
   .fui-timeline__main { display: flex; flex-direction: column; min-width: 0; }
   .fui-timeline__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fui-timeline__item[data-struck] .fui-timeline__title { color: var(--muted-foreground); text-decoration: line-through; }

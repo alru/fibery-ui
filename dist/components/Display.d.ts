@@ -187,7 +187,7 @@ export type PropertyGroupProps = {
     actions?: ReactNode;
     /** A PropertyList (rows get denser inside a group), form fields or any other content. */
     children: ReactNode;
-    /** Adds a chevron at the right end of the header; the whole header then toggles the content. */
+    /** The title toggles the content; a chevron after the actions, at the header's right end, does too. */
     collapsible?: boolean;
     /** Controlled open state of a collapsible group, e.g. from `usePersistentState` to keep it across cards. */
     open?: boolean;
