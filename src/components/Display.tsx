@@ -312,7 +312,7 @@ export type PropertyGroupProps = {
   actions?: ReactNode;
   /** A PropertyList (rows get denser inside a group), form fields or any other content. */
   children: ReactNode;
-  /** Adds a chevron at the right end of the header; the whole header then toggles the content. */
+  /** The title toggles the content; a chevron after the actions, at the header's right end, does too. */
   collapsible?: boolean;
   /** Controlled open state of a collapsible group, e.g. from `usePersistentState` to keep it across cards. */
   open?: boolean;
@@ -358,13 +358,19 @@ export function PropertyGroup({
             {collapsible ? (
               <button type="button" className="fui-property-group__toggle" aria-expanded={open} onClick={toggle}>
                 <span className="fui-property-group__heading">{heading}</span>
-                <ChevronDown className="fui-property-group__chevron" aria-hidden />
               </button>
             ) : (
               heading
             )}
           </h3>
           {actions && <div className="fui-property-group__actions">{actions}</div>}
+          {/* The chevron closes the row, after the actions (owner, 2026-12-09); the title is the toggle for keyboards
+              and screen readers, so this second one stays out of the tab order. */}
+          {collapsible && (
+            <button type="button" className="fui-property-group__chevron-button" tabIndex={-1} aria-hidden onClick={toggle}>
+              <ChevronDown className="fui-property-group__chevron" />
+            </button>
+          )}
         </div>
       )}
       {open && children}

@@ -14,6 +14,8 @@ export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
    * arrow. Plain text by default.
    */
   shape?: "plain" | "pill";
+  /** Muted Lucide icon before the name, saying what kind of record it leads to (a company, a deal, a person). */
+  icon?: ReactNode;
   /**
    * Renders the single child (a router's link element) with the name wrapper, the arrow and the styles merged in,
    * instead of an `<a>`. The child's own children are the name.
@@ -24,10 +26,15 @@ export type RelationLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 // The word joiner (U+2060) forbids a line break between the name and the arrow, so the arrow wraps with the last word
 // and never stands alone on a new line.
 // A pill ends with a chevron instead of the arrow (owner, 2026-12-09): inside a capsule it reads as "open".
-const content = (name: ReactNode, pill: boolean) => {
+const content = (name: ReactNode, pill: boolean, icon: ReactNode) => {
   const Arrow = pill ? ChevronRight : ArrowUpRight;
   return (
     <>
+      {icon && (
+        <span className="fui-relation-link__icon" aria-hidden>
+          {icon}
+        </span>
+      )}
       <span className="fui-relation-link__name">{name}</span>
       {"⁠"}
       <Arrow className="fui-relation-link__arrow" aria-hidden />
@@ -41,19 +48,19 @@ const content = (name: ReactNode, pill: boolean) => {
  * before the name (a person's avatar) goes outside the link.
  */
 export const RelationLink = forwardRef<HTMLAnchorElement, RelationLinkProps>(
-  ({size = "md", shape = "plain", asChild = false, className, children, ...props}, ref) => {
+  ({size = "md", shape = "plain", icon, asChild = false, className, children, ...props}, ref) => {
     const dataShape = shape === "pill" ? "pill" : undefined;
     if (asChild && isValidElement(children)) {
       const child = children as ReactElement<{children?: ReactNode}>;
       return (
         <Slot ref={ref} data-size={size} data-shape={dataShape} className={cx("fui-relation-link", className)} {...props}>
-          {cloneElement(child, undefined, content(child.props.children, shape === "pill"))}
+          {cloneElement(child, undefined, content(child.props.children, shape === "pill", icon))}
         </Slot>
       );
     }
     return (
       <a ref={ref} data-size={size} data-shape={dataShape} className={cx("fui-relation-link", className)} {...props}>
-        {content(children, shape === "pill")}
+        {content(children, shape === "pill", icon)}
       </a>
     );
   },
