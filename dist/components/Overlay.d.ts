@@ -70,10 +70,29 @@ export declare function Tooltip({ content, children, side, delayDuration }: Tool
 export declare const Dialog: import("react").FC<DialogPrimitive.DialogProps>;
 export declare const DialogTrigger: import("react").ForwardRefExoticComponent<DialogPrimitive.DialogTriggerProps & import("react").RefAttributes<HTMLButtonElement>>;
 export declare const DialogClose: import("react").ForwardRefExoticComponent<DialogPrimitive.DialogCloseProps & import("react").RefAttributes<HTMLButtonElement>>;
+/** The record a dialog changes, named in a line under its title. */
+export type DialogRecord = {
+    /** The record kind's icon, e.g. a handshake for a deal (Lucide, muted). */
+    icon?: ReactNode;
+    /** Its name; a long one is cut with "…". */
+    name: ReactNode;
+    /** Its current state after a "·": a stage badge, a company, a status. */
+    state?: ReactNode;
+    /**
+     * Several records (a bulk action): `name` says how many ("3 deals"), these names follow it in one muted line, and
+     * a click on the line lists them all under it.
+     */
+    items?: string[];
+};
 export type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof DialogPrimitive.Content>, "title"> & {
     /** Required by Radix for screen readers. */
     title: ReactNode;
     description?: ReactNode;
+    /**
+     * The record the dialog changes (a change dialog): icon, name and current state in a line under the title, set off
+     * from the body by a hairline, as the footer is. It is the dialog's description for screen readers.
+     */
+    record?: DialogRecord;
     /** 400 / 520 / 720px. */
     size?: "sm" | "md" | "lg";
     /** Close (×) button in the corner; on by default. */
@@ -84,11 +103,16 @@ export type DialogContentProps = Omit<ComponentPropsWithoutRef<typeof DialogPrim
      */
     anchor?: "center" | "top";
 };
-/** Modal window with overlay, title and optional description. Put actions in a DialogFooter. */
+/** Modal window with overlay, title and optional description or record line. Put actions in a DialogFooter. */
 export declare const DialogContent: import("react").ForwardRefExoticComponent<Omit<Omit<DialogPrimitive.DialogContentProps & import("react").RefAttributes<HTMLDivElement>, "ref">, "title"> & {
     /** Required by Radix for screen readers. */
     title: ReactNode;
     description?: ReactNode;
+    /**
+     * The record the dialog changes (a change dialog): icon, name and current state in a line under the title, set off
+     * from the body by a hairline, as the footer is. It is the dialog's description for screen readers.
+     */
+    record?: DialogRecord;
     /** 400 / 520 / 720px. */
     size?: "sm" | "md" | "lg";
     /** Close (×) button in the corner; on by default. */

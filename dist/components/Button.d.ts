@@ -10,6 +10,11 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     loading?: boolean;
     /** Applies button styles to the single child (e.g. an `<a>`) instead of rendering a `<button>`. */
     asChild?: boolean;
+    /**
+     * Every label the button may show, e.g. as a choice in its form renames it ("Done" / "Move to On Hold"): the button
+     * keeps the width of the widest, so nothing beside it moves when the label changes.
+     */
+    widthOf?: ReactNode[];
 };
 /**
  * Themed button. Defaults to `type="button"` so it never submits a form by accident.
@@ -24,6 +29,11 @@ export declare const Button: import("react").ForwardRefExoticComponent<ButtonHTM
     loading?: boolean;
     /** Applies button styles to the single child (e.g. an `<a>`) instead of rendering a `<button>`. */
     asChild?: boolean;
+    /**
+     * Every label the button may show, e.g. as a choice in its form renames it ("Done" / "Move to On Hold"): the button
+     * keeps the width of the widest, so nothing beside it moves when the label changes.
+     */
+    widthOf?: ReactNode[];
 } & import("react").RefAttributes<HTMLButtonElement>>;
 export type IconButtonProps = Omit<ButtonProps, "icon" | "children" | "asChild"> & {
     icon: ReactNode;

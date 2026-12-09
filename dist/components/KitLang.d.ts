@@ -57,6 +57,8 @@ export declare const useKitTexts: () => {
     expandColumn: string;
     collapseColumn: string;
     was: string;
+    changesTo: string;
+    consequences: string;
     accessChecking: string;
     accessDenied: string;
     accessDeniedText: (missing: number) => string;

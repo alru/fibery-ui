@@ -144,6 +144,10 @@
   .fui-button[data-size="lg"] { height: 32px; padding: 0 12px; font-size: 14px; }
   .fui-button[data-size="lg"]:has(> svg:first-child, > .fui-spinner:first-child) { padding-left: 10px; }
   .fui-button[data-icon-only] { aspect-ratio: 1; padding: 0 !important; }
+  /* widthOf: every label in one grid cell, only the current one visible; the widest sets the button's width. */
+  .fui-button__labels { display: inline-grid; }
+  .fui-button__labels > * { grid-area: 1 / 1; text-align: center; }
+  .fui-button__labels > [data-ghost] { visibility: hidden; }
 
   .fui-button[data-variant="primary"] { background: var(--primary); color: var(--primary-foreground); }
   .fui-button[data-variant="primary"]:hover { background: color-mix(in oklab, var(--primary) 88%, var(--foreground)); }
@@ -2703,6 +2707,89 @@
   .fui-dialog__description { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 20px; }
   .fui-dialog__close { position: absolute; top: 14px; right: 14px; }
   .fui-dialog__footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+  /* ─── Change dialogs: the record line (DialogContent `record`), ChangeRow, Consequences, ChangeDialog ───
+     A dialog with a record line sets its header and footer off by hairlines running edge to edge. */
+  .fui-dialog[data-record] > .fui-dialog__header {
+    margin: 0 -20px;
+    padding: 0 44px 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fui-dialog[data-record] > .fui-dialog__footer {
+    margin: 4px -20px 0;
+    padding: 12px 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .fui-dialog__record {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+  }
+  button.fui-dialog__record { margin: 0 -6px; padding: 2px 6px; border-radius: 6px; cursor: pointer; }
+  button.fui-dialog__record:hover { background: var(--fui-hover); }
+  button.fui-dialog__record:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
+  .fui-dialog__record-icon { display: flex; flex-shrink: 0; color: var(--muted-foreground); }
+  .fui-dialog__record-icon > svg { width: 16px; height: 16px; stroke-width: 1.75; }
+  .fui-dialog__record-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .fui-dialog__record-state { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; color: var(--muted-foreground); }
+  .fui-dialog__record-state::before { content: "·"; }
+  /* A bulk line: the count stays whole, the names after it give way. */
+  .fui-dialog__record:has(.fui-dialog__record-items) .fui-dialog__record-name { flex-shrink: 0; }
+  .fui-dialog__record-items { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); }
+  .fui-dialog__record-chevron { width: 14px; height: 14px; flex-shrink: 0; color: var(--muted-foreground); transition: transform 0.12s; }
+  .fui-dialog__record[aria-expanded="true"] .fui-dialog__record-chevron { transform: rotate(180deg); }
+  .fui-dialog__record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 160px;
+    margin: 4px 0 0;
+    padding: 0 0 0 22px;
+    overflow-y: auto;
+    list-style: none;
+    color: var(--muted-foreground);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .fui-dialog__record-list > li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ChangeRow: "was → becomes" as tall as an input, so its label sits level with the other fields' labels. */
+  .fui-change-row { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 32px; }
+  .fui-change-row__from {
+    flex-shrink: 0;
+    max-width: 45%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fui-change-row__arrow { width: 14px; height: 14px; flex-shrink: 0; color: var(--muted-foreground); }
+  .fui-change-row__to { display: flex; flex: 1; align-items: center; min-width: 0; }
+
+  .fui-consequences { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .fui-consequences__title { margin: 0; color: var(--muted-foreground); font-size: 12px; font-weight: 500; line-height: 16px; }
+  .fui-consequences__list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .fui-consequences__item { display: flex; align-items: flex-start; gap: 8px; min-width: 0; font-size: 13px; line-height: 20px; }
+  .fui-consequences__mark { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 16px; height: 20px; }
+  .fui-consequences__mark::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--muted-foreground); }
+  .fui-consequences__item[data-tone="warning"] .fui-consequences__mark::before { width: 7px; height: 7px; background: var(--highlight-yellow-fg); }
+  .fui-consequences__text { flex: 1; min-width: 0; }
+  .fui-consequences__action { display: flex; flex-shrink: 0; align-items: center; min-height: 20px; }
+  .fui-consequences__action .fui-choice { font-size: 13px; }
+
+  .fui-change-dialog__body { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .fui-change-dialog__body > .fui-consequences { margin-top: 4px; }
 
   /* ─── Tabs ─── */
   .fui-tabs-list { display: flex; align-items: center; }

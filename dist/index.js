@@ -17,6 +17,7 @@ export { Page, PageHeader, SectionHeader, ShowMore, SidePanel, PanelLayout, Sepa
 export { Input, SearchInput, Textarea, Label, Field, Checkbox, Switch, RadioList, } from "./components/Form";
 export { Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectItem, SelectLabel, SelectSeparator, MultiSelect, } from "./components/Select";
 export { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Popover, PopoverTrigger, PopoverAnchor, PopoverClose, PopoverContent, Tooltip, Dialog, DialogTrigger, DialogClose, DialogContent, DialogFooter, ConfirmDialog, } from "./components/Overlay";
+export { ChangeDialog, ChangeRow, Consequences, } from "./components/ChangeDialog";
 export { Tabs, TabsList, TabsTrigger, TabsContent, SegmentedControl, SegmentedToggles, } from "./components/Tabs";
 export { Highlight, normalizeSearchText, searchTokens } from "./components/Highlight";
 export { Table, TableGroupRow, SortHeader } from "./components/Table";

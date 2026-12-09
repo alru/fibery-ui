@@ -59,6 +59,9 @@ const RU = {
     expandColumn: "Развернуть колонку",
     collapseColumn: "Свернуть колонку",
     was: "было",
+    // Change dialogs
+    changesTo: "станет",
+    consequences: "Последствия",
     // Access
     accessChecking: "Проверка доступа…",
     accessDenied: "Недостаточно доступа",
@@ -197,6 +200,8 @@ const EN = {
     expandColumn: "Expand column",
     collapseColumn: "Collapse column",
     was: "was",
+    changesTo: "becomes",
+    consequences: "What happens",
     accessChecking: "Checking access…",
     accessDenied: "Not enough access",
     accessDeniedText: (missing) => `You can't read some of the app's data (databases without access: ${missing}). Ask your Fibery admin for access.`,

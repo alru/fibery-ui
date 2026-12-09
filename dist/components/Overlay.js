@@ -1,12 +1,12 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // Overlays on Radix: dropdown menu, popover, tooltip and dialog, styled like Fibery's popups, plus ConfirmDialog —
 // the ask-before-acting dialog every app needs.
-import { forwardRef, } from "react";
+import { forwardRef, useState, } from "react";
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Check, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { cx } from "../cx";
 import { Button, IconButton } from "./Button";
 import { useKitTexts } from "./KitLang";
@@ -49,10 +49,17 @@ export function Tooltip({ content, children, side = "top", delayDuration = 300 }
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
-/** Modal window with overlay, title and optional description. Put actions in a DialogFooter. */
-export const DialogContent = forwardRef(({ title, description, size = "md", closeButton = true, anchor = "center", className, children, ...props }, ref) => {
+function RecordLine({ icon, name, state, items }) {
+    const [open, setOpen] = useState(false);
+    const many = !!items?.length;
+    const line = (_jsxs(_Fragment, { children: [icon && _jsx("span", { className: "fui-dialog__record-icon", children: icon }), _jsx("span", { className: "fui-dialog__record-name", children: name }), state != null && state !== false && _jsx("span", { className: "fui-dialog__record-state", children: state }), many && _jsx("span", { className: "fui-dialog__record-items", children: items.join(", ") }), many && _jsx(ChevronDown, { className: "fui-dialog__record-chevron", "aria-hidden": true })] }));
+    return (_jsxs(_Fragment, { children: [_jsx(DialogPrimitive.Description, { asChild: true, children: many ? (_jsx("button", { type: "button", className: "fui-dialog__record", "aria-expanded": open, onClick: () => setOpen(!open), children: line })) : (_jsx("div", { className: "fui-dialog__record", children: line })) }), many && open && (_jsx("ul", { className: "fui-dialog__record-list", children: items.map((item, i) => (_jsx("li", { children: item }, i))) }))] }));
+}
+/** Modal window with overlay, title and optional description or record line. Put actions in a DialogFooter. */
+export const DialogContent = forwardRef(({ title, description, record, size = "md", closeButton = true, anchor = "center", className, children, ...props }, ref) => {
     const t = useKitTexts();
-    return (_jsxs(DialogPrimitive.Portal, { children: [_jsx(DialogPrimitive.Overlay, { className: "fui-dialog-overlay" }), _jsxs(DialogPrimitive.Content, { ref: ref, "data-size": size, "data-anchor": anchor === "top" ? "top" : undefined, ...(!description && { "aria-describedby": undefined }), className: cx("fui-dialog", className), ...props, children: [_jsxs("div", { className: "fui-dialog__header", children: [_jsx(DialogPrimitive.Title, { className: "fui-dialog__title", children: title }), description && _jsx(DialogPrimitive.Description, { className: "fui-dialog__description", children: description })] }), children, closeButton && (_jsx(DialogPrimitive.Close, { asChild: true, children: _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", className: "fui-dialog__close" }) }))] })] }));
+    return (_jsxs(DialogPrimitive.Portal, { children: [_jsx(DialogPrimitive.Overlay, { className: "fui-dialog-overlay" }), _jsxs(DialogPrimitive.Content, { ref: ref, "data-size": size, "data-anchor": anchor === "top" ? "top" : undefined, "data-record": record ? "" : undefined, ...(!description && !record && { "aria-describedby": undefined }), className: cx("fui-dialog", className), ...props, children: [_jsxs("div", { className: "fui-dialog__header", children: [_jsx(DialogPrimitive.Title, { className: "fui-dialog__title", children: title }), description &&
+                                (record ? (_jsx("p", { className: "fui-dialog__description", children: description })) : (_jsx(DialogPrimitive.Description, { className: "fui-dialog__description", children: description }))), record && _jsx(RecordLine, { ...record })] }), children, closeButton && (_jsx(DialogPrimitive.Close, { asChild: true, children: _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", className: "fui-dialog__close" }) }))] })] }));
 });
 DialogContent.displayName = "DialogContent";
 /** Right-aligned action row at the bottom of a dialog. */
