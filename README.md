@@ -341,6 +341,9 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 </PropertyGroup>
 // Collapsible: chevron at the right, the whole header toggles; controlled (open/onOpenChange) or defaultOpen.
 <PropertyGroup collapsible open={open} onOpenChange={setOpen} icon={<ShieldAlert />} title="Checks">…</PropertyGroup>
+// hint: a "?" right after the title with the text on hover (screen readers: the title's description); clicking it
+// doesn't fold the group.
+<PropertyGroup collapsible icon={<History />} title="History — 12" hint="Activities of every deal of the account">…</PropertyGroup>
 ```
 
 **Layout**
