@@ -5,6 +5,7 @@ export { Badge, EnumBadge, OptionBadge, Dot, StageGlyph, Emoji, } from "./compon
 export { fiberyHue, fiberyEmoji, hueFor, emojiRenders } from "./colors";
 export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions, RowAction, PropertyList, Property, PropertyAdd, PropertyGroup, } from "./components/Display";
 export { RelationLink } from "./components/RelationLink";
+export { WebLink } from "./components/WebLink";
 export { Timeline } from "./components/Timeline";
 export { CountNav } from "./components/CountNav";
 export { CheckToggle, ChipGroup, PillToggles, QuickDate, } from "./components/Chips";

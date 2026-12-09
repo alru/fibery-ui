@@ -4,6 +4,7 @@ export { Badge, EnumBadge, OptionBadge, Dot, StageGlyph, Emoji, type BadgeProps,
 export { fiberyHue, fiberyEmoji, hueFor, emojiRenders, type GlyphProbe } from "./colors";
 export { Avatar, Card, CardHeader, CardContent, List, ListItem, ListItemActions, RowAction, PropertyList, Property, PropertyAdd, PropertyGroup, type AvatarProps, type CardProps, type CardHeaderProps, type ListProps, type ListItemProps, type ListItemActionsProps, type RowActionProps, type PropertyListProps, type PropertyProps, type PropertyAddProps, type PropertyGroupProps, } from "./components/Display";
 export { RelationLink, type RelationLinkProps } from "./components/RelationLink";
+export { WebLink, type WebLinkProps } from "./components/WebLink";
 export { Timeline, type TimelineItem, type TimelineProps } from "./components/Timeline";
 export { CountNav, type CountNavItem, type CountNavProps } from "./components/CountNav";
 export { CheckToggle, ChipGroup, PillToggles, QuickDate, type CheckToggleProps, type ChipOption, type ChipGroupProps, type PillToggleOption, type PillTogglesProps, type QuickDateProps, } from "./components/Chips";

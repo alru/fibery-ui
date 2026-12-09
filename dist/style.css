@@ -348,6 +348,24 @@
   .fui-relation-link[data-shape="pill"]:hover { background: var(--fui-hover); }
   .fui-relation-link[data-shape="pill"]:hover .fui-relation-link__name { text-decoration: none; }
 
+  /* ─── WebLink: a link to a web page, blue with a link icon before it ─── */
+  .fui-web-link {
+    border-radius: 4px;
+    color: var(--highlight-blue-fg);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .fui-web-link > svg.fui-web-link__icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: middle;
+    stroke-width: 1.75;
+  }
+  .fui-web-link:hover .fui-web-link__text { text-decoration: underline; }
+  .fui-web-link:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
+
   /* ─── Card ─── */
   .fui-card {
     border-radius: 8px;
