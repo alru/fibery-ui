@@ -1,6 +1,6 @@
-// Badges and marks: theme-colored labels and pills (Badge), Fibery options on theme hues (OptionBadge), labels painted
-// with an option's own color (EnumBadge), 8px dots (Dot), the progress ring of a workflow state (StageGlyph) and emoji
-// that are left out where the browser can't draw them (Emoji).
+// Badges and marks: theme-colored labels and pills (Badge), Fibery options on theme hues (OptionBadge) and their bare
+// marks for option rows (OptionIcon), labels painted with an option's own color (EnumBadge), 8px dots (Dot), the
+// progress ring of a workflow state (StageGlyph) and emoji that are left out where the browser can't draw them (Emoji).
 import {forwardRef, type HTMLAttributes, type ReactNode} from "react";
 import {CircleHelp, X} from "lucide-react";
 import {cx} from "../cx";
@@ -192,6 +192,23 @@ export const OptionBadge = forwardRef<HTMLSpanElement, OptionBadgeProps>(
   },
 );
 OptionBadge.displayName = "OptionBadge";
+
+export type OptionIconProps = Pick<OptionBadgeProps, "color" | "icon" | "fallbackHue" | "glyph"> & {className?: string};
+
+/**
+ * The mark of an option without its badge, for option rows (`SelectItem` / `DropdownMenuItem` `icon`) next to the plain
+ * name: `glyph` (e.g. a StageGlyph) in the option's hue, else its emoji, else a dot in the hue. Always a 16px slot,
+ * so the names of a list line up whatever mark each option has. Decorative: the name says what it is.
+ */
+export function OptionIcon({color, icon, fallbackHue, glyph, className}: OptionIconProps) {
+  const hue = fiberyHue(color) ?? fallbackHue;
+  const emoji = fiberyEmoji(icon);
+  return (
+    <span aria-hidden data-hue={hue} className={cx("fui-option-icon", className)}>
+      {glyph ?? (emoji && emojiRenders(emoji) ? <Emoji char={emoji} /> : <Dot hue={hue ?? "grey"} />)}
+    </span>
+  );
+}
 
 export type StageGlyphProps = {
   /**
