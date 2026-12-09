@@ -19,7 +19,7 @@ export type ValuePillProps = {
 
 /**
  * Outline capsule for a card's value, the size of the other pills there (24px, 14px text): icon, value (wraps
- * anywhere), copy button (shown on hover where hover exists).
+ * anywhere), copy button (always shown, muted; its round fill and full color on hover).
  */
 export function ValuePill({icon, children, copy, copyMessage, className}: ValuePillProps) {
   return (
