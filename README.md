@@ -391,6 +391,7 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // PanelLayout: side by side from 1024px; narrower, the panel floats over the list, which stays behind a veil
 // (a click on the veil calls onDismiss). The panel's own classes (width, sticky) apply only side by side.
 // `divider`: a full-height line between them, for content that runs on under the panel (a board scrolling sideways).
+// SidePanel `icon`: a muted Lucide icon before the title, naming the kind of record (long titles wrap beside it).
 <PanelLayout
   onDismiss={close}
   panel={item && (
