@@ -182,7 +182,8 @@
   }
   .fui-web-link:hover .fui-web-link__text { text-decoration: underline; }
   .fui-web-link:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
-  /* pill: the card's capsule (24px, 14px text) with a pale blue ring, so a web page reads apart from a record link. */
+  /* pill: the card's capsule (24px, 14px text) with the grey ring of the other pills (owner, 2026-12-09: blue was too
+     loud); the blue text and icon tell a web page from a record link. */
   .fui-web-link[data-shape="pill"] {
     display: inline-flex;
     align-items: center;
@@ -190,12 +191,12 @@
     max-width: 100%;
     padding: 2px 8px;
     border-radius: 12px;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--highlight-blue-fg) 35%, transparent);
+    box-shadow: inset 0 0 0 1px var(--border);
     line-height: 20px;
   }
   .fui-web-link[data-shape="pill"] > svg.fui-web-link__icon { flex-shrink: 0; margin-right: 0; }
   .fui-web-link[data-shape="pill"] > .fui-web-link__text { min-width: 0; }
-  .fui-web-link[data-shape="pill"]:hover { background: color-mix(in oklab, var(--highlight-blue-fg) 8%, transparent); }
+  .fui-web-link[data-shape="pill"]:hover { background: var(--fui-hover); }
   .fui-web-link[data-shape="pill"]:hover .fui-web-link__text { text-decoration: none; }
 
   /* ─── Card ─── */
