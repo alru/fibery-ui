@@ -148,14 +148,20 @@
   .fui-relation-link:hover .fui-relation-link__name { text-decoration: underline; }
   .fui-relation-link:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
   /* pill: the outline capsule of a pill Badge in a card's value (24px, 14px text), the arrow inside; hover fills it. */
+  /* Flex, so the chevron sits at the true middle of the line (vertical-align: middle put it low); its own side
+     bearing makes the right padding look wider, hence 5px there. */
   .fui-relation-link[data-shape="pill"] {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     max-width: 100%;
-    padding: 2px 8px;
+    padding: 2px 5px 2px 8px;
     border-radius: 12px;
     box-shadow: inset 0 0 0 1px var(--border);
     line-height: 20px;
   }
+  .fui-relation-link[data-shape="pill"] > .fui-relation-link__name { min-width: 0; }
+  .fui-relation-link[data-shape="pill"] > svg.fui-relation-link__arrow { flex-shrink: 0; margin-left: 0; }
   .fui-relation-link[data-shape="pill"]:hover { background: var(--fui-hover); }
   .fui-relation-link[data-shape="pill"]:hover .fui-relation-link__name { text-decoration: none; }
 
