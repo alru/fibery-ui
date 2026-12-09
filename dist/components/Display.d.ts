@@ -180,7 +180,8 @@ export type PropertyAddProps = {
 /** «+ Поле» / "+ Field" button with a menu of the empty fields, e.g. in a PropertyGroup's `actions`. */
 export declare function PropertyAdd({ fields, onAdd, label, className }: PropertyAddProps): import("react").JSX.Element | null;
 export type PropertyGroupProps = {
-    title: ReactNode;
+    /** Omit for a group without a header, e.g. the first block of a card whose title already names it. */
+    title?: ReactNode;
     /** Lucide icon before the title: the anchor the eye finds when scanning a long card. */
     icon?: ReactNode;
     actions?: ReactNode;
