@@ -644,7 +644,9 @@
   .fui-panel-layout__main { flex: 1; min-width: 0; }
   .fui-panel-layout__veil { display: none; }
   /* The layout's 16px gap on both sides of the line. */
-  .fui-panel-layout__divider { flex-shrink: 0; align-self: stretch; width: 1px; background: var(--border); }
+  .fui-panel-layout__divider { display: none; flex-shrink: 0; align-self: stretch; width: 1px; background: var(--border); }
+  /* Hidden it is no flex item, so list screens keep a single gap. A board always gets the line (owner, 2026-12-09). */
+  .fui-panel-layout:is([data-divider], :has(> .fui-panel-layout__main .fui-board)) > .fui-panel-layout__divider { display: block; }
   /* Wide: the wrapper vanishes from layout, so the panel itself is the flex item with the app's own classes. */
   .fui-panel-layout__panel { display: contents; }
 

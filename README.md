@@ -396,6 +396,7 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // PanelLayout: side by side from 1024px; narrower, the panel floats over the list, which stays behind a veil
 // (a click on the veil calls onDismiss). The panel's own classes (width, sticky) apply only side by side.
 // `divider`: a full-height line between them, for content that runs on under the panel (a board scrolling sideways).
+// A Board inside the layout always gets the line, with or without `divider`.
 // SidePanel `icon`: a muted Lucide icon before the title, naming the kind of record (long titles wrap beside it).
 // SidePanel `meta`: a full-width row under the title and the actions (date, status, channel chips of the record).
 <PanelLayout
