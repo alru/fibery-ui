@@ -5,7 +5,7 @@ import {Link as LinkIcon} from "lucide-react";
 import {cx} from "../cx";
 
 export type WebLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  /** `"pill"`: in a capsule with a pale blue ring, like the other pill values of a card. Plain text by default. */
+  /** `"pill"`: in a capsule with a grey ring, like the other pill values of a card. Plain text by default. */
   shape?: "plain" | "pill";
 };
 
