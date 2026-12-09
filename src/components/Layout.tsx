@@ -157,6 +157,8 @@ export function ShowMore({shown, total, onShowAll, className}: ShowMoreProps) {
 
 export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   title: ReactNode;
+  /** Lucide icon before the title, muted: says what kind of record the panel shows. Long titles wrap beside it. */
+  icon?: ReactNode;
   description?: ReactNode;
   /** Buttons in the header, left of the close button. */
   actions?: ReactNode;
@@ -170,7 +172,7 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
  * Details panel next to a list (master–detail): header with title and actions, scrollable body.
  * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export function SidePanel({title, description, actions, onClose, editing, className, children, ...props}: SidePanelProps) {
+export function SidePanel({title, icon, description, actions, onClose, editing, className, children, ...props}: SidePanelProps) {
   const t = useKitTexts();
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key === "Escape" && onClose) {
@@ -187,7 +189,14 @@ export function SidePanel({title, description, actions, onClose, editing, classN
     >
       <header className="fui-side-panel__header">
         <div className="fui-side-panel__heading">
-          <h2 className="fui-side-panel__title">{title}</h2>
+          <h2 className="fui-side-panel__title">
+            {icon && (
+              <span className="fui-side-panel__icon" aria-hidden>
+                {icon}
+              </span>
+            )}
+            <span className="fui-side-panel__title-text">{title}</span>
+          </h2>
           {description && <p className="fui-side-panel__description">{description}</p>}
         </div>
         <div className="fui-side-panel__actions">
