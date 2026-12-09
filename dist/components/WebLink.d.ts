@@ -1,6 +1,6 @@
 import { type AnchorHTMLAttributes } from "react";
 export type WebLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-    /** `"pill"`: in a capsule with a pale blue ring, like the other pill values of a card. Plain text by default. */
+    /** `"pill"`: in a capsule with a grey ring, like the other pill values of a card. Plain text by default. */
     shape?: "plain" | "pill";
 };
 /**
@@ -9,6 +9,6 @@ export type WebLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
  * scheme.
  */
 export declare const WebLink: import("react").ForwardRefExoticComponent<AnchorHTMLAttributes<HTMLAnchorElement> & {
-    /** `"pill"`: in a capsule with a pale blue ring, like the other pill values of a card. Plain text by default. */
+    /** `"pill"`: in a capsule with a grey ring, like the other pill values of a card. Plain text by default. */
     shape?: "plain" | "pill";
 } & import("react").RefAttributes<HTMLAnchorElement>>;
