@@ -367,7 +367,9 @@
     font-size: 14px;
     line-height: 20px;
   }
-  .fui-value-pill[data-copy] { padding-right: 2px; }
+  /* The copy button: a 20px circle whose hover fill clears the capsule's rounded end (owner, 2026-12-09). */
+  .fui-value-pill[data-copy] { padding-right: 4px; }
+  .fui-value-pill > .fui-button.fui-copy-button { width: 20px; min-width: 20px; height: 20px; border-radius: 999px; }
   .fui-value-pill__icon { display: flex; flex-shrink: 0; color: var(--muted-foreground); }
   .fui-value-pill__icon > svg { width: 14px; height: 14px; stroke-width: 1.75; }
   .fui-value-pill__value { min-width: 0; overflow-wrap: anywhere; }
