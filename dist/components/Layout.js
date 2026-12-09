@@ -38,7 +38,7 @@ export function ShowMore({ shown, total, onShowAll, className }) {
  * Details panel next to a list (master–detail): header with title and actions, scrollable body.
  * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export function SidePanel({ title, description, actions, onClose, editing, className, children, ...props }) {
+export function SidePanel({ title, icon, description, actions, onClose, editing, className, children, ...props }) {
     const t = useKitTexts();
     const onKeyDown = (e) => {
         if (e.key === "Escape" && onClose) {
@@ -46,7 +46,7 @@ export function SidePanel({ title, description, actions, onClose, editing, class
             onClose();
         }
     };
-    return (_jsxs("aside", { "data-editing": editing ? "" : undefined, className: cx("fui-side-panel", className), onKeyDown: onKeyDown, ...props, children: [_jsxs("header", { className: "fui-side-panel__header", children: [_jsxs("div", { className: "fui-side-panel__heading", children: [_jsx("h2", { className: "fui-side-panel__title", children: title }), description && _jsx("p", { className: "fui-side-panel__description", children: description })] }), _jsxs("div", { className: "fui-side-panel__actions", children: [actions, onClose && _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", onClick: onClose })] })] }), _jsx("div", { className: "fui-side-panel__body", children: children })] }));
+    return (_jsxs("aside", { "data-editing": editing ? "" : undefined, className: cx("fui-side-panel", className), onKeyDown: onKeyDown, ...props, children: [_jsxs("header", { className: "fui-side-panel__header", children: [_jsxs("div", { className: "fui-side-panel__heading", children: [_jsxs("h2", { className: "fui-side-panel__title", children: [icon && (_jsx("span", { className: "fui-side-panel__icon", "aria-hidden": true, children: icon })), _jsx("span", { className: "fui-side-panel__title-text", children: title })] }), description && _jsx("p", { className: "fui-side-panel__description", children: description })] }), _jsxs("div", { className: "fui-side-panel__actions", children: [actions, onClose && _jsx(IconButton, { icon: _jsx(X, {}), "aria-label": t.close, size: "sm", onClick: onClose })] })] }), _jsx("div", { className: "fui-side-panel__body", children: children })] }));
 }
 /**
  * List + details panel. Wide (≥ 1024px): side by side, the panel's own classes set its width and stickiness.

@@ -65,6 +65,8 @@ export type ShowMoreProps = {
 export declare function ShowMore({ shown, total, onShowAll, className }: ShowMoreProps): import("react").JSX.Element | null;
 export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
     title: ReactNode;
+    /** Lucide icon before the title, muted: says what kind of record the panel shows. Long titles wrap beside it. */
+    icon?: ReactNode;
     description?: ReactNode;
     /** Buttons in the header, left of the close button. */
     actions?: ReactNode;
@@ -77,7 +79,7 @@ export type SidePanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
  * Details panel next to a list (master–detail): header with title and actions, scrollable body.
  * Position and width come from the parent layout, e.g. `className="sticky top-6 flex-1"`.
  */
-export declare function SidePanel({ title, description, actions, onClose, editing, className, children, ...props }: SidePanelProps): import("react").JSX.Element;
+export declare function SidePanel({ title, icon, description, actions, onClose, editing, className, children, ...props }: SidePanelProps): import("react").JSX.Element;
 export type PanelLayoutProps = {
     /** The list or table. */
     children: ReactNode;
