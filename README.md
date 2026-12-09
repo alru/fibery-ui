@@ -119,7 +119,7 @@ dresses the app's router link.
 
 ```tsx
 <RelationLink href="…">Acme Ltd</RelationLink>                                       // 14px arrow after 14px text
-<RelationLink href="…" shape="pill">Acme Ltd</RelationLink>                          // in an outline capsule, as a pill Badge; › instead of ↗
+<RelationLink href="…" shape="pill">Acme Ltd</RelationLink>                          // in an outline capsule, as a pill Badge; › instead of ↗; icon={<Building2 />} before the name
 <ValuePill icon={<Phone />} copy="+1 555 0100">+1 555 0100</ValuePill>              // a card's value: capsule, icon, copy button
 <ValuePill copy={email}><WebLink href={`mailto:${email}`} icon={<Mail />} target={undefined}>{email}</WebLink></ValuePill>
 <WebLink href="https://example.com/jane">example.com/jane</WebLink>                  // a web page: blue, link icon, new tab; shape="pill" — in a grey-ringed capsule

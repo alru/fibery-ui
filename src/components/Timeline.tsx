@@ -14,8 +14,13 @@ export type TimelineItem = {
    * a Lucide icon (an arrow for who wrote, an X for cancelled). Its shape should carry the meaning; color repeats it.
    */
   marker: ReactNode;
-  /** Time column (80px, tabular digits, muted by default): «20 ноя», «пн 1 дек». */
+  /**
+   * Time column (80px, tabular digits, muted by default): «20 ноя», «пн 1 дек». Wider through `--fui-timeline-time` on
+   * the Timeline, e.g. for a chip in `timeNote`.
+   */
   time: ReactNode;
+  /** Under the time, e.g. the channel as a chip. */
+  timeNote?: ReactNode;
   /** The event, one line with an ellipsis. */
   title: ReactNode;
   /** Muted context at the right edge, e.g. channel and person. */
@@ -85,7 +90,10 @@ export function Timeline({items, nowIndex, nowLabel, limit = 10, empty, start, c
               })}
             >
               <span className="fui-timeline__marker">{item.marker}</span>
-              <span className="fui-timeline__time">{item.time}</span>
+              <span className="fui-timeline__time">
+                {item.time}
+                {item.timeNote != null && <span className="fui-timeline__time-note">{item.timeNote}</span>}
+              </span>
               <span className="fui-timeline__main">
                 <span className="fui-timeline__title">{item.title}</span>
                 {item.description != null && <span className="fui-timeline__description">{item.description}</span>}
