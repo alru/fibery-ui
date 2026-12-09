@@ -641,6 +641,9 @@
   .fui-properties .fui-property__value .fui-badge { min-height: 24px; height: auto; padding: 2px 8px; font-size: 14px; line-height: 20px; }
   .fui-properties .fui-property__value .fui-badge[data-shape="pill"] { border-radius: 12px; }
   .fui-properties .fui-property__value .fui-badge > svg { width: 14px; height: 14px; margin-top: 0; align-self: center; }
+  /* The emoji too: the wrap rule's 1px top margin fits the 20px pill's 16px line, not this 20px line, and left it 2px
+     above the name. */
+  .fui-properties .fui-property__value .fui-badge > .fui-emoji-mark { margin-top: 0; align-self: center; }
 
   /* ─── Callout: a highlight-palette note; the icon takes the text color ─── */
   .fui-callout {
