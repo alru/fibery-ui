@@ -1401,13 +1401,14 @@
   .fui-board__fold { margin: -2px -6px -2px auto; }
   .fui-board__aside + .fui-board__fold { margin-left: 0; }
   .fui-board__note { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
-  /* The list is the clip window of a scrolling column: a rounded box inset in the column, 7px from its left and bottom
-     edges (the cards' 8px less their 1px outer border, which the 1px padding keeps). Its 6px radius is a step below
-     the column's 8px, as a nested box should be (owner, 2026-12-08: the cards' own 9px contour looked too round). 4px on
-     top keep the first card off the header. A card's focus ring is drawn inside it (below), so the padding doesn't
-     have to hold it. The native scrollbar is hidden: it would sit inside the window. The board draws its own thumb in
-     the 13px on the right, 4px clear of the cards and 4px clear of the column's 1px ring, in every column alike, so
-     cards are equally wide whether a column scrolls or not. */
+  /* The list is the clip window of a scrolling column: a rounded box inset in the column, 7px from its left, right and
+     bottom edges (the cards' 8px less their 1px outer border, which the 1px padding keeps). Its 6px radius is a step
+     below the column's 8px, as a nested box should be (owner, 2026-12-08: the cards' own 9px contour looked too round).
+     4px on top keep the first card off the header. A card's focus ring is drawn inside it (below), so the padding
+     doesn't have to hold it. The native scrollbar is hidden: it would sit inside the window. Only a column that
+     scrolls (`data-scrolls`, set with the thumb) gets a 13px right gutter for the board's own thumb, 4px clear of the
+     cards and 4px clear of the column's 1px ring; a column whose cards fit stays symmetric (owner, 2026-12-10: no
+     empty gutter), at the price of its cards getting 6px narrower once it starts scrolling. */
   .fui-board__column { position: relative; }
   .fui-board__cards {
     display: flex;
@@ -1415,12 +1416,13 @@
     flex-direction: column;
     gap: 8px;
     min-height: 0;
-    margin: 0 13px 7px 7px;
+    margin: 0 7px 7px;
     padding: 4px 1px 1px;
     border-radius: 6px;
     overflow-y: auto;
     list-style: none;
   }
+  .fui-board__cards[data-scrolls] { margin-right: 13px; }
   /* The kit's scroll thumb (.fui-scroll-thumb in base.css), in the column's right gutter. */
   .fui-board__thumb { right: 3px; }
   .fui-board__card { min-width: 0; }
