@@ -12,7 +12,7 @@ import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import {Check, ChevronDown, X} from "lucide-react";
+import {Check, ChevronDown, ChevronRight, X} from "lucide-react";
 import {cx} from "../cx";
 import {Button, IconButton} from "./Button";
 import {useKitTexts} from "./KitLang";
@@ -123,6 +123,51 @@ export const DropdownMenuSeparator = forwardRef<
   <DropdownPrimitive.Separator ref={ref} className={cx("fui-menu-separator", className)} {...props} />
 ));
 DropdownMenuSeparator.displayName = "DropdownMenuSeparator";
+
+export const DropdownMenuSub = DropdownPrimitive.Sub;
+
+export type DropdownMenuSubTriggerProps = ComponentPropsWithoutRef<typeof DropdownPrimitive.SubTrigger> & {
+  icon?: ReactNode;
+};
+
+/** A menu row that opens a submenu (hover, click, →): icon, label and a chevron at the right; stays tinted while open. */
+export const DropdownMenuSubTrigger = forwardRef<ElementRef<typeof DropdownPrimitive.SubTrigger>, DropdownMenuSubTriggerProps>(
+  ({icon, className, children, ...props}, ref) => (
+    <DropdownPrimitive.SubTrigger ref={ref} className={cx("fui-menu-item", className)} {...props}>
+      {icon}
+      <span className="fui-menu-item__text">{children}</span>
+      <ChevronRight className="fui-menu-item__chevron" />
+    </DropdownPrimitive.SubTrigger>
+  ),
+);
+DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
+
+/**
+ * The submenu's popup, looking and scrolling like `DropdownMenuContent`; its first row lines up with the trigger row.
+ */
+export const DropdownMenuSubContent = forwardRef<
+  ElementRef<typeof DropdownPrimitive.SubContent>,
+  ComponentPropsWithoutRef<typeof DropdownPrimitive.SubContent>
+>(({className, sideOffset = 4, alignOffset = -4, children, ...props}, ref) => {
+  const scroll = useScrollThumb<HTMLDivElement>(MENU_THUMB_INSET);
+  return (
+    <DropdownPrimitive.Portal>
+      <DropdownPrimitive.SubContent
+        ref={ref}
+        sideOffset={sideOffset}
+        alignOffset={alignOffset}
+        className={cx("fui-popup fui-menu", className)}
+        {...props}
+      >
+        <div ref={scroll.ref} className="fui-menu__scroll fui-scroll" onScroll={scroll.onScroll}>
+          {children}
+        </div>
+        {scroll.thumb}
+      </DropdownPrimitive.SubContent>
+    </DropdownPrimitive.Portal>
+  );
+});
+DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
 // ─── Popover ─────────────────────────────────────────────────────────────────
 

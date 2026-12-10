@@ -558,6 +558,13 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
         the right, as in a select), each with its OptionIcon and meaning. */}
     <DropdownMenuItem icon={<OptionIcon color={s.color} />} selected={s.id === current} description="We're in touch">Connected</DropdownMenuItem>
     <DropdownMenuItem icon={<Trash2 />} destructive>Delete</DropdownMenuItem>
+    {/* A submenu: a row with a chevron that opens its own list (hover, click, →). */}
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger icon={<Redo2 />}>Reschedule</DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        <DropdownMenuItem>Tomorrow</DropdownMenuItem>
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
   </DropdownMenuContent>
 </DropdownMenu>
 // Every kit dropdown list (menus, selects, pickers, the time list) scrolls with the Board's thin scrollbar: no native
