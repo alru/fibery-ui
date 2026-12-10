@@ -2563,6 +2563,9 @@
   .fui-menu-item__shortcut { margin-left: auto; padding-left: 16px; color: var(--muted-foreground); font-size: 12px; }
   .fui-menu-item__check { display: flex; margin-left: auto; color: var(--primary); }
   .fui-menu-item__check > svg { width: 16px; height: 16px; stroke-width: 2; }
+  /* A submenu's row: the chevron at the right; the row stays tinted while its submenu is open. */
+  .fui-menu-item > svg.fui-menu-item__chevron { margin-left: auto; }
+  .fui-menu-item[data-state="open"] { background: var(--fui-hover); }
   /* ItemText of a select row: keep icons/EnumBadge inline. */
   .fui-select-content .fui-menu-item > span:first-child { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
   /* Option with a description: the row grows to two lines, the check mark stays on the first one. A list with

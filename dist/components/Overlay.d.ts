@@ -52,6 +52,18 @@ export declare const DropdownMenuItem: import("react").ForwardRefExoticComponent
 } & import("react").RefAttributes<HTMLDivElement>>;
 export declare const DropdownMenuLabel: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuLabelProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
 export declare const DropdownMenuSeparator: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuSeparatorProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
+export declare const DropdownMenuSub: import("react").FC<DropdownPrimitive.DropdownMenuSubProps>;
+export type DropdownMenuSubTriggerProps = ComponentPropsWithoutRef<typeof DropdownPrimitive.SubTrigger> & {
+    icon?: ReactNode;
+};
+/** A menu row that opens a submenu (hover, click, →): icon, label and a chevron at the right; stays tinted while open. */
+export declare const DropdownMenuSubTrigger: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuSubTriggerProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & {
+    icon?: ReactNode;
+} & import("react").RefAttributes<HTMLDivElement>>;
+/**
+ * The submenu's popup, looking and scrolling like `DropdownMenuContent`; its first row lines up with the trigger row.
+ */
+export declare const DropdownMenuSubContent: import("react").ForwardRefExoticComponent<Omit<DropdownPrimitive.DropdownMenuSubContentProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
 export declare const Popover: import("react").FC<PopoverPrimitive.PopoverProps>;
 export declare const PopoverTrigger: import("react").ForwardRefExoticComponent<PopoverPrimitive.PopoverTriggerProps & import("react").RefAttributes<HTMLButtonElement>>;
 export declare const PopoverAnchor: import("react").ForwardRefExoticComponent<PopoverPrimitive.PopoverAnchorProps & import("react").RefAttributes<HTMLDivElement>>;
