@@ -27,6 +27,7 @@ function measure(box, inset) {
  * Custom scrollbar for one scroll box. Put `ref` and `onScroll` on the box (plus the `fui-scroll` class), and render
  * `thumb` as a sibling inside a positioned ancestor: it is placed against the box's `offsetTop`. `inset` keeps the
  * thumb this far inside the box's top and bottom edges (clear of rounded corners); a fixed number per call site.
+ * While the thumb is shown the box carries `data-scrolls`, so CSS can make room for the thumb only then.
  */
 export function useScrollThumb(inset, thumbClassName) {
     const boxRef = useRef(null);
@@ -39,7 +40,10 @@ export function useScrollThumb(inset, thumbClassName) {
         if (!box || !thumb)
             return;
         const { track, view, range } = measure(box, inset);
-        if (range <= 1 || track <= MIN_THUMB) {
+        const shown = range > 1 && track > MIN_THUMB;
+        if (box.hasAttribute("data-scrolls") !== shown)
+            box.toggleAttribute("data-scrolls", shown);
+        if (!shown) {
             thumb.hidden = true;
             return;
         }
