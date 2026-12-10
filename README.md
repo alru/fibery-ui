@@ -426,8 +426,8 @@ formatDelta(1200, (n) => n.toLocaleString("en"), "h"); // "+1,200 h" (non-breaki
 // bolt), a title, a description and, as the third line, `actions`: up to 3 small buttons (outline by default, `variant`
 // to change it; more are dropped with a console warning), left-aligned with the title's text. The title line holds no
 // buttons. `tone="hint"` is a grey block with the normal dividers, `tone="attention"` a yellow block with yellow
-// dividers. With children it folds: a chevron at the end of the title's line (the title is the keyboard toggle), collapsed
-// by default, no memory across records; the actions stay visible while folded. An action with `menu` opens a dropdown
+// dividers. With children it folds: a chevron at the end of the title's line (the title is the keyboard toggle), open
+// by default (`defaultOpen={false}` to start folded), no memory across records; the actions stay visible while folded. An action with `menu` opens a dropdown
 // (DropdownMenuItem children). `AssistantBarButton` draws the same button for rows inside the folded content. The app
 // decides which assistant a record gets, or none.
 <SidePanel title={item.name} onClose={close}
@@ -618,7 +618,7 @@ formatShortDayTime(date);                                // "24.11.26 14:30"
 // record: the record a dialog changes, in a line under the title (icon, name, current state); hairlines set the
 // header and the footer off. It is the dialog's description for screen readers.
 <DialogContent title="Change stage" record={{icon: <Handshake />, name: "Acme — level design", state: <Badge>Proposed</Badge>}}>…</DialogContent>
-// Several records: `name` counts them, `items` follow in a muted line; a click lists them all under it.
+// Several records: `name` counts them, `items` follow in a muted line and are listed in full under it; a click folds the list.
 <DialogContent title="Put 3 deals on hold" record={{icon: <Handshake />, name: "3 deals", items: ["Acme", "Globex", "Initech"]}}>…</DialogContent>
 
 // A dialog that changes a record: anchored at the top, 520px, the record line, Ctrl+Enter presses the primary, Esc and
