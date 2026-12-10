@@ -80,7 +80,7 @@ export type DialogRecord = {
     state?: ReactNode;
     /**
      * Several records (a bulk action): `name` says how many ("3 deals"), these names follow it in one muted line, and
-     * the full list stands under it from the start (nothing starts folded); a click on the line folds it.
+     * a click on the line lists them all under it.
      */
     items?: string[];
 };

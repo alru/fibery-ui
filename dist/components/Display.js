@@ -114,7 +114,7 @@ export function AssistantBarButton({ action, menuAlign = "end" }) {
  * dividers itself, covering the header's bottom line, so a yellow block gets yellow lines on both sides. Not a live
  * region: it is there when the card opens.
  */
-export function AssistantBar({ tone, title, description, actions = [], children, defaultOpen = true, className }) {
+export function AssistantBar({ tone, title, description, actions = [], children, defaultOpen = false, className }) {
     const [open, setOpen] = useState(defaultOpen);
     const titleId = useId();
     const contentId = useId();

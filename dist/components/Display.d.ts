@@ -228,7 +228,7 @@ export type AssistantBarProps = {
     actions?: AssistantBarAction[];
     /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the title line's end. */
     children?: ReactNode;
-    /** Initial state; default true (nothing starts folded). No memory across records: a new record starts open again. */
+    /** Initial state; default false. No memory across records: a new record starts collapsed again. */
     defaultOpen?: boolean;
     className?: string;
 };
