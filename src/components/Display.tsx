@@ -4,6 +4,7 @@ import {
   createContext,
   forwardRef,
   useContext,
+  useEffect,
   useId,
   useState,
   type CSSProperties,
@@ -15,7 +16,7 @@ import {
 import {ChevronDown, CircleHelp, Plus, Zap} from "lucide-react";
 import {cx} from "../cx";
 import type {Hue} from "../colors";
-import {Button, IconButton, type IconButtonProps} from "./Button";
+import {Button, IconButton, type ButtonVariant, type IconButtonProps} from "./Button";
 import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Tooltip} from "./Overlay";
 import {Spinner} from "./States";
 import {useKitTexts} from "./KitLang";
@@ -416,26 +417,34 @@ export type AssistantBarAction = {
   menu?: ReactNode;
   disabled?: boolean;
   loading?: boolean;
+  /** Default `"outline"`. */
+  variant?: ButtonVariant;
 };
+
+// The most buttons an AssistantBar's actions row shows; more is a mistake (warned in the console, the rest dropped).
+const ASSISTANT_MAX_ACTIONS = 3;
 
 export type AssistantBarProps = {
   /** `"hint"` — a grey block with the normal dividers; `"attention"` — a yellow block with yellow dividers. */
   tone: "hint" | "attention";
   title: ReactNode;
   description?: ReactNode;
-  /** The one quick action, at the end of the title's line; visible while collapsed too. */
-  action?: AssistantBarAction;
-  /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the line's end. */
+  /** Up to 3 quick actions in a row under the description, left to right by importance; visible while collapsed too. */
+  actions?: AssistantBarAction[];
+  /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the title line's end. */
   children?: ReactNode;
   /** Initial state; default false. No memory across records: a new record starts collapsed again. */
   defaultOpen?: boolean;
   className?: string;
 };
 
-/** One outline button of an AssistantBar, a menu trigger when the action has a menu. */
-export function AssistantBarButton({action}: {action: AssistantBarAction}) {
+/**
+ * One button of an AssistantBar (outline unless the action says otherwise), a menu trigger when the action has a menu.
+ * `menuAlign`: the menu's edge under the button — `"end"` (default) for buttons at a row's right end.
+ */
+export function AssistantBarButton({action, menuAlign = "end"}: {action: AssistantBarAction; menuAlign?: "start" | "end"}) {
   const button = (
-    <Button variant="outline" size="sm" icon={action.icon} disabled={action.disabled} loading={action.loading} onClick={action.onClick}>
+    <Button variant={action.variant ?? "outline"} size="sm" icon={action.icon} disabled={action.disabled} loading={action.loading} onClick={action.onClick}>
       {/* A span, so the chevron after it never counts as a leading icon (less padding on the left). */}
       <span>{action.label}</span>
       {action.menu && <ChevronDown className="fui-assistant__menu-chevron" aria-hidden />}
@@ -445,23 +454,29 @@ export function AssistantBarButton({action}: {action: AssistantBarAction}) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end">{action.menu}</DropdownMenuContent>
+      <DropdownMenuContent align={menuAlign}>{action.menu}</DropdownMenuContent>
     </DropdownMenu>
   );
 }
 
 /**
  * The record's assistant: a full-width block right under a SidePanel's header (its `assistant` prop) that says what
- * needs doing — a fixed lightning icon, the title, a description and at most one quick action; with `children`, a
- * chevron folds more content (rows, secondary buttons). The block draws both dividers itself, covering the header's
- * bottom line, so a yellow block gets yellow lines on both sides. Not a live region: it is there when the card opens.
+ * needs doing — a fixed lightning icon, the title, a description and a row of up to 3 quick actions under it; with
+ * `children`, a chevron at the end of the title line folds more content (rows, secondary buttons). The block draws both
+ * dividers itself, covering the header's bottom line, so a yellow block gets yellow lines on both sides. Not a live
+ * region: it is there when the card opens.
  */
-export function AssistantBar({tone, title, description, action, children, defaultOpen = false, className}: AssistantBarProps) {
+export function AssistantBar({tone, title, description, actions = [], children, defaultOpen = false, className}: AssistantBarProps) {
   const [open, setOpen] = useState(defaultOpen);
   const titleId = useId();
   const contentId = useId();
   const expandable = children != null && children !== false;
   const toggle = () => setOpen(!open);
+  const tooMany = actions.length > ASSISTANT_MAX_ACTIONS;
+  useEffect(() => {
+    if (tooMany) console.warn(`AssistantBar: at most ${ASSISTANT_MAX_ACTIONS} actions, the rest are not shown`);
+  }, [tooMany]);
+  const shown = actions.slice(0, ASSISTANT_MAX_ACTIONS);
   return (
     <section
       className={cx("fui-assistant", className)}
@@ -481,18 +496,20 @@ export function AssistantBar({tone, title, description, action, children, defaul
           title
         )}
       </h3>
-      {(action || expandable) && (
-        <div className="fui-assistant__end">
-          {action && <AssistantBarButton action={action} />}
-          {/* The title is the toggle for keyboards and screen readers; this second one is for the mouse only. */}
-          {expandable && (
-            <button type="button" className="fui-assistant__chevron-button" tabIndex={-1} aria-hidden onClick={toggle}>
-              <ChevronDown className="fui-assistant__chevron" />
-            </button>
-          )}
-        </div>
+      {/* The title is the toggle for keyboards and screen readers; this second one is for the mouse only. */}
+      {expandable && (
+        <button type="button" className="fui-assistant__chevron-button" tabIndex={-1} aria-hidden onClick={toggle}>
+          <ChevronDown className="fui-assistant__chevron" />
+        </button>
       )}
       {description != null && description !== false && <div className="fui-assistant__description">{description}</div>}
+      {shown.length > 0 && (
+        <div className="fui-assistant__actions">
+          {shown.map((action, i) => (
+            <AssistantBarButton key={i} action={action} menuAlign="start" />
+          ))}
+        </div>
+      )}
       {expandable && (
         <div id={contentId} className="fui-assistant__content" hidden={!open}>
           {children}
