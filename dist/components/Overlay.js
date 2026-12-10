@@ -50,7 +50,7 @@ export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
 function RecordLine({ icon, name, state, items }) {
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState(true);
     const many = !!items?.length;
     const line = (_jsxs(_Fragment, { children: [icon && _jsx("span", { className: "fui-dialog__record-icon", children: icon }), _jsx("span", { className: "fui-dialog__record-name", children: name }), state != null && state !== false && _jsx("span", { className: "fui-dialog__record-state", children: state }), many && _jsx("span", { className: "fui-dialog__record-items", children: items.join(", ") }), many && _jsx(ChevronDown, { className: "fui-dialog__record-chevron", "aria-hidden": true })] }));
     return (_jsxs(_Fragment, { children: [_jsx(DialogPrimitive.Description, { asChild: true, children: many ? (_jsx("button", { type: "button", className: "fui-dialog__record", "aria-expanded": open, onClick: () => setOpen(!open), children: line })) : (_jsx("div", { className: "fui-dialog__record", children: line })) }), many && open && (_jsx("ul", { className: "fui-dialog__record-list", children: items.map((item, i) => (_jsx("li", { children: item }, i))) }))] }));
