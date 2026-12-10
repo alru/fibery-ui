@@ -718,16 +718,17 @@
     cursor: pointer;
   }
   .fui-assistant__toggle:focus-visible { outline: none; box-shadow: var(--fui-focus-ring); }
-  /* The 24px button and chevron centre on the 20px title line without making it taller. */
-  .fui-assistant__end { display: flex; grid-row: 1; grid-column: 3; align-items: center; gap: 4px; height: 20px; }
+  /* The 24px chevron centres on the 20px title line without making it taller (-2px top and bottom). */
   .fui-assistant__chevron-button {
     display: flex;
     flex-shrink: 0;
+    grid-row: 1;
+    grid-column: 3;
     align-items: center;
     justify-content: center;
     width: 24px;
     height: 24px;
-    margin-right: -4px;
+    margin: -2px -4px -2px 0;
     padding: 0;
     border: 0;
     border-radius: 6px;
@@ -741,6 +742,8 @@
   @media (prefers-reduced-motion: reduce) { .fui-assistant__chevron { transition: none; } }
   .fui-assistant__menu-chevron { width: 12px; height: 12px; color: var(--muted-foreground); }
   .fui-assistant__description { grid-column: 2 / -1; margin-top: 2px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+  /* The third line: the quick actions, left-aligned with the title's text, wrapping when the panel is narrow. */
+  .fui-assistant__actions { display: flex; grid-column: 2 / -1; flex-wrap: wrap; gap: 8px; min-width: 0; margin-top: 8px; }
   .fui-assistant__content { display: flex; grid-column: 2 / -1; flex-direction: column; gap: 8px; min-width: 0; margin-top: 8px; }
   .fui-assistant__content[hidden] { display: none; }
   .fui-refresh-warning__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }

@@ -1,6 +1,6 @@
 import { type HTMLAttributes, type LiHTMLAttributes, type ReactNode } from "react";
 import type { Hue } from "../colors";
-import { type IconButtonProps } from "./Button";
+import { type ButtonVariant, type IconButtonProps } from "./Button";
 export type AvatarProps = {
     /** Used for initials and as the image alt text. */
     name: string;
@@ -216,28 +216,35 @@ export type AssistantBarAction = {
     menu?: ReactNode;
     disabled?: boolean;
     loading?: boolean;
+    /** Default `"outline"`. */
+    variant?: ButtonVariant;
 };
 export type AssistantBarProps = {
     /** `"hint"` — a grey block with the normal dividers; `"attention"` — a yellow block with yellow dividers. */
     tone: "hint" | "attention";
     title: ReactNode;
     description?: ReactNode;
-    /** The one quick action, at the end of the title's line; visible while collapsed too. */
-    action?: AssistantBarAction;
-    /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the line's end. */
+    /** Up to 3 quick actions in a row under the description, left to right by importance; visible while collapsed too. */
+    actions?: AssistantBarAction[];
+    /** More content (rows, buttons): its presence makes the bar expandable, with a chevron at the title line's end. */
     children?: ReactNode;
     /** Initial state; default false. No memory across records: a new record starts collapsed again. */
     defaultOpen?: boolean;
     className?: string;
 };
-/** One outline button of an AssistantBar, a menu trigger when the action has a menu. */
-export declare function AssistantBarButton({ action }: {
+/**
+ * One button of an AssistantBar (outline unless the action says otherwise), a menu trigger when the action has a menu.
+ * `menuAlign`: the menu's edge under the button — `"end"` (default) for buttons at a row's right end.
+ */
+export declare function AssistantBarButton({ action, menuAlign }: {
     action: AssistantBarAction;
+    menuAlign?: "start" | "end";
 }): import("react").JSX.Element;
 /**
  * The record's assistant: a full-width block right under a SidePanel's header (its `assistant` prop) that says what
- * needs doing — a fixed lightning icon, the title, a description and at most one quick action; with `children`, a
- * chevron folds more content (rows, secondary buttons). The block draws both dividers itself, covering the header's
- * bottom line, so a yellow block gets yellow lines on both sides. Not a live region: it is there when the card opens.
+ * needs doing — a fixed lightning icon, the title, a description and a row of up to 3 quick actions under it; with
+ * `children`, a chevron at the end of the title line folds more content (rows, secondary buttons). The block draws both
+ * dividers itself, covering the header's bottom line, so a yellow block gets yellow lines on both sides. Not a live
+ * region: it is there when the card opens.
  */
-export declare function AssistantBar({ tone, title, description, action, children, defaultOpen, className }: AssistantBarProps): import("react").JSX.Element;
+export declare function AssistantBar({ tone, title, description, actions, children, defaultOpen, className }: AssistantBarProps): import("react").JSX.Element;
